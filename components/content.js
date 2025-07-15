@@ -10,24 +10,26 @@ function createDropArea() {
 }
 
 /**
- * Заменяет целевую зону на макет с одной колонкой.
- * @param {HTMLElement} targetArea - Зона, в которую бросили макет.
+ * Создает и возвращает элемент макета с одной колонкой (полная ширина).
+ * @returns {HTMLElement}
  */
-export function createFullWidthLayout(targetArea) {
-    const newDropArea = createDropArea();
-    targetArea.replaceWith(newDropArea);
+export function createFullWidthLayout() {
+    // Для полной ширины мы просто возвращаем новую drop-зону,
+    // которая будет занимать всю ширину родительского контейнера.
+    return createDropArea();
 }
 
 /**
- * Заменяет целевую зону на макет с двумя колонками.
- * @param {HTMLElement} targetArea - Зона, в которую бросили макет.
+ * Создает и возвращает элемент макета с двумя колонками (половинчатая ширина).
+ * @returns {HTMLElement}
  */
-export function createHalfWidthLayout(targetArea) {
+export function createHalfWidthLayout() {
     const container = document.createElement('div');
     container.className = 'layout-container';
 
+    // В контейнер добавляем две зоны для контента
     container.appendChild(createDropArea());
     container.appendChild(createDropArea());
 
-    targetArea.replaceWith(container);
+    return container;
 }

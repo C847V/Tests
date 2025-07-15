@@ -12,27 +12,23 @@
 <body>
 
     <div class="editor-container">
-        <!-- ================================================== -->
-        <!-- Левая панель: Панель редактирования (Sidebar)      -->
-        <!-- ================================================== -->
         <aside class="sidebar">
             <div class="sidebar-section">
                 <h3>Выбор шаблона</h3>
                 <div class="template-selector">
-                    <div class="theme-option active" data-color="#3498db" style="background-color: #3498db;" title="Синяя тема"></div>
-                    <div class="theme-option" data-color="#2ecc71" style="background-color: #2ecc71;" title="Зеленая тема"></div>
-                    <div class="theme-option" data-color="#e74c3c" style="background-color: #e74c3c;" title="Красная тема"></div>
+                    <!-- ИЗМЕНЕНО: Добавлены data-атрибуты для тем, чтобы JS знал, какой класс применять -->
+                    <div class="theme-option active" data-color="#3498db" data-theme="theme-blue" title="Синяя тема"></div>
+                    <div class="theme-option" data-color="#2ecc71" data-theme="theme-green" title="Зеленая тема"></div>
+                    <div class="theme-option" data-color="#e74c3c" data-theme="theme-red" title="Красная тема"></div>
                 </div>
             </div>
 
-            <!-- ИЗМЕНЕНО: Теперь это перетаскиваемые макеты, а не кнопки -->
             <div class="sidebar-section">
                 <h3>Макеты (Layouts)</h3>
                 <div class="sidebar-item" draggable="true" data-type="layout-full">Полная ширина (Full Width)</div>
                 <div class="sidebar-item" draggable="true" data-type="layout-half">Половина ширины (Half Width)</div>
             </div>
 
-            <!-- ИЗМЕНЕНО: Теперь это перетаскиваемый контент -->
             <div class="sidebar-section">
                 <h3>Контент (Content)</h3>
                 <div class="sidebar-item" draggable="true" data-type="content-heading">Заголовок</div>
@@ -61,20 +57,24 @@
 
         <div class="resizer"></div>
 
-        <!-- ================================================== -->
-        <!-- Правая область: Превью документа (Canvas)          -->
-        <!-- ================================================== -->
         <main class="canvas-area">
-            <div id="canvas" class="canvas">
-                <!-- ИЗМЕНЕНО: Добавлена начальная структура зон -->
+            <!-- ИЗМЕНЕНО: Добавлена тема по умолчанию, чтобы страница сразу выглядела стилизованной -->
+            <div id="canvas" class="canvas theme-blue">
                 <div class="canvas-zone">
                     <div class="zone-title">Header Zone</div>
                     <div class="drop-area"><span>Drop Layout or Content Here</span></div>
                 </div>
-                <div class="canvas-zone">
+                
+                <!-- ИЗМЕНЕНО: Добавлен ID и специальная структура для Main Content, чтобы отличать эту зону -->
+                <div class="canvas-zone" id="main-content-zone">
                     <div class="zone-title">Main Content</div>
-                    <div class="drop-area"><span>Drop Layout or Content Here</span></div>
+                    <div class="main-content-rows">
+                        <!-- Новые ряды с макетами будут добавляться сюда -->
+                    </div>
+                    <!-- Эта зона теперь предназначена только для добавления новых рядов -->
+                    <div class="drop-area"><span>Drop a new Layout Row Here</span></div>
                 </div>
+
                 <div class="canvas-zone">
                     <div class="zone-title">Footer Zone</div>
                     <div class="drop-area"><span>Drop Layout or Content Here</span></div>

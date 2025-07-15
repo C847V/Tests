@@ -3,7 +3,7 @@
 /* ================================================== */
 :root {
     --primary-color: #3498db;
-    --sidebar-bg: #2c3e50; /* Темный сайдбар */
+    --sidebar-bg: #2c3e50;
     --sidebar-text: #ecf0f1;
     --canvas-bg: #ffffff;
     --border-color: #34495e;
@@ -57,7 +57,6 @@ body {
     color: #95a5a6;
 }
 
-/* ИЗМЕНЕНО: Стили для перетаскиваемых элементов */
 .sidebar-item {
     padding: 12px;
     background-color: #34495e;
@@ -100,7 +99,7 @@ body {
 }
 .theme-option:hover { transform: scale(1.1); }
 .theme-option.active {
-    border-color: white; /* ИСПРАВЛЕНО: рамка для активной темы */
+    border-color: white;
     transform: scale(1.1);
 }
 
@@ -122,7 +121,8 @@ body {
 
 .canvas {
     width: 794px;
-    height: 1123px;
+    min-height: 1123px;
+    height: auto;
     background-color: var(--canvas-bg);
     box-shadow: 0 0 15px rgba(0,0,0,0.1);
     position: relative;
@@ -131,11 +131,19 @@ body {
     display: flex;
     flex-direction: column;
     gap: 20px;
-    /* ИЗМЕНЕНО: Убрана сетка */
+    transition: border-color 0.3s;
 }
 
 .canvas-zone {
     width: 100%;
+}
+
+/* ИЗМЕНЕНО: Стили для контейнера с рядами в Main Content */
+.main-content-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 10px;
 }
 
 .zone-title {
@@ -159,13 +167,11 @@ body {
     width: 100%;
 }
 
-/* Визуальный отклик при перетаскивании */
 .drop-area.drag-over {
     border-color: var(--primary-color);
     background-color: rgba(52, 152, 219, 0.05);
 }
 
-/* Контейнер для макетов (например, для двух колонок) */
 .layout-container {
     display: flex;
     gap: 10px;
@@ -176,16 +182,16 @@ body {
 /* Блоки контента (после добавления)                  */
 /* ================================================== */
 .content-block {
-    position: relative; /* ИЗМЕНЕНО: теперь позиционирование внутри flex-контейнеров */
+    position: relative;
     min-height: 50px;
     width: 100%;
-    cursor: move;
+    cursor: default;
     border: 1px dashed transparent;
     box-sizing: border-box;
     display: flex;
     align-items: center;
     justify-content: center;
-    background-color: rgba(52, 152, 219, 0.1);
+    background-color: rgba(236, 240, 241, 0.7);
     padding: 10px;
 }
 .content-block:hover { border-color: var(--primary-color); }
@@ -194,23 +200,29 @@ body {
 .content-wrapper { width: 100%; height: 100%; outline: none; }
 .content-wrapper img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
 
-/* Элементы управления остаются прежними, но теперь они абсолютны относительно блока */
-.resize-handle, .delete-btn { display: none; position: absolute; }
-.content-block.selected .resize-handle, .content-block.selected .delete-btn { display: block; }
-.delete-btn { top: -12px; right: -12px; width: 24px; height: 24px; background: #e74c3c; color: white; border: 2px solid white; border-radius: 50%; cursor: pointer; font-size: 14px; line-height: 20px; text-align: center; z-index: 101; }
-.resize-handle { width: 10px; height: 10px; background: var(--primary-color); border: 1px solid white; border-radius: 50%; z-index: 101; }
-.resize-handle.se { bottom: -5px; right: -5px; cursor: se-resize; }
-.resize-handle.sw { bottom: -5px; left: -5px; cursor: sw-resize; }
-.resize-handle.ne { top: -5px; right: -5px; cursor: ne-resize; }
-.resize-handle.nw { top: -5px; left: -5px; cursor: nw-resize; }
+.delete-btn { display: none; position: absolute; top: -12px; right: -12px; width: 24px; height: 24px; background: #e74c3c; color: white; border: 2px solid white; border-radius: 50%; cursor: pointer; font-size: 14px; line-height: 20px; text-align: center; z-index: 101; }
+.content-block.selected .delete-btn { display: block; }
 
 /* Изображения в сайдбаре */
 .image-templates { display: grid; grid-template-columns: repeat(auto-fill, minmax(60px, 1fr)); gap: 10px; margin-top: 10px; }
 .image-template { width: 100%; padding-top: 100%; position: relative; border-radius: 5px; cursor: grab; background-size: cover; background-position: center; border: 1px solid var(--border-color); }
 .image-template:active { cursor: grabbing; }
 
+/* ================================================== */
+/* Темы оформления                                    */
+/* ================================================== */
+.canvas.theme-blue { border-top: 8px solid #3498db; }
+.canvas.theme-green { border-top: 8px solid #2ecc71; }
+.canvas.theme-red { border-top: 8px solid #e74c3c; }
+
+/* Дополнительные правила для тем, чтобы сделать их более выразительными */
+.canvas.theme-blue .content-block h1 { color: #2980b9; }
+.canvas.theme-green .content-block h1 { color: #27ae60; }
+.canvas.theme-red .content-block h1 { color: #c0392b; }
+
+
 /* Режим экспорта */
 .export-mode .zone-title, .export-mode .drop-area span { display: none; }
 .export-mode .drop-area { border-color: transparent; min-height: auto; padding: 0; }
 .export-mode .content-block { border-color: transparent !important; }
-.export-mode .resize-handle, .export-mode .delete-btn { display: none !important; }
+.export-mode .delete-btn { display: none !important; }
