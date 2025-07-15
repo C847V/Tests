@@ -27,7 +27,7 @@ body {
 }
 
 /* ================================================== */
-/* Левая панель (Sidebar)                             */
+/* Левая панель (Sidebar) и Аккордеон                 */
 /* ================================================== */
 .sidebar {
     width: 300px;
@@ -65,11 +65,45 @@ body {
     cursor: grab;
     transition: background-color 0.2s;
 }
-.sidebar-item:hover {
-    background-color: #4e6a85;
+.sidebar-item:hover { background-color: #4e6a85; }
+.sidebar-item:active { cursor: grabbing; }
+
+.group-header {
+    cursor: pointer;
+    position: relative;
 }
-.sidebar-item:active {
-    cursor: grabbing;
+.group-header::after {
+    content: '▶';
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%) rotate(0deg);
+    transition: transform 0.3s;
+    font-size: 10px;
+}
+.content-group.active .group-header::after {
+    transform: translateY(-50%) rotate(90deg);
+}
+.template-list {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-out;
+    padding-left: 10px;
+}
+.content-group.active .template-list {
+    max-height: 500px;
+    transition: max-height 0.4s ease-in;
+}
+.template-list-item {
+    padding: 10px;
+    background-color: #4e6a85;
+    border-radius: 4px;
+    margin-top: 8px;
+    cursor: grab;
+    font-size: 14px;
+}
+.template-list-item:hover {
+    background-color: #5d7c9d;
 }
 
 .upload-btn {
@@ -93,11 +127,11 @@ body {
     height: 30px;
     border-radius: 50%;
     cursor: pointer;
-    border: 3px solid transparent;
+    border: 3px solid #4e6a85;
     transition: border-color 0.2s, transform 0.2s;
     box-sizing: border-box;
 }
-.theme-option:hover { transform: scale(1.1); }
+.theme-option:hover { border-color: #95a5a6; }
 .theme-option.active {
     border-color: white;
     transform: scale(1.1);
@@ -121,37 +155,33 @@ body {
 
 .canvas {
     width: 794px;
-    min-height: 1123px;
-    height: auto;
+    height: 1123px; 
+    overflow: hidden;
     background-color: var(--canvas-bg);
     box-shadow: 0 0 15px rgba(0,0,0,0.1);
-    position: relative;
     padding: 40px;
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
-    gap: 20px;
-    transition: border-color 0.3s;
+    transition: background-color 0.3s, border-color 0.3s;
 }
 
-.canvas-zone {
-    width: 100%;
+.canvas-zone { width: 100%; }
+#header-zone, #footer-zone { flex-shrink: 0; }
+#main-content-zone {
+    flex-grow: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
 }
-
-/* ИЗМЕНЕНО: Стили для контейнера с рядами в Main Content */
 .main-content-rows {
     display: flex;
     flex-direction: column;
     gap: 10px;
-    margin-bottom: 10px;
 }
 
-.zone-title {
-    text-align: center;
-    color: var(--zone-placeholder-color);
-    margin-bottom: 10px;
-    font-weight: 500;
-}
+.zone-title { text-align: center; color: var(--zone-placeholder-color); margin-bottom: 10px; font-weight: 500; }
 
 .drop-area {
     border: 2px dashed var(--zone-border-color);
@@ -166,24 +196,24 @@ body {
     box-sizing: border-box;
     width: 100%;
 }
+#main-content-zone > .drop-area {
+    flex-grow: 1;
+}
+.drop-area.drag-over { border-color: var(--primary-color); background-color: rgba(52, 152, 219, 0.05); }
 
-.drop-area.drag-over {
-    border-color: var(--primary-color);
-    background-color: rgba(52, 152, 219, 0.05);
+.drop-area.has-content {
+    padding: 0;
+    border-style: solid;
+    min-height: 50px; /* Минимальная высота для любого контента */
 }
 
-.layout-container {
-    display: flex;
-    gap: 10px;
-    width: 100%;
-}
+.layout-container { display: flex; gap: 10px; width: 100%; }
 
 /* ================================================== */
-/* Блоки контента (после добавления)                  */
+/* Блоки контента                                     */
 /* ================================================== */
 .content-block {
     position: relative;
-    min-height: 50px;
     width: 100%;
     cursor: default;
     border: 1px dashed transparent;
@@ -193,12 +223,38 @@ body {
     justify-content: center;
     background-color: rgba(236, 240, 241, 0.7);
     padding: 10px;
+    height: 100%;
+}
+/* ИЗМЕНЕНО: Разные ограничения высоты для разных типов контента */
+.content-block.is-text {
+    align-items: flex-start; /* Выравниваем текст по верху */
+    min-height: 50px;
+    max-height: 300px; /* Ограничиваем максимальную высоту текстового блока */
+}
+.content-block.is-image {
+    height: 200px; /* Фиксированная высота для изображений */
+}
+
+.content-block.has-bg-color {
+    background-color: transparent;
+    padding: 0;
 }
 .content-block:hover { border-color: var(--primary-color); }
 .content-block.selected { border: 2px solid var(--primary-color); z-index: 100; }
 
-.content-wrapper { width: 100%; height: 100%; outline: none; }
-.content-wrapper img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.content-wrapper {
+    width: 100%;
+    height: 100%;
+    outline: none;
+    /* ИЗМЕНЕНО: Убираем скролл, контент будет обрезаться */
+    overflow: hidden; 
+}
+.content-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; 
+    pointer-events: none;
+}
 
 .delete-btn { display: none; position: absolute; top: -12px; right: -12px; width: 24px; height: 24px; background: #e74c3c; color: white; border: 2px solid white; border-radius: 50%; cursor: pointer; font-size: 14px; line-height: 20px; text-align: center; z-index: 101; }
 .content-block.selected .delete-btn { display: block; }
@@ -213,16 +269,31 @@ body {
 /* ================================================== */
 .canvas.theme-blue { border-top: 8px solid #3498db; }
 .canvas.theme-green { border-top: 8px solid #2ecc71; }
-.canvas.theme-red { border-top: 8px solid #e74c3c; }
 
-/* Дополнительные правила для тем, чтобы сделать их более выразительными */
+.canvas.theme-red {
+    background-color: #e74c3c;
+    border-top: 8px solid #c0392b;
+}
+.canvas.theme-red .zone-title,
+.canvas.theme-red .drop-area span {
+    color: rgba(255, 255, 255, 0.7);
+}
+.canvas.theme-red .content-block {
+    background-color: rgba(255, 255, 255, 0.15);
+}
+.canvas.theme-red .content-block h1,
+.canvas.theme-red .content-block p {
+    color: white;
+}
+
 .canvas.theme-blue .content-block h1 { color: #2980b9; }
 .canvas.theme-green .content-block h1 { color: #27ae60; }
-.canvas.theme-red .content-block h1 { color: #c0392b; }
-
 
 /* Режим экспорта */
 .export-mode .zone-title, .export-mode .drop-area span { display: none; }
 .export-mode .drop-area { border-color: transparent; min-height: auto; padding: 0; }
 .export-mode .content-block { border-color: transparent !important; }
 .export-mode .delete-btn { display: none !important; }
+.export-mode .content-wrapper {
+    overflow: hidden;
+}

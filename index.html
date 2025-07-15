@@ -16,7 +16,6 @@
             <div class="sidebar-section">
                 <h3>Выбор шаблона</h3>
                 <div class="template-selector">
-                    <!-- ИЗМЕНЕНО: Добавлены data-атрибуты для тем, чтобы JS знал, какой класс применять -->
                     <div class="theme-option active" data-color="#3498db" data-theme="theme-blue" title="Синяя тема"></div>
                     <div class="theme-option" data-color="#2ecc71" data-theme="theme-green" title="Зеленая тема"></div>
                     <div class="theme-option" data-color="#e74c3c" data-theme="theme-red" title="Красная тема"></div>
@@ -25,25 +24,30 @@
 
             <div class="sidebar-section">
                 <h3>Макеты (Layouts)</h3>
-                <div class="sidebar-item" draggable="true" data-type="layout-full">Полная ширина (Full Width)</div>
-                <div class="sidebar-item" draggable="true" data-type="layout-half">Половина ширины (Half Width)</div>
+                <div class="sidebar-item" draggable="true" data-type="layout-full">Полная ширина</div>
+                <div class="sidebar-item" draggable="true" data-type="layout-half">Половина ширины</div>
             </div>
 
+            <!-- ИЗМЕНЕНО: Структура для аккордеонов -->
             <div class="sidebar-section">
                 <h3>Контент (Content)</h3>
-                <div class="sidebar-item" draggable="true" data-type="content-heading">Заголовок</div>
-                <div class="sidebar-item" draggable="true" data-type="content-paragraph">Параграф</div>
+                <div class="content-group">
+                    <div class="sidebar-item group-header">Текст</div>
+                    <div class="template-list" id="text-templates-container">
+                        <!-- Шаблоны текста будут вставлены сюда -->
+                    </div>
+                </div>
+                <div class="content-group">
+                    <div class="sidebar-item group-header">Изображение</div>
+                    <div class="template-list" id="image-templates-container">
+                        <!-- Шаблоны изображений будут вставлены сюда -->
+                    </div>
+                </div>
             </div>
 
             <div class="sidebar-section">
-                <h3>Изображения</h3>
-                <p>Перетащите на холст.</p>
-                <div class="image-templates">
-                    <div class="image-template" draggable="true" data-type="content-image-color" data-value="#3498db" style="background-color: #3498db;"></div>
-                    <div class="image-template" draggable="true" data-type="content-image-color" data-value="#f1c40f" style="background-color: #f1c40f;"></div>
-                    <div class="image-template" draggable="true" data-type="content-image-color" data-value="#2ecc71" style="background-color: #2ecc71;"></div>
-                </div>
-                <label for="image-upload" class="upload-btn">Загрузить</label>
+                <h3>Ваши медиа</h3>
+                <label for="image-upload" class="upload-btn">Загрузить изображение</label>
                 <input type="file" id="image-upload" accept="image/*" style="display: none;">
                 <div id="user-images" class="image-templates"></div>
             </div>
@@ -58,24 +62,17 @@
         <div class="resizer"></div>
 
         <main class="canvas-area">
-            <!-- ИЗМЕНЕНО: Добавлена тема по умолчанию, чтобы страница сразу выглядела стилизованной -->
             <div id="canvas" class="canvas theme-blue">
-                <div class="canvas-zone">
+                <div class="canvas-zone" id="header-zone">
                     <div class="zone-title">Header Zone</div>
                     <div class="drop-area"><span>Drop Layout or Content Here</span></div>
                 </div>
-                
-                <!-- ИЗМЕНЕНО: Добавлен ID и специальная структура для Main Content, чтобы отличать эту зону -->
                 <div class="canvas-zone" id="main-content-zone">
                     <div class="zone-title">Main Content</div>
-                    <div class="main-content-rows">
-                        <!-- Новые ряды с макетами будут добавляться сюда -->
-                    </div>
-                    <!-- Эта зона теперь предназначена только для добавления новых рядов -->
+                    <div class="main-content-rows"></div>
                     <div class="drop-area"><span>Drop a new Layout Row Here</span></div>
                 </div>
-
-                <div class="canvas-zone">
+                <div class="canvas-zone" id="footer-zone">
                     <div class="zone-title">Footer Zone</div>
                     <div class="drop-area"><span>Drop Layout or Content Here</span></div>
                 </div>

@@ -1,6 +1,6 @@
 import { createFullWidthLayout, createHalfWidthLayout } from './components/content.js';
-import { addTextBlock } from './components/text.js';
-import { addImageBlock, initImageUpload } from './components/image.js';
+import { addTextBlock, getTextTemplates } from './components/text.js';
+import { addImageBlock, getImageTemplates, initImageUpload } from './components/image.js';
 import { initTemplateManager } from './components/template.js';
 import { initExportManager } from './utils/export.js';
 import { deselectAllBlocks } from './utils/interactions.js';
@@ -8,24 +8,74 @@ import { deselectAllBlocks } from './utils/interactions.js';
 document.addEventListener('DOMContentLoaded', () => {
     const canvas = document.getElementById('canvas');
     
-    // Инициализация всех модулей
+    // Инициализация базовых модулей
     initTemplateManager();
     initExportManager(canvas);
     initImageUpload();
+    populateTemplateAccordions();
+
+    /**
+     * Проверяет, не выйдет ли новый элемент за пределы холста.
+     * @param {number} newElementHeight - Примерная высота нового элемента.
+     * @returns {boolean} - True, если есть переполнение.
+     */
+    function isCanvasOverflowing(newElementHeight = 110) {
+        const canvasPaddings = 80; // 40px сверху + 40px снизу
+        const maxContentHeight = canvas.offsetHeight - canvasPaddings;
+        
+        let currentContentHeight = 0;
+        // Суммируем высоту всех зон и рядов
+        canvas.querySelectorAll('#header-zone, #footer-zone, .main-content-rows > *').forEach(el => {
+            currentContentHeight += el.offsetHeight;
+        });
+        
+        // Учитываем отступы между рядами
+        const gaps = Math.max(0, canvas.querySelectorAll('.main-content-rows > *').length - 1) * 10;
+        currentContentHeight += gaps;
+
+        return (currentContentHeight + newElementHeight) > maxContentHeight;
+    }
+
+    /**
+     * Заполняет аккордеоны в сайдбаре шаблонами.
+     */
+    function populateTemplateAccordions() {
+        const textContainer = document.getElementById('text-templates-container');
+        const imageContainer = document.getElementById('image-templates-container');
+
+        // Заполняем шаблоны текста
+        getTextTemplates().forEach(template => {
+            const item = document.createElement('div');
+            item.className = 'template-list-item';
+            item.textContent = template.name;
+            item.draggable = true;
+            item.dataset.type = 'content-text';
+            item.dataset.template = JSON.stringify(template.data);
+            textContainer.appendChild(item);
+        });
+
+        // ИСПРАВЛЕНО: Заполняем шаблоны изображений
+        getImageTemplates().forEach(template => {
+            const item = document.createElement('div');
+            item.className = 'template-list-item';
+            item.textContent = template.name;
+            item.draggable = true;
+            item.dataset.type = 'content-image';
+            item.dataset.template = JSON.stringify(template.data);
+            imageContainer.appendChild(item);
+        });
+    }
 
     // --- Централизованная логика Drag & Drop ---
-
-    // Устанавливаем данные для перетаскивания для всех элементов в сайдбаре
-    document.querySelectorAll('.sidebar [draggable="true"]').forEach(item => {
-        item.addEventListener('dragstart', (e) => {
-            e.dataTransfer.setData('text/plain', item.dataset.type);
-            if (item.dataset.value) {
-                e.dataTransfer.setData('text/value', item.dataset.value);
+    document.querySelector('.sidebar').addEventListener('dragstart', (e) => {
+        if (e.target.draggable) {
+            e.dataTransfer.setData('text/plain', e.target.dataset.type);
+            if (e.target.dataset.template) {
+                e.dataTransfer.setData('template', e.target.dataset.template);
             }
-        });
+        }
     });
 
-    // Используем делегирование событий для обработки всех drop-зон на холсте
     canvas.addEventListener('dragover', (e) => {
         const dropArea = e.target.closest('.drop-area');
         if (dropArea) {
@@ -50,20 +100,22 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // Главный обработчик сброса элемента
     function handleDrop(e, targetArea) {
         const type = e.dataTransfer.getData('text/plain');
-        const value = e.dataTransfer.getData('text/value');
+        const templateData = e.dataTransfer.getData('template');
         const isLayout = type.startsWith('layout-');
         
         if (isLayout) {
+            if (isCanvasOverflowing()) {
+                alert("Невозможно добавить новый макет: достигнут предел высоты страницы.");
+                return;
+            }
             handleLayoutDrop(type, targetArea);
         } else {
-            handleContentDrop(type, value, targetArea);
+            handleContentDrop(type, templateData, targetArea);
         }
     }
 
-    // Обработчик для сброса МАКЕТОВ
     function handleLayoutDrop(type, targetArea) {
         const mainContentZone = document.getElementById('main-content-zone');
         const isMainZone = mainContentZone.contains(targetArea);
@@ -76,35 +128,29 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         if (isMainZone) {
-            // В главной зоне ("Main Content") добавляем новый ряд
             const rowsContainer = mainContentZone.querySelector('.main-content-rows');
             rowsContainer.appendChild(newLayoutElement);
         } else {
-            // В Header и Footer просто заменяем содержимое
             targetArea.replaceWith(newLayoutElement);
         }
     }
 
-    // Обработчик для сброса КОНТЕНТА
-    function handleContentDrop(type, value, targetArea) {
-        // Контент можно бросать только в пустую зону, которая не является контейнером для рядов
-        if (targetArea.parentElement.classList.contains('layout-container') || targetArea.parentElement.classList.contains('main-content-rows') || targetArea.parentElement.classList.contains('canvas-zone')) {
-            switch (type) {
-                case 'content-heading':
-                    addTextBlock('h1', 'Новый заголовок', targetArea);
-                    break;
-                case 'content-paragraph':
-                    addTextBlock('p', 'Новый параграф...', targetArea);
-                    break;
-                case 'content-image-color':
-                    addImageBlock({ type: 'color', value }, targetArea);
-                    break;
-                case 'content-image-url':
-                    addImageBlock({ type: 'url', value }, targetArea);
-                    break;
-            }
+    function handleContentDrop(type, templateData, targetArea) {
+        const data = JSON.parse(templateData);
+        if (type === 'content-text') {
+            addTextBlock(data, targetArea);
+        } else if (type === 'content-image') {
+            addImageBlock(data, targetArea);
         }
     }
+
+    // --- Логика для аккордеонов ---
+    document.querySelectorAll('.group-header').forEach(header => {
+        header.addEventListener('click', () => {
+            const group = header.parentElement;
+            group.classList.toggle('active');
+        });
+    });
 
     // Глобальные слушатели
     document.addEventListener('click', (e) => {
@@ -123,5 +169,5 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
     
-    console.log("Веб-редактор (v3) успешно инициализирован.");
+    console.log("Веб-редактор (v7) успешно инициализирован.");
 });
