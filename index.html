@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Веб-редактор страниц</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📄</text></svg>">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+
+    <div class="editor-container">
+        <!-- ================================================== -->
+        <!-- Левая панель: Панель редактирования (Sidebar)      -->
+        <!-- ================================================== -->
+        <aside class="sidebar">
+            <div class="sidebar-section">
+                <h3>Выбор шаблона</h3>
+                <div class="template-selector">
+                    <div class="theme-option active" data-color="#3498db" style="background-color: #3498db;" title="Синяя тема"></div>
+                    <div class="theme-option" data-color="#2ecc71" style="background-color: #2ecc71;" title="Зеленая тема"></div>
+                    <div class="theme-option" data-color="#e74c3c" style="background-color: #e74c3c;" title="Красная тема"></div>
+                </div>
+            </div>
+
+            <!-- ИЗМЕНЕНО: Теперь это перетаскиваемые макеты, а не кнопки -->
+            <div class="sidebar-section">
+                <h3>Макеты (Layouts)</h3>
+                <div class="sidebar-item" draggable="true" data-type="layout-full">Полная ширина (Full Width)</div>
+                <div class="sidebar-item" draggable="true" data-type="layout-half">Половина ширины (Half Width)</div>
+            </div>
+
+            <!-- ИЗМЕНЕНО: Теперь это перетаскиваемый контент -->
+            <div class="sidebar-section">
+                <h3>Контент (Content)</h3>
+                <div class="sidebar-item" draggable="true" data-type="content-heading">Заголовок</div>
+                <div class="sidebar-item" draggable="true" data-type="content-paragraph">Параграф</div>
+            </div>
+
+            <div class="sidebar-section">
+                <h3>Изображения</h3>
+                <p>Перетащите на холст.</p>
+                <div class="image-templates">
+                    <div class="image-template" draggable="true" data-type="content-image-color" data-value="#3498db" style="background-color: #3498db;"></div>
+                    <div class="image-template" draggable="true" data-type="content-image-color" data-value="#f1c40f" style="background-color: #f1c40f;"></div>
+                    <div class="image-template" draggable="true" data-type="content-image-color" data-value="#2ecc71" style="background-color: #2ecc71;"></div>
+                </div>
+                <label for="image-upload" class="upload-btn">Загрузить</label>
+                <input type="file" id="image-upload" accept="image/*" style="display: none;">
+                <div id="user-images" class="image-templates"></div>
+            </div>
+
+            <div class="sidebar-section">
+                <h3>Экспорт</h3>
+                <button id="export-png">Экспорт в PNG</button>
+                <button id="export-pdf">Экспорт в PDF</button>
+            </div>
+        </aside>
+
+        <div class="resizer"></div>
+
+        <!-- ================================================== -->
+        <!-- Правая область: Превью документа (Canvas)          -->
+        <!-- ================================================== -->
+        <main class="canvas-area">
+            <div id="canvas" class="canvas">
+                <!-- ИЗМЕНЕНО: Добавлена начальная структура зон -->
+                <div class="canvas-zone">
+                    <div class="zone-title">Header Zone</div>
+                    <div class="drop-area"><span>Drop Layout or Content Here</span></div>
+                </div>
+                <div class="canvas-zone">
+                    <div class="zone-title">Main Content</div>
+                    <div class="drop-area"><span>Drop Layout or Content Here</span></div>
+                </div>
+                <div class="canvas-zone">
+                    <div class="zone-title">Footer Zone</div>
+                    <div class="drop-area"><span>Drop Layout or Content Here</span></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="editor.js" type="module"></script>
+</body>
+</html>

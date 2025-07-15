@@ -1,0 +1,216 @@
+/* ================================================== */
+/* CSS Переменные и Основные стили                    */
+/* ================================================== */
+:root {
+    --primary-color: #3498db;
+    --sidebar-bg: #2c3e50; /* Темный сайдбар */
+    --sidebar-text: #ecf0f1;
+    --canvas-bg: #ffffff;
+    --border-color: #34495e;
+    --text-color: #333;
+    --resizer-color: #d1d5db;
+    --zone-border-color: #d1d5db;
+    --zone-placeholder-color: #9ca3af;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    margin: 0;
+    overflow: hidden;
+    color: var(--text-color);
+    background-color: #f3f4f6;
+}
+
+.editor-container {
+    display: flex;
+    height: 100vh;
+}
+
+/* ================================================== */
+/* Левая панель (Sidebar)                             */
+/* ================================================== */
+.sidebar {
+    width: 300px;
+    min-width: 250px;
+    max-width: 500px;
+    background-color: var(--sidebar-bg);
+    color: var(--sidebar-text);
+    border-right: 1px solid var(--border-color);
+    padding: 20px;
+    overflow-y: auto;
+    box-sizing: border-box;
+    user-select: none;
+}
+
+.sidebar-section {
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--border-color);
+}
+.sidebar-section:last-child { border-bottom: none; }
+
+.sidebar h3 {
+    margin-top: 0;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #95a5a6;
+}
+
+/* ИЗМЕНЕНО: Стили для перетаскиваемых элементов */
+.sidebar-item {
+    padding: 12px;
+    background-color: #34495e;
+    border-radius: 4px;
+    margin-bottom: 10px;
+    cursor: grab;
+    transition: background-color 0.2s;
+}
+.sidebar-item:hover {
+    background-color: #4e6a85;
+}
+.sidebar-item:active {
+    cursor: grabbing;
+}
+
+.upload-btn {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    background-color: var(--primary-color);
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    text-align: center;
+    font-size: 14px;
+    margin-top: 10px;
+}
+.upload-btn:hover { background-color: #2980b9; }
+
+.template-selector { display: flex; gap: 15px; }
+.theme-option {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 3px solid transparent;
+    transition: border-color 0.2s, transform 0.2s;
+    box-sizing: border-box;
+}
+.theme-option:hover { transform: scale(1.1); }
+.theme-option.active {
+    border-color: white; /* ИСПРАВЛЕНО: рамка для активной темы */
+    transform: scale(1.1);
+}
+
+/* ================================================== */
+/* Область холста и Зоны                              */
+/* ================================================== */
+.resizer { width: 5px; cursor: col-resize; background: var(--resizer-color); }
+.resizer:hover { background: var(--primary-color); }
+
+.canvas-area {
+    flex-grow: 1;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 30px;
+    overflow: auto;
+    background-color: #e9ebee;
+}
+
+.canvas {
+    width: 794px;
+    height: 1123px;
+    background-color: var(--canvas-bg);
+    box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    position: relative;
+    padding: 40px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    /* ИЗМЕНЕНО: Убрана сетка */
+}
+
+.canvas-zone {
+    width: 100%;
+}
+
+.zone-title {
+    text-align: center;
+    color: var(--zone-placeholder-color);
+    margin-bottom: 10px;
+    font-weight: 500;
+}
+
+.drop-area {
+    border: 2px dashed var(--zone-border-color);
+    border-radius: 8px;
+    min-height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--zone-placeholder-color);
+    transition: border-color 0.2s, background-color 0.2s;
+    padding: 10px;
+    box-sizing: border-box;
+    width: 100%;
+}
+
+/* Визуальный отклик при перетаскивании */
+.drop-area.drag-over {
+    border-color: var(--primary-color);
+    background-color: rgba(52, 152, 219, 0.05);
+}
+
+/* Контейнер для макетов (например, для двух колонок) */
+.layout-container {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+}
+
+/* ================================================== */
+/* Блоки контента (после добавления)                  */
+/* ================================================== */
+.content-block {
+    position: relative; /* ИЗМЕНЕНО: теперь позиционирование внутри flex-контейнеров */
+    min-height: 50px;
+    width: 100%;
+    cursor: move;
+    border: 1px dashed transparent;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(52, 152, 219, 0.1);
+    padding: 10px;
+}
+.content-block:hover { border-color: var(--primary-color); }
+.content-block.selected { border: 2px solid var(--primary-color); z-index: 100; }
+
+.content-wrapper { width: 100%; height: 100%; outline: none; }
+.content-wrapper img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+
+/* Элементы управления остаются прежними, но теперь они абсолютны относительно блока */
+.resize-handle, .delete-btn { display: none; position: absolute; }
+.content-block.selected .resize-handle, .content-block.selected .delete-btn { display: block; }
+.delete-btn { top: -12px; right: -12px; width: 24px; height: 24px; background: #e74c3c; color: white; border: 2px solid white; border-radius: 50%; cursor: pointer; font-size: 14px; line-height: 20px; text-align: center; z-index: 101; }
+.resize-handle { width: 10px; height: 10px; background: var(--primary-color); border: 1px solid white; border-radius: 50%; z-index: 101; }
+.resize-handle.se { bottom: -5px; right: -5px; cursor: se-resize; }
+.resize-handle.sw { bottom: -5px; left: -5px; cursor: sw-resize; }
+.resize-handle.ne { top: -5px; right: -5px; cursor: ne-resize; }
+.resize-handle.nw { top: -5px; left: -5px; cursor: nw-resize; }
+
+/* Изображения в сайдбаре */
+.image-templates { display: grid; grid-template-columns: repeat(auto-fill, minmax(60px, 1fr)); gap: 10px; margin-top: 10px; }
+.image-template { width: 100%; padding-top: 100%; position: relative; border-radius: 5px; cursor: grab; background-size: cover; background-position: center; border: 1px solid var(--border-color); }
+.image-template:active { cursor: grabbing; }
+
+/* Режим экспорта */
+.export-mode .zone-title, .export-mode .drop-area span { display: none; }
+.export-mode .drop-area { border-color: transparent; min-height: auto; padding: 0; }
+.export-mode .content-block { border-color: transparent !important; }
+.export-mode .resize-handle, .export-mode .delete-btn { display: none !important; }
