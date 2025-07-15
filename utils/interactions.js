@@ -18,24 +18,28 @@ export function makeInteractive(block) {
     deleteBtn.innerHTML = '×';
     deleteBtn.title = 'Удалить блок';
     
-    // ИЗМЕНЕНО: Новая логика удаления
+    // ИЗМЕНЕНО: Полностью новая, умная логика удаления
     deleteBtn.addEventListener('click', (e) => {
         e.stopPropagation();
-        const dropArea = block.closest('.drop-area');
-        if (dropArea) {
-            // Создаем новый пустой плейсхолдер
-            const placeholder = document.createElement('span');
-            placeholder.textContent = 'Drop Content Here';
+        
+        // Находим родительский элемент, который нужно удалить.
+        // Это может быть либо .drop-area (в Header/Footer), либо .layout-container (в Main Content)
+        const removableParent = block.closest('.drop-area.has-content, .layout-container');
+        
+        if (removableParent) {
+            const mainContentRows = document.querySelector('.main-content-rows');
             
-            // Заменяем всю drop-зону с контентом на новый плейсхолдер
-            dropArea.replaceWith(placeholder);
-            
-            // Важно: чтобы можно было снова бросить элемент,
-            // нужно обернуть плейсхолдер в новую drop-зону.
-            const newDropArea = document.createElement('div');
-            newDropArea.className = 'drop-area';
-            newDropArea.appendChild(placeholder);
-            placeholder.replaceWith(newDropArea);
+            // Проверяем, находится ли удаляемый элемент внутри основной зоны
+            if (mainContentRows.contains(removableParent)) {
+                // Если да, просто удаляем этот ряд (removableParent)
+                removableParent.remove();
+            } else {
+                // Если это Header или Footer, заменяем его на пустую drop-зону
+                const newDropArea = document.createElement('div');
+                newDropArea.className = 'drop-area';
+                newDropArea.innerHTML = '<span>Drop Layout or Content Here</span>';
+                removableParent.replaceWith(newDropArea);
+            }
         }
     });
     
