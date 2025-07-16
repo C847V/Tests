@@ -9,7 +9,6 @@ export function initTemplateManager(canvas) {
             option.classList.add('active');
             
             const color = option.dataset.color;
-            // ИСПРАВЛЕНО: Применяем цвет к переданному элементу canvas
             canvas.style.backgroundColor = color;
         });
     });

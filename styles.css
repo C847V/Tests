@@ -45,9 +45,14 @@ body {
 
 .sidebar-section {
     margin-bottom: 0;
-    padding-bottom: 0;
-    border-bottom: none;
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--border-color);
 }
+.sidebar-section:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
 
 .sidebar h3 {
     margin-top: 0;
@@ -106,13 +111,24 @@ body {
     border-top: none;
 }
 
-/* НОВЫЕ СТИЛИ для выбора шаблона */
+.template-list-item {
+    padding: 10px 15px;
+    background-color: #fff;
+    border: 1px solid #eee;
+    border-radius: 6px;
+    margin-top: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+.template-list-item:hover {
+    background-color: #f0f8ff;
+    border-color: var(--primary-color);
+}
+
 .template-selector { 
     display: flex; 
     gap: 15px; 
-    padding-bottom: 15px;
-    border-bottom: 1px solid var(--border-color);
-    margin-bottom: 15px;
 }
 .theme-option { 
     width: 30px; 
@@ -130,7 +146,6 @@ body {
     border-color: var(--primary-color);
     box-shadow: 0 0 0 2px var(--primary-color);
 }
-
 
 /* ================================================== */
 /* Form Elements (NEW DESIGN)                         */
@@ -215,7 +230,7 @@ input:checked + span::before {
     background-color: #fff;
 }
 
-.sidebar-btn {
+.sidebar-btn, .upload-btn {
     background-color: var(--primary-color);
     color: white;
     text-align: center;
@@ -226,8 +241,10 @@ input:checked + span::before {
     border-radius: 6px;
     width: 100%;
     margin-bottom: 5px;
+    display: block; /* Для <label> */
+    box-sizing: border-box; /* Для <label> */
 }
-.sidebar-btn:hover {
+.sidebar-btn:hover, .upload-btn:hover {
     background-color: #2980b9;
 }
 

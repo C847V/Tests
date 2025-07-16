@@ -29,9 +29,29 @@
                 <button class="sidebar-btn" id="set-half-width">半分の幅</button>
             </div>
 
-            <!-- ИСПРАВЛЕНО: Каждая группа теперь в своей секции -->
             <div class="sidebar-section">
-                <div class="content-group"> <!-- Убран класс active -->
+                <div class="content-group">
+                    <div class="sidebar-item group-header">
+                        <svg class="icon" viewBox="0 0 24 24"><path fill="currentColor" d="M17,5V12.09L19.5,9.59L20.91,11L16,15.91L11.09,11L12.5,9.59L15,12.09V5H17M3,3H21V19H3V3M5,5V17H19V5H5Z" /></svg>
+                        <span>テキスト</span>
+                    </div>
+                    <div class="template-list" id="text-templates-container"></div>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <div class="content-group">
+                    <div class="sidebar-item group-header">
+                        <svg class="icon" viewBox="0 0 24 24"><path fill="currentColor" d="M21.58,16.09L19.67,14.18L18.26,15.59L20.17,17.5L18.26,19.41L19.67,20.82L21.58,18.91L23,20.33L21.58,21.75L19.67,19.84L17.76,21.75L16.34,20.33L18.24,18.43L16.34,16.5L17.76,15.09L19.67,17L21.58,15.09L23,16.5L21.58,17.91V16.09M19,12A1,1 0 0,0 18,11A1,1 0 0,0 17,12A1,1 0 0,0 18,13A1,1 0 0,0 19,12M22,8.5C22,9.88 20.88,11 19.5,11C18.12,11 17,9.88 17,8.5C17,7.12 18.12,6 19.5,6C20.88,6 22,7.12 22,8.5M14,5H4A2,2 0 0,0 2,7V19A2,2 0 0,0 4,21H14A2,2 0 0,0 16,19V12.08C15.72,12.03 15.45,12 15.17,12C15.11,12 15.06,12 15,12.03V19H4V7H14V10.25C14.33,10.09 14.67,10 15,10C15.09,10 15.19,10 15.28,10.04L14,5Z" /></svg>
+                        <span>画像</span>
+                    </div>
+                    <div class="template-list" id="image-templates-container"></div>
+                </div>
+            </div>
+
+            <!-- ИЗМЕНЕНО: Возвращаем секцию для графиков -->
+            <div class="sidebar-section">
+                <div class="content-group">
                     <div class="sidebar-item group-header">
                         <svg class="icon" viewBox="0 0 24 24"><path fill="currentColor" d="M16,11.78L20.24,4.45L21.66,5.87L17.41,13.2L16,11.78M15.5,13.25L14.08,14.67L11.5,12.09L8.92,14.67L7.5,13.25L11.5,9.25L15.5,13.25M5,18L10,13L11.5,14.5L6.42,19.58L5,18M3,20L4.42,18.58L2,16.17L3,15.17L5.83,18L7.25,16.58L3.83,13.17L2.41,14.59L6,18.17L5,19.17L2,16.17V20H3Z" /></svg>
                         <span>定量情報を追加する</span>
@@ -66,23 +86,10 @@
             </div>
 
             <div class="sidebar-section">
-                <div class="content-group">
-                    <div class="sidebar-item group-header">
-                        <svg class="icon" viewBox="0 0 24 24"><path fill="currentColor" d="M17,5V12.09L19.5,9.59L20.91,11L16,15.91L11.09,11L12.5,9.59L15,12.09V5H17M3,3H21V19H3V3M5,5V17H19V5H5Z" /></svg>
-                        <span>テキスト</span>
-                    </div>
-                    <div class="template-list" id="text-templates-container"></div>
-                </div>
-            </div>
-
-            <div class="sidebar-section">
-                <div class="content-group">
-                    <div class="sidebar-item group-header">
-                        <svg class="icon" viewBox="0 0 24 24"><path fill="currentColor" d="M21.58,16.09L19.67,14.18L18.26,15.59L20.17,17.5L18.26,19.41L19.67,20.82L21.58,18.91L23,20.33L21.58,21.75L19.67,19.84L17.76,21.75L16.34,20.33L18.24,18.43L16.34,16.5L17.76,15.09L19.67,17L21.58,15.09L23,16.5L21.58,17.91V16.09M19,12A1,1 0 0,0 18,11A1,1 0 0,0 17,12A1,1 0 0,0 18,13A1,1 0 0,0 19,12M22,8.5C22,9.88 20.88,11 19.5,11C18.12,11 17,9.88 17,8.5C17,7.12 18.12,6 19.5,6C20.88,6 22,7.12 22,8.5M14,5H4A2,2 0 0,0 2,7V19A2,2 0 0,0 4,21H14A2,2 0 0,0 16,19V12.08C15.72,12.03 15.45,12 15.17,12C15.11,12 15.06,12 15,12.03V19H4V7H14V10.25C14.33,10.09 14.67,10 15,10C15.09,10 15.19,10 15.28,10.04L14,5Z" /></svg>
-                        <span>画像</span>
-                    </div>
-                    <div class="template-list" id="image-templates-container"></div>
-                </div>
+                <h3>あなたのメディア</h3>
+                <label for="image-upload" class="upload-btn">画像をアップロード</label>
+                <input type="file" id="image-upload" accept="image/*" style="display: none;">
+                <div id="user-images" class="image-templates"></div>
             </div>
 
             <div class="sidebar-section">

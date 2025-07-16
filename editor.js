@@ -10,14 +10,11 @@ document.addEventListener('DOMContentLoaded', () => {
     
     initTemplateManager(canvas);
     initExportManager(canvas);
-    initImageUpload(); // Эта функция теперь пустая, но оставим для структуры
+    initImageUpload(addBlockToCanvas); 
     populateTemplateAccordions();
 
     function addBlockToCanvas(createBlockFunction, data) {
         const block = createBlockFunction(data);
-        // Если createBlockFunction вернула null (как в случае с 'upload'), ничего не делаем
-        if (!block) return;
-
         const canvasRect = canvas.getBoundingClientRect();
         const blockWidth = parseInt(block.style.width) || 300;
         const blockHeight = parseInt(block.style.height) || 150;
@@ -26,12 +23,6 @@ document.addEventListener('DOMContentLoaded', () => {
         canvas.appendChild(block);
         makeInteractive(block, canvas);
     }
-
-    // НОВОЕ: Слушатель для асинхронного добавления блоков (например, после загрузки файла)
-    document.addEventListener('addBlock', (e) => {
-        const { createFn, data } = e.detail;
-        addBlockToCanvas(createFn, data);
-    });
 
     function populateTemplateAccordions() {
         const textContainer = document.getElementById('text-templates-container');
