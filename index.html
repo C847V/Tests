@@ -28,20 +28,15 @@
                 <div class="sidebar-item" draggable="true" data-type="layout-half">Половина ширины</div>
             </div>
 
-            <!-- ИЗМЕНЕНО: Структура для аккордеонов -->
             <div class="sidebar-section">
                 <h3>Контент (Content)</h3>
                 <div class="content-group">
                     <div class="sidebar-item group-header">Текст</div>
-                    <div class="template-list" id="text-templates-container">
-                        <!-- Шаблоны текста будут вставлены сюда -->
-                    </div>
+                    <div class="template-list" id="text-templates-container"></div>
                 </div>
                 <div class="content-group">
                     <div class="sidebar-item group-header">Изображение</div>
-                    <div class="template-list" id="image-templates-container">
-                        <!-- Шаблоны изображений будут вставлены сюда -->
-                    </div>
+                    <div class="template-list" id="image-templates-container"></div>
                 </div>
             </div>
 
@@ -63,18 +58,20 @@
 
         <main class="canvas-area">
             <div id="canvas" class="canvas theme-blue">
+                <!-- ИЗМЕНЕНО: Структура теперь одинаковая для всех зон -->
                 <div class="canvas-zone" id="header-zone">
                     <div class="zone-title">Header Zone</div>
-                    <div class="drop-area"><span>Drop Layout or Content Here</span></div>
+                    <div class="content-rows drop-area"></div>
                 </div>
+                
                 <div class="canvas-zone" id="main-content-zone">
                     <div class="zone-title">Main Content</div>
-                    <div class="main-content-rows"></div>
-                    <div class="drop-area"><span>Drop a new Layout Row Here</span></div>
+                    <div class="content-rows drop-area"></div>
                 </div>
+
                 <div class="canvas-zone" id="footer-zone">
                     <div class="zone-title">Footer Zone</div>
-                    <div class="drop-area"><span>Drop Layout or Content Here</span></div>
+                    <div class="content-rows drop-area"></div>
                 </div>
             </div>
         </main>

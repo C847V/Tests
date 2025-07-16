@@ -166,19 +166,36 @@ body {
     transition: background-color 0.3s, border-color 0.3s;
 }
 
-.canvas-zone { width: 100%; }
-#header-zone, #footer-zone { flex-shrink: 0; }
+.canvas-zone { 
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+}
+#header-zone { height: 150px; flex-shrink: 0; }
+#footer-zone { height: 150px; flex-shrink: 0; }
 #main-content-zone {
     flex-grow: 1;
     min-height: 0;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
 }
-.main-content-rows {
+
+.content-rows {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 20px;
+    width: 100%;
+    height: 100%;
+    align-content: flex-start;
+}
+.content-rows:empty::before {
+    content: 'Drop Layout Here';
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    color: var(--zone-placeholder-color);
+    border: 2px dashed var(--zone-border-color);
+    border-radius: 8px;
 }
 
 .zone-title { text-align: center; color: var(--zone-placeholder-color); margin-bottom: 10px; font-weight: 500; }
@@ -186,7 +203,6 @@ body {
 .drop-area {
     border: 2px dashed var(--zone-border-color);
     border-radius: 8px;
-    min-height: 100px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -195,21 +211,27 @@ body {
     padding: 10px;
     box-sizing: border-box;
     width: 100%;
+    min-height: 100px;
 }
-#main-content-zone > .drop-area {
-    flex-grow: 1;
-}
+
 .drop-area.drag-over { border-color: var(--primary-color); background-color: rgba(52, 152, 219, 0.05); }
 
-/* ИЗМЕНЕНО: Задаем фиксированную высоту для всех блоков с контентом */
 .drop-area.has-content {
     padding: 0;
     border-style: solid;
-    height: 200px;
-    min-height: 200px;
+    /* ИЗМЕНЕНО: Убираем flex-выравнивание, когда есть контент */
+    display: block;
 }
 
-.layout-container { display: flex; gap: 10px; width: 100%; }
+.layout-container { 
+    display: flex; 
+    gap: 10px; 
+    width: 100%;
+    height: 150px;
+}
+.layout-container .drop-area {
+    height: 100%;
+}
 
 /* ================================================== */
 /* Блоки контента                                     */
@@ -239,7 +261,6 @@ body {
     height: 100%;
     outline: none;
     overflow: hidden;
-    /* ИЗМЕНЕНО: Добавляем принудительный перенос длинных слов */
     word-break: break-all;
 }
 .content-wrapper img {
@@ -268,7 +289,7 @@ body {
     border-top: 8px solid #c0392b;
 }
 .canvas.theme-red .zone-title,
-.canvas.theme-red .drop-area span {
+.canvas.theme-red .content-rows:empty::before {
     color: rgba(255, 255, 255, 0.7);
 }
 .canvas.theme-red .content-block {
