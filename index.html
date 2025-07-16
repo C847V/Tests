@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Веб-редактор страниц</title>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📄</text></svg>">
+    <title>Web Page Editor - Free Canvas</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎨</text></svg>">
     <link rel="stylesheet" href="styles.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -14,66 +14,51 @@
     <div class="editor-container">
         <aside class="sidebar">
             <div class="sidebar-section">
-                <h3>Выбор шаблона</h3>
+                <h3>Choose Template</h3>
                 <div class="template-selector">
-                    <div class="theme-option active" data-color="#3498db" data-theme="theme-blue" title="Синяя тема"></div>
-                    <div class="theme-option" data-color="#2ecc71" data-theme="theme-green" title="Зеленая тема"></div>
-                    <div class="theme-option" data-color="#e74c3c" data-theme="theme-red" title="Красная тема"></div>
+                    <div class="theme-option active" data-color="#3498db" data-theme="theme-blue" title="Blue Theme"></div>
+                    <div class="theme-option" data-color="#2ecc71" data-theme="theme-green" title="Green Theme"></div>
+                    <div class="theme-option" data-color="#e74c3c" data-theme="theme-red" title="Red Theme"></div>
                 </div>
             </div>
 
+            <!-- НОВОЕ: Секция для управления шириной выделенного блока -->
             <div class="sidebar-section">
-                <h3>Макеты (Layouts)</h3>
-                <div class="sidebar-item" draggable="true" data-type="layout-full">Полная ширина</div>
-                <div class="sidebar-item" draggable="true" data-type="layout-half">Половина ширины</div>
+                <h3>Block Width</h3>
+                <button class="sidebar-btn" id="set-full-width">Full Width</button>
+                <button class="sidebar-btn" id="set-half-width">Half Width</button>
             </div>
 
             <div class="sidebar-section">
-                <h3>Контент (Content)</h3>
+                <h3>Content (Double-click to add)</h3>
                 <div class="content-group">
-                    <div class="sidebar-item group-header">Текст</div>
+                    <div class="sidebar-item group-header">Text</div>
                     <div class="template-list" id="text-templates-container"></div>
                 </div>
                 <div class="content-group">
-                    <div class="sidebar-item group-header">Изображение</div>
+                    <div class="sidebar-item group-header">Image</div>
                     <div class="template-list" id="image-templates-container"></div>
                 </div>
             </div>
 
             <div class="sidebar-section">
-                <h3>Ваши медиа</h3>
-                <label for="image-upload" class="upload-btn">Загрузить изображение</label>
+                <h3>Your Media</h3>
+                <label for="image-upload" class="upload-btn">Upload Image</label>
                 <input type="file" id="image-upload" accept="image/*" style="display: none;">
                 <div id="user-images" class="image-templates"></div>
             </div>
 
             <div class="sidebar-section">
-                <h3>Экспорт</h3>
-                <button id="export-png">Экспорт в PNG</button>
-                <button id="export-pdf">Экспорт в PDF</button>
+                <h3>Export</h3>
+                <button id="export-png">Export as PNG</button>
+                <button id="export-pdf">Export as PDF</button>
             </div>
         </aside>
 
         <div class="resizer"></div>
 
         <main class="canvas-area">
-            <div id="canvas" class="canvas theme-blue">
-                <!-- ИЗМЕНЕНО: Структура теперь одинаковая для всех зон -->
-                <div class="canvas-zone" id="header-zone">
-                    <div class="zone-title">Header Zone</div>
-                    <div class="content-rows drop-area"></div>
-                </div>
-                
-                <div class="canvas-zone" id="main-content-zone">
-                    <div class="zone-title">Main Content</div>
-                    <div class="content-rows drop-area"></div>
-                </div>
-
-                <div class="canvas-zone" id="footer-zone">
-                    <div class="zone-title">Footer Zone</div>
-                    <div class="content-rows drop-area"></div>
-                </div>
-            </div>
+            <div id="canvas" class="canvas theme-blue"></div>
         </main>
     </div>
 

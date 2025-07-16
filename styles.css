@@ -1,5 +1,5 @@
 /* ================================================== */
-/* CSS Переменные и Основные стили                    */
+/* CSS Variables and Base Styles                      */
 /* ================================================== */
 :root {
     --primary-color: #3498db;
@@ -9,8 +9,6 @@
     --border-color: #34495e;
     --text-color: #333;
     --resizer-color: #d1d5db;
-    --zone-border-color: #d1d5db;
-    --zone-placeholder-color: #9ca3af;
 }
 
 body {
@@ -27,7 +25,7 @@ body {
 }
 
 /* ================================================== */
-/* Левая панель (Sidebar) и Аккордеон                 */
+/* Sidebar and Accordion                              */
 /* ================================================== */
 .sidebar {
     width: 300px;
@@ -57,54 +55,27 @@ body {
     color: #95a5a6;
 }
 
-.sidebar-item {
+.sidebar-item, .sidebar-btn {
     padding: 12px;
     background-color: #34495e;
     border-radius: 4px;
     margin-bottom: 10px;
-    cursor: grab;
-    transition: background-color 0.2s;
-}
-.sidebar-item:hover { background-color: #4e6a85; }
-.sidebar-item:active { cursor: grabbing; }
-
-.group-header {
     cursor: pointer;
-    position: relative;
+    transition: background-color 0.2s;
+    color: var(--sidebar-text);
+    border: none;
+    width: 100%;
+    text-align: left;
 }
-.group-header::after {
-    content: '▶';
-    position: absolute;
-    right: 15px;
-    top: 50%;
-    transform: translateY(-50%) rotate(0deg);
-    transition: transform 0.3s;
-    font-size: 10px;
-}
-.content-group.active .group-header::after {
-    transform: translateY(-50%) rotate(90deg);
-}
-.template-list {
-    max-height: 0;
-    overflow: hidden;
-    transition: max-height 0.3s ease-out;
-    padding-left: 10px;
-}
-.content-group.active .template-list {
-    max-height: 500px;
-    transition: max-height 0.4s ease-in;
-}
-.template-list-item {
-    padding: 10px;
-    background-color: #4e6a85;
-    border-radius: 4px;
-    margin-top: 8px;
-    cursor: grab;
-    font-size: 14px;
-}
-.template-list-item:hover {
-    background-color: #5d7c9d;
-}
+.sidebar-item:hover, .sidebar-btn:hover { background-color: #4e6a85; }
+
+.group-header { position: relative; }
+.group-header::after { content: '▶'; position: absolute; right: 15px; top: 50%; transform: translateY(-50%); transition: transform 0.3s; font-size: 10px; }
+.content-group.active .group-header::after { transform: translateY(-50%) rotate(90deg); }
+.template-list { max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out; padding-left: 10px; }
+.content-group.active .template-list { max-height: 500px; transition: max-height 0.4s ease-in; }
+.template-list-item { padding: 10px; background-color: #4e6a85; border-radius: 4px; margin-top: 8px; cursor: pointer; font-size: 14px; }
+.template-list-item:hover { background-color: #5d7c9d; }
 
 .upload-btn {
     width: 100%;
@@ -122,192 +93,143 @@ body {
 .upload-btn:hover { background-color: #2980b9; }
 
 .template-selector { display: flex; gap: 15px; }
-.theme-option {
-    width: 30px;
-    height: 30px;
-    border-radius: 50%;
-    cursor: pointer;
-    border: 3px solid #4e6a85;
-    transition: border-color 0.2s, transform 0.2s;
-    box-sizing: border-box;
-}
+.theme-option { width: 30px; height: 30px; border-radius: 50%; cursor: pointer; border: 3px solid #4e6a85; transition: border-color 0.2s, transform 0.2s; box-sizing: border-box; }
 .theme-option:hover { border-color: #95a5a6; }
-.theme-option.active {
-    border-color: white;
-    transform: scale(1.1);
-}
+.theme-option.active { border-color: white; transform: scale(1.1); }
 
 /* ================================================== */
-/* Область холста и Зоны                              */
+/* Canvas Area and Content Blocks                     */
 /* ================================================== */
 .resizer { width: 5px; cursor: col-resize; background: var(--resizer-color); }
 .resizer:hover { background: var(--primary-color); }
 
-.canvas-area {
-    flex-grow: 1;
-    display: flex;
-    justify-content: center;
-    align-items: flex-start;
-    padding: 30px;
-    overflow: auto;
-    background-color: #e9ebee;
-}
+.canvas-area { flex-grow: 1; display: flex; justify-content: center; align-items: flex-start; padding: 30px; overflow: auto; background-color: #e9ebee; }
 
 .canvas {
     width: 794px;
     height: 1123px; 
-    overflow: hidden;
     background-color: var(--canvas-bg);
     box-shadow: 0 0 15px rgba(0,0,0,0.1);
-    padding: 40px;
-    box-sizing: border-box;
-    display: flex;
-    flex-direction: column;
+    position: relative;
+    overflow: hidden;
     transition: background-color 0.3s, border-color 0.3s;
 }
 
-.canvas-zone { 
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-}
-#header-zone { height: 150px; flex-shrink: 0; }
-#footer-zone { height: 150px; flex-shrink: 0; }
-#main-content-zone {
-    flex-grow: 1;
-    min-height: 0;
-}
-
-.content-rows {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    width: 100%;
-    height: 100%;
-    align-content: flex-start;
-}
-.content-rows:empty::before {
-    content: 'Drop Layout Here';
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    height: 100%;
-    color: var(--zone-placeholder-color);
-    border: 2px dashed var(--zone-border-color);
-    border-radius: 8px;
-}
-
-.zone-title { text-align: center; color: var(--zone-placeholder-color); margin-bottom: 10px; font-weight: 500; }
-
-.drop-area {
-    border: 2px dashed var(--zone-border-color);
-    border-radius: 8px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--zone-placeholder-color);
-    transition: border-color 0.2s, background-color 0.2s;
-    padding: 10px;
-    box-sizing: border-box;
-    width: 100%;
-    min-height: 100px;
-}
-
-.drop-area.drag-over { border-color: var(--primary-color); background-color: rgba(52, 152, 219, 0.05); }
-
-.drop-area.has-content {
-    padding: 0;
-    border-style: solid;
-    /* ИЗМЕНЕНО: Убираем flex-выравнивание, когда есть контент */
-    display: block;
-}
-
-.layout-container { 
-    display: flex; 
-    gap: 10px; 
-    width: 100%;
-    height: 150px;
-}
-.layout-container .drop-area {
-    height: 100%;
-}
-
-/* ================================================== */
-/* Блоки контента                                     */
-/* ================================================== */
 .content-block {
-    position: relative;
-    width: 100%;
-    cursor: default;
-    border: 1px dashed transparent;
+    position: absolute;
+    min-height: 50px;
+    min-width: 100px;
+    width: 300px;
+    height: auto; 
+    cursor: move;
+    border: 1px dashed transparent; 
     box-sizing: border-box;
-    display: flex;
-    align-items: center;
-    justify-content: center;
     background-color: rgba(236, 240, 241, 0.7);
-    padding: 10px;
-    height: 100%;
+    display: flex;
+    flex-direction: column;
 }
-.content-block.has-bg-color {
+/* НОВОЕ: Делаем фон текстовых блоков прозрачным */
+.content-block.is-text {
     background-color: transparent;
-    padding: 0;
 }
+
 .content-block:hover { border-color: var(--primary-color); }
 .content-block.selected { border: 2px solid var(--primary-color); z-index: 100; }
+
+.content-block.full-width { width: 100%; left: 0 !important; }
+.content-block.half-width { width: 50%; }
 
 .content-wrapper {
     width: 100%;
     height: 100%;
     outline: none;
-    overflow: hidden;
+    overflow: visible;
+    padding: 10px;
+    box-sizing: border-box;
     word-break: break-all;
+    flex-grow: 1;
 }
-.content-wrapper img {
+.image-container {
     width: 100%;
     height: 100%;
-    object-fit: cover; 
-    pointer-events: none;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
 }
 
-.delete-btn { display: none; position: absolute; top: -12px; right: -12px; width: 24px; height: 24px; background: #e74c3c; color: white; border: 2px solid white; border-radius: 50%; cursor: pointer; font-size: 14px; line-height: 20px; text-align: center; z-index: 101; }
-.content-block.selected .delete-btn { display: block; }
+.image-description {
+    padding: 10px;
+    font-size: 14px;
+    color: #555;
+    background-color: #f9f9f9;
+    text-align: center;
+    outline: none;
+    flex-shrink: 0;
+}
 
-/* Изображения в сайдбаре */
+.content-block::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+    border-style: none;
+    box-sizing: border-box;
+}
+.content-block.border-solid::after { border: 8px solid #333; }
+.content-block.border-dashed::after { border: 8px dashed #555; }
+.content-block.border-groove::after { border: 8px groove #ccc; }
+.content-block.border-blue::after { border: 8px solid #3498db; }
+.content-block.border-red::after { border: 8px solid #e74c3c; }
+.content-block.border-green::after { border: 8px solid #2ecc71; }
+
+/* Controls */
+.delete-btn, .image-toolbar { display: none; position: absolute; z-index: 101; }
+.content-block.selected .delete-btn, .content-block.selected .image-toolbar { display: flex; }
+
+.delete-btn { top: -12px; right: -12px; width: 24px; height: 24px; background: #e74c3c; color: white; border: 2px solid white; border-radius: 50%; cursor: pointer; font-size: 14px; line-height: 20px; text-align: center; }
+
+.image-toolbar {
+    top: -45px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #34495e;
+    padding: 8px;
+    border-radius: 6px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    gap: 10px;
+    align-items: center;
+}
+.toolbar-select, .toolbar-btn {
+    background-color: #fff;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    padding: 5px 8px;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.resize-handle { display: none; position: absolute; z-index: 101; width: 10px; height: 10px; background: var(--primary-color); border: 1px solid white; border-radius: 50%; }
+.content-block.selected .resize-handle { display: block; }
+.resize-handle.se { bottom: -5px; right: -5px; cursor: se-resize; }
+.resize-handle.sw { bottom: -5px; left: -5px; cursor: sw-resize; }
+.resize-handle.ne { top: -5px; right: -5px; cursor: ne-resize; }
+.resize-handle.nw { top: -5px; left: -5px; cursor: nw-resize; }
+
+/* Media in Sidebar */
 .image-templates { display: grid; grid-template-columns: repeat(auto-fill, minmax(60px, 1fr)); gap: 10px; margin-top: 10px; }
-.image-template { width: 100%; padding-top: 100%; position: relative; border-radius: 5px; cursor: grab; background-size: cover; background-position: center; border: 1px solid var(--border-color); }
-.image-template:active { cursor: grabbing; }
+.image-template { width: 100%; padding-top: 100%; position: relative; border-radius: 5px; cursor: pointer; background-size: cover; background-position: center; border: 1px solid var(--border-color); }
+.image-template:hover { outline: 2px solid var(--primary-color); }
 
-/* ================================================== */
-/* Темы оформления                                    */
-/* ================================================== */
+/* Theme Styles */
 .canvas.theme-blue { border-top: 8px solid #3498db; }
 .canvas.theme-green { border-top: 8px solid #2ecc71; }
+.canvas.theme-red { background-color: #e74c3c; border-top: 8px solid #c0392b; }
+.canvas.theme-red .content-block { background-color: rgba(255, 255, 255, 0.15); color: white; }
 
-.canvas.theme-red {
-    background-color: #e74c3c;
-    border-top: 8px solid #c0392b;
-}
-.canvas.theme-red .zone-title,
-.canvas.theme-red .content-rows:empty::before {
-    color: rgba(255, 255, 255, 0.7);
-}
-.canvas.theme-red .content-block {
-    background-color: rgba(255, 255, 255, 0.15);
-}
-.canvas.theme-red .content-block h1,
-.canvas.theme-red .content-block p {
-    color: white;
-}
-
-.canvas.theme-blue .content-block h1 { color: #2980b9; }
-.canvas.theme-green .content-block h1 { color: #27ae60; }
-
-/* Режим экспорта */
-.export-mode .zone-title, .export-mode .drop-area span { display: none; }
-.export-mode .drop-area { border-color: transparent; min-height: auto; padding: 0; }
-.export-mode .content-block { border-color: transparent !important; }
-.export-mode .delete-btn { display: none !important; }
-.export-mode .content-wrapper {
-    overflow: hidden;
-}
+/* Export Mode */
+.export-mode .content-block { border-color: transparent !important; background-color: transparent !important; }
+.export-mode .content-block::after { border-style: none !important; }
+.export-mode .resize-handle, .export-mode .delete-btn, .export-mode .image-toolbar { display: none !important; }
