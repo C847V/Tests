@@ -1,43 +1,42 @@
+// /utils/export.js
+
 /**
- * Подготавливает холст к экспорту и выполняет экспорт.
- * @param {HTMLElement} canvas - Элемент холста.
- * @param {Function} exportFunction - Функция, выполняющая сам экспорт (PNG или PDF).
+ * Prepares the canvas for export and executes the export function.
+ * @param {HTMLElement} canvas - The canvas element.
+ * @param {Function} exportFunction - The function that performs the actual export (PNG or PDF).
  */
 async function performExport(canvas, exportFunction) {
-    const editorContainer = document.querySelector('.editor-container');
-    
-    // 1. Снимаем выделение со всех блоков
+    // Deselect all blocks
     document.querySelectorAll('.content-block.selected').forEach(block => {
         block.classList.remove('selected');
     });
 
-    // 2. Включаем режим экспорта (скрывает служебные элементы через CSS)
-    editorContainer.classList.add('export-mode');
+    // ИЗМЕНЕНО: Добавляем класс на сам холст
+    canvas.classList.add('export-mode');
 
-    // Даем браузеру время на перерисовку DOM перед созданием скриншота
+    // Give the browser time to redraw the DOM
     await new Promise(resolve => setTimeout(resolve, 100)); 
 
     try {
-        // 3. Выполняем экспорт
         await exportFunction();
     } catch (error) {
-        console.error("Ошибка при экспорте:", error);
-        alert("Произошла ошибка при экспорте. Подробности в консоли.");
+        console.error("Error during export:", error);
+        alert("An error occurred during export. See console for details.");
     } finally {
-        // 4. Возвращаем редактор в обычный режим
-        editorContainer.classList.remove('export-mode');
+        // ИЗМЕНЕНО: Убираем класс с холста
+        canvas.classList.remove('export-mode');
     }
 }
 
 /**
- * Экспортирует холст в изображение PNG.
- * @param {HTMLElement} canvas - Элемент холста.
+ * Exports the canvas to a PNG image.
+ * @param {HTMLElement} canvas - The canvas element.
  */
 function exportToPng(canvas) {
     performExport(canvas, async () => {
         const canvasElement = await html2canvas(canvas, { 
-            useCORS: true, // Для корректной обработки внешних изображений
-            scale: 2       // Увеличиваем разрешение для лучшего качества
+            useCORS: true,
+            scale: 2
         });
         const link = document.createElement('a');
         link.download = 'document.png';
@@ -47,13 +46,12 @@ function exportToPng(canvas) {
 }
 
 /**
- * Экспортирует холст в документ PDF.
- * @param {HTMLElement} canvas - Элемент холста.
+ * Exports the canvas to a PDF document.
+ * @param {HTMLElement} canvas - The canvas element.
  */
 function exportToPdf(canvas) {
     performExport(canvas, async () => {
         const { jsPDF } = window.jspdf;
-        // A4: 210mm x 297mm
         const pdf = new jsPDF({
             orientation: 'portrait',
             unit: 'mm',
@@ -61,7 +59,7 @@ function exportToPdf(canvas) {
         });
         
         const canvasElement = await html2canvas(canvas, { useCORS: true, scale: 2 });
-        const imgData = canvasElement.toDataURL('image/jpeg', 0.9); // JPEG для меньшего размера файла
+        const imgData = canvasElement.toDataURL('image/jpeg', 0.9);
         
         const pdfWidth = pdf.internal.pageSize.getWidth();
         const pdfHeight = pdf.internal.pageSize.getHeight();
