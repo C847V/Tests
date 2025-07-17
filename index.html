@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="styles/main.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  
 </head>
 <body>
 
@@ -26,6 +27,9 @@
                 </div>
             </div>
 
+                        <!-- ================================================== -->
+            <!-- ШАГ 2: ДОБАВЛЕНИЕ КОНТЕНТА (ОБНОВЛЕННЫЙ)         -->
+            <!-- ================================================== -->
             <div id="step2-panel" class="sidebar-panel">
                 <div class="sidebar-section">
                     <h3>テンプレートを選択</h3>
@@ -114,32 +118,52 @@
                             <button class="sidebar-btn" id="add-chart-btn">保存</button>
                         </div>
                     </div>
+                 
                 </div>
-
-                <!-- ИСПРАВЛЕНО: Возвращены секции для Текста и Изображений -->
                 <div class="sidebar-section">
                     <div class="content-group">
-                        <div class="sidebar-item group-header"><span>テキスト</span></div>
+                        <div class="sidebar-item group-header">
+                            <svg class="icon" viewBox="0 0 24 24"><path fill="currentColor" d="M17,5V12.09L19.5,9.59L20.91,11L16,15.91L11.09,11L12.5,9.59L15,12.09V5H17M3,3H21V19H3V3M5,5V17H19V5H5Z" /></svg>
+                            <span>テキスト</span>
+                        </div>
                         <div class="template-list" id="text-templates-container"></div>
                     </div>
                 </div>
+
                 <div class="sidebar-section">
                     <div class="content-group">
-                        <div class="sidebar-item group-header"><span>画像</span></div>
+                        <div class="sidebar-item group-header">
+                            <svg class="icon" viewBox="0 0 24 24"><path fill="currentColor" d="M21.58,16.09L19.67,14.18L18.26,15.59L20.17,17.5L18.26,19.41L19.67,20.82L21.58,18.91L23,20.33L21.58,21.75L19.67,19.84L17.76,21.75L16.34,20.33L18.24,18.43L16.34,16.5L17.76,15.09L19.67,17L21.58,15.09L23,16.5L21.58,17.91V16.09M19,12A1,1 0 0,0 18,11A1,1 0 0,0 17,12A1,1 0 0,0 18,13A1,1 0 0,0 19,12M22,8.5C22,9.88 20.88,11 19.5,11C18.12,11 17,9.88 17,8.5C17,7.12 18.12,6 19.5,6C20.88,6 22,7.12 22,8.5M14,5H4A2,2 0 0,0 2,7V19A2,2 0 0,0 4,21H14A2,2 0 0,0 16,19V12.08C15.72,12.03 15.45,12 15.17,12C15.11,12 15.06,12 15,12.03V19H4V7H14V10.25C14.33,10.09 14.67,10 15,10C15.09,10 15.19,10 15.28,10.04L14,5Z" /></svg>
+                            <span>画像</span>
+                        </div>
                         <div class="template-list" id="image-templates-container"></div>
                     </div>
                 </div>
 
-                <div class="sidebar-section">
-                    <h3>エクスポート</h3>
-                    <button class="sidebar-btn" id="export-png">PNGとしてエクスポート</button>
-                    <button class="sidebar-btn" id="export-pdf">PDFとしてエクスポート</button>
-                </div>
-
                 <div class="sidebar-section navigation-section">
-                    <button class="sidebar-btn" id="prev-step-btn">戻る</button>
+                    <button class="sidebar-btn secondary" id="prev-step-btn">戻る</button>
+                    <button class="sidebar-btn" id="next-to-export-btn">次へ</button>
                 </div>
             </div>
+
+            <!-- ================================================== -->
+            <!-- НОВЫЙ ШАГ 3: ЭКСПОРТ                             -->
+            <!-- ================================================== -->
+            <div id="step3-panel" class="sidebar-panel">
+                <div class="sidebar-section">
+                    <h3>ステップ 3: エクスポート</h3>
+                    <p>希望の形式でドキュメントを保存します。</p>
+                    <button class="sidebar-btn" id="export-png">PNGとしてエクスポート</button>
+                    <button class="sidebar-btn" id="export-pdf">PDFとしてエクスポート</button>
+                    <button class="sidebar-btn" id="export-excel">Excelとしてエクスポート (CSV)</button>
+                    <button class="sidebar-btn" id="export-word">Wordとしてエクスポート</button>
+                  
+                </div>
+                <div class="sidebar-section navigation-section">
+                    <div class="nav-button-wrapper">
+                       <button class="sidebar-btn secondary" id="back-to-edit-btn">戻る
+                      <br> <small>(コンテンツ編集)</small></button>
+                   </div>
         </aside>
 
         <div class="resizer"></div>

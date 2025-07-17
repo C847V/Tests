@@ -22,9 +22,8 @@
 }
 
 .sidebar-section {
-    padding-bottom: 15px;
-    margin-bottom: 15px;
-    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 16px;
+   
 }
 .sidebar-section:last-child {
     border-bottom: none;
@@ -49,6 +48,19 @@
     border-top: 1px solid var(--border-color);
     padding-top: 15px;
     margin-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+}
+.nav-button-wrapper {
+    flex: 1;
+    text-align: center;
+}
+.nav-button-wrapper small {
+    display: block;
+    margin-top: 5px;
+    font-size: 12px;
+    color: #777;
 }
 
 /* Accordion Styles */
@@ -56,8 +68,15 @@
     background-color: #fff;
     border-radius: 8px;
     box-shadow: 0 1px 3px rgba(0,0,0,0.05);
-    margin-bottom: 15px;
+    /* ИЗМЕНЕНО: Уменьшаем отступ между группами */
+    margin-bottom: 10px; 
+    transition: box-shadow 0.2s;
 }
+/* ИЗМЕНЕНО: Добавляем тень при наведении на всю группу */
+.content-group:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
 
 .sidebar-item.group-header {
     display: flex;
