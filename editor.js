@@ -1,5 +1,8 @@
+import { studentsDB } from './database/students.js';
 import { addTextBlock, getTextTemplates } from './components/text.js';
 import { addImageBlock, getImageTemplates, initImageUpload } from './components/image.js';
+import { addStudentInfoBlock } from './components/studentInfo.js';
+import { addQualitativeInfoBlock } from './components/qualitativeInfo.js';
 import { addChartBlock } from './components/chart.js';
 import { initTemplateManager } from './components/template.js';
 import { initExportManager } from './utils/export.js';
@@ -8,13 +11,33 @@ import { makeInteractive, deselectAllBlocks } from './utils/interactions.js';
 document.addEventListener('DOMContentLoaded', () => {
     const canvas = document.getElementById('canvas');
     
+    // --- State Management ---
+    let selectedStudentIds = [];
+
+    // --- Element References ---
+    const step1Panel = document.getElementById('step1-panel');
+    const step2Panel = document.getElementById('step2-panel');
+    const nextStepBtn = document.getElementById('next-step-btn');
+    const prevStepBtn = document.getElementById('prev-step-btn');
+    const openModalBtn = document.getElementById('open-student-modal-btn');
+    const studentModal = document.getElementById('student-modal');
+    const studentTableBody = document.querySelector('#student-table tbody');
+    const searchInput = document.getElementById('student-search-input');
+    const saveBtn = document.getElementById('save-student-selection-btn');
+    const cancelBtn = document.getElementById('cancel-student-selection-btn');
+    const selectedCountSpan = document.getElementById('selected-count');
+
+    // --- Initialization ---
     initTemplateManager(canvas);
     initExportManager(canvas);
-    initImageUpload(addBlockToCanvas); 
+    initImageUpload(); // Эта функция теперь пустая, но оставим для структуры
     populateTemplateAccordions();
 
-    function addBlockToCanvas(createBlockFunction, data) {
-        const block = createBlockFunction(data);
+    function addBlockToCanvas(createBlockFunction, data, students = null) {
+        const block = createBlockFunction(data, students);
+        // Если createBlockFunction вернула null (как в случае с 'upload'), ничего не делаем
+        if (!block) return;
+
         const canvasRect = canvas.getBoundingClientRect();
         const blockWidth = parseInt(block.style.width) || 300;
         const blockHeight = parseInt(block.style.height) || 150;
@@ -23,6 +46,12 @@ document.addEventListener('DOMContentLoaded', () => {
         canvas.appendChild(block);
         makeInteractive(block, canvas);
     }
+
+    // НОВОЕ: Слушатель для асинхронного добавления блоков (например, после загрузки файла)
+    document.addEventListener('addBlock', (e) => {
+        const { createFn, data } = e.detail;
+        addBlockToCanvas(createFn, data);
+    });
 
     function populateTemplateAccordions() {
         const textContainer = document.getElementById('text-templates-container');
@@ -42,6 +71,74 @@ document.addEventListener('DOMContentLoaded', () => {
             item.textContent = template.name;
             item.addEventListener('dblclick', () => addBlockToCanvas(addImageBlock, template.data));
             imageContainer.appendChild(item);
+        });
+    }
+
+    // --- Step Navigation Logic ---
+    nextStepBtn.addEventListener('click', () => {
+        step1Panel.classList.remove('active');
+        step2Panel.classList.add('active');
+    });
+
+    prevStepBtn.addEventListener('click', () => {
+        step2Panel.classList.remove('active');
+        step1Panel.classList.add('active');
+    });
+
+    // --- Student Selection Modal Logic ---
+    openModalBtn.addEventListener('click', () => {
+        populateStudentTable(studentsDB);
+        studentModal.classList.add('visible');
+    });
+
+    cancelBtn.addEventListener('click', () => {
+        studentModal.classList.remove('visible');
+    });
+
+    studentModal.addEventListener('click', (e) => {
+        if (e.target === studentModal) {
+            studentModal.classList.remove('visible');
+        }
+    });
+
+    saveBtn.addEventListener('click', () => {
+        selectedStudentIds = [];
+        const checkedBoxes = studentTableBody.querySelectorAll('input[type="checkbox"]:checked');
+        checkedBoxes.forEach(box => {
+            selectedStudentIds.push(parseInt(box.dataset.id));
+        });
+        
+        selectedCountSpan.textContent = selectedStudentIds.length;
+        nextStepBtn.disabled = selectedStudentIds.length === 0;
+        
+        studentModal.classList.remove('visible');
+    });
+
+    searchInput.addEventListener('input', (e) => {
+        const searchTerm = e.target.value.toLowerCase();
+        const filteredStudents = studentsDB.filter(student => 
+            student.name.toLowerCase().includes(searchTerm)
+        );
+        populateStudentTable(filteredStudents);
+    });
+
+    function populateStudentTable(students) {
+        studentTableBody.innerHTML = '';
+        students.forEach(student => {
+            const row = document.createElement('tr');
+            const isChecked = selectedStudentIds.includes(student.id) ? 'checked' : '';
+            row.innerHTML = `
+                <td>
+                    <label class="table-checkbox-label">
+                        <input type="checkbox" data-id="${student.id}" ${isChecked}>
+                        <span></span>
+                    </label>
+                </td>
+                <td>${student.id}</td>
+                <td>${student.name}</td>
+                <td>${student.affiliation}</td>
+            `;
+            studentTableBody.appendChild(row);
         });
     }
 
@@ -69,7 +166,36 @@ document.addEventListener('DOMContentLoaded', () => {
         header.addEventListener('click', () => header.parentElement.classList.toggle('active'));
     });
 
-    // --- Chart Logic ---
+    // --- New Blocks Logic ---
+    document.getElementById('add-student-info-btn').addEventListener('click', () => {
+        if (selectedStudentIds.length === 0) {
+            alert('まず学習者を選択してください。');
+            return;
+        }
+        const options = {};
+        document.querySelectorAll('#student-info-options input:checked').forEach(el => {
+            options[`show${el.value.charAt(0).toUpperCase() + el.value.slice(1)}`] = true;
+        });
+        const selectedStudents = studentsDB.filter(s => selectedStudentIds.includes(s.id));
+        addBlockToCanvas(addStudentInfoBlock, options, selectedStudents);
+    });
+
+    document.getElementById('add-qualitative-info-btn').addEventListener('click', () => {
+        const options = {
+            month: document.getElementById('qualitative-month-input').value
+        };
+        document.querySelectorAll('#qualitative-info-options .qualitative-option:checked').forEach(el => {
+            options[`show${el.value.charAt(0).toUpperCase() + el.value.slice(1)}`] = true;
+        });
+        addBlockToCanvas(addQualitativeInfoBlock, options);
+    });
+
+    document.getElementById('select-all-qualitative').addEventListener('change', (e) => {
+        document.querySelectorAll('#qualitative-info-options .qualitative-option').forEach(checkbox => {
+            checkbox.checked = e.target.checked;
+        });
+    });
+
     document.getElementById('add-chart-btn').addEventListener('click', () => {
         const selectedOptions = [];
         document.querySelectorAll('#charts-container input[type="checkbox"]:checked').forEach(checkbox => {
@@ -83,7 +209,6 @@ document.addEventListener('DOMContentLoaded', () => {
         
         addBlockToCanvas(addChartBlock, selectedOptions);
     });
-
 
     // --- Global Listeners ---
     canvas.addEventListener('mousedown', (e) => {
@@ -100,5 +225,5 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
     
-    console.log("Web Editor (Free Canvas) initialized successfully.");
+    console.log("Web Editor with Steps initialized successfully.");
 });

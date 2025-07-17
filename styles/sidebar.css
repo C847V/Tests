@@ -1,0 +1,112 @@
+/* /styles/sidebar.css */
+
+/* Sidebar and Step Panels */
+.sidebar {
+    width: 392px;
+    min-width: 300px;
+    max-width: 600px;
+    background-color: var(--sidebar-bg);
+    color: var(--sidebar-text);
+    border-right: 1px solid var(--border-color);
+    padding: 20px;
+    overflow-y: auto;
+    box-sizing: border-box;
+    user-select: none;
+}
+
+.sidebar-panel {
+    display: none;
+}
+.sidebar-panel.active {
+    display: block;
+}
+
+.sidebar-section {
+    padding-bottom: 15px;
+    margin-bottom: 15px;
+    border-bottom: 1px solid var(--border-color);
+}
+.sidebar-section:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.sidebar h3 {
+    margin-top: 0;
+    margin-bottom: 15px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #333;
+}
+
+.selected-students-info {
+    margin-top: 15px;
+    font-size: 14px;
+    color: #555;
+}
+
+.navigation-section {
+    border-top: 1px solid var(--border-color);
+    padding-top: 15px;
+    margin-top: 20px;
+}
+
+/* Accordion Styles */
+.content-group {
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    margin-bottom: 15px;
+}
+
+.sidebar-item.group-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 15px;
+    cursor: pointer;
+    font-weight: 500;
+}
+.sidebar-item .icon {
+    width: 24px;
+    height: 24px;
+    color: #888;
+}
+
+.group-header::after {
+    content: '▼';
+    margin-left: auto;
+    transition: transform 0.3s;
+    font-size: 12px;
+    color: #aaa;
+}
+.content-group:not(.active) .group-header::after {
+    transform: rotate(-90deg);
+}
+
+.template-list {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease-in-out;
+    padding: 0 15px;
+}
+.content-group.active .template-list {
+    max-height: 1000px;
+    padding: 0 15px 15px 15px;
+    border-top: 1px solid #eee;
+}
+
+.template-list-item {
+    padding: 10px 15px;
+    background-color: #fff;
+    border: 1px solid #eee;
+    border-radius: 6px;
+    margin-top: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+.template-list-item:hover {
+    background-color: #f0f8ff;
+    border-color: var(--primary-color);
+}

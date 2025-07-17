@@ -1,0 +1,48 @@
+/* /styles/canvas.css */
+
+/* Canvas Area and Content Blocks */
+.resizer { width: 5px; cursor: col-resize; background: var(--resizer-color); }
+.resizer:hover { background: var(--primary-color); }
+.canvas-area { flex-grow: 1; display: flex; justify-content: center; align-items: flex-start; padding: 30px; overflow: auto; background-color: #e9ebee; }
+.canvas { width: 794px; height: 1123px; background-color: var(--canvas-bg); box-shadow: 0 0 15px rgba(0,0,0,0.1); position: relative; overflow: hidden; transition: background-color 0.3s, border-color 0.3s; }
+.content-block { position: absolute; min-height: 50px; min-width: 100px; width: 300px; height: auto; cursor: move; border: 1px dashed transparent; box-sizing: border-box; background-color: transparent; display: flex; flex-direction: column; }
+.content-block:hover { border-color: var(--primary-color); }
+.content-block.selected { border: 2px solid var(--primary-color); z-index: 100; }
+.content-block.full-width { width: 100%; left: 0 !important; }
+.content-block.half-width { width: 50%; }
+.content-wrapper { width: 100%; height: 100%; outline: none; overflow: visible; padding: 10px; background-color: rgba(236, 240, 241, 0.7); box-sizing: border-box; word-break: break-all; flex-grow: 1; display: flex; }
+.content-wrapper h1, .content-wrapper p { padding: 0; margin: 0; }
+.image-container { width: 100%; height: 100%; background-size: contain; background-repeat: no-repeat; background-position: center; }
+.image-description { padding: 10px; font-size: 14px; color: #555; background-color: #f9f9f9; text-align: center; outline: none; flex-shrink: 0; }
+.content-block::after { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; pointer-events: none; border-style: none; box-sizing: border-box; }
+.content-block.border-solid::after { border: 8px solid #333; }
+.content-block.border-dashed::after { border: 8px dashed #555; }
+.content-block.border-groove::after { border: 8px groove #ccc; }
+.content-block.border-blue::after { border: 8px solid #3498db; }
+.content-block.border-red::after { border: 8px solid #e74c3c; }
+.content-block.border-green::after { border: 8px solid #2ecc71; }
+.delete-btn, .image-toolbar { display: none; position: absolute; z-index: 101; }
+.content-block.selected .delete-btn, .content-block.selected .image-toolbar { display: flex; }
+.delete-btn { top: -16px; right: -16px; width: 32px; height: 32px; background: #e74c3c; color: white; border: 2px solid white; border-radius: 50%; cursor: pointer; font-size: 20px; font-weight: bold; box-shadow: 0 2px 4px rgba(0,0,0,0.25); transition: transform 0.2s ease; align-items: center; justify-content: center; padding-bottom: 2px; }
+.delete-btn:hover { transform: scale(1.1); }
+.image-toolbar { top: -45px; left: 50%; transform: translateX(-50%); background-color: #34495e; padding: 8px; border-radius: 6px; box-shadow: 0 2px 8px rgba(0,0,0,0.2); gap: 10px; align-items: center; }
+.toolbar-select, .toolbar-btn { background-color: #fff; border: 1px solid #ccc; border-radius: 4px; padding: 5px 8px; font-size: 12px; cursor: pointer; }
+.resize-handle { display: none; position: absolute; z-index: 101; width: 10px; height: 10px; background: var(--primary-color); border: 1px solid white; border-radius: 50%; }
+.content-block.selected .resize-handle { display: block; }
+.resize-handle.se { bottom: -5px; right: -5px; cursor: se-resize; }
+.resize-handle.sw { bottom: -5px; left: -5px; cursor: sw-resize; }
+.resize-handle.ne { top: -5px; right: -5px; cursor: ne-resize; }
+.resize-handle.nw { top: -5px; left: -5px; cursor: nw-resize; }
+
+/* Theme Styles */
+.canvas.theme-blue { border-top: 8px solid #3498db; }
+.canvas.theme-green { border-top: 8px solid #2ecc71; }
+.canvas.theme-red { background-color: #e74c3c; border-top: 8px solid #c0392b; }
+.canvas.theme-red .content-block .content-wrapper { background-color: rgba(255, 255, 255, 0.15); }
+.canvas.theme-red .content-block { color: white; }
+
+/* Export Mode */
+.export-mode .content-block { border-color: transparent !important; }
+.export-mode .content-block .content-wrapper { background-color: transparent !important; }
+.export-mode .content-block::after { border-style: none !important; }
+.export-mode .resize-handle, .export-mode .delete-btn, .export-mode .image-toolbar { display: none !important; }

@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Web Page Editor - Free Canvas</title>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎨</text></svg>">
-    <link rel="stylesheet" href="styles.css">
+    <title>Web Page Editor</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📝</text></svg>">
+    <link rel="stylesheet" href="styles/main.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 </head>
@@ -13,97 +13,163 @@
 
     <div class="editor-container">
         <aside class="sidebar">
-            
-            <div class="sidebar-section">
-                <h3>テンプレートを選択</h3>
-                <div class="template-selector">
-                    <div class="theme-option active" data-color="#ffffff" title="White Theme" style="background-color: #ffffff;"></div>
-                    <div class="theme-option" data-color="#eaf6ff" title="Blue Theme" style="background-color: #eaf6ff;"></div>
-                    <div class="theme-option" data-color="#fdf6e3" title="Beige Theme" style="background-color: #fdf6e3;"></div>
+            <div id="step1-panel" class="sidebar-panel active">
+                <div class="sidebar-section">
+                    <h3>ステップ 1: 学習者を選択</h3>
+                    <button class="sidebar-btn" id="open-student-modal-btn">学習者選択</button>
+                    <div class="selected-students-info">
+                        <p>選択中の学習者: <span id="selected-count">0</span>名</p>
+                    </div>
+                </div>
+                <div class="sidebar-section navigation-section">
+                    <button class="sidebar-btn" id="next-step-btn" disabled>次へ</button>
                 </div>
             </div>
 
-            <div class="sidebar-section">
-                <h3>ブロック幅</h3>
-                <button class="sidebar-btn" id="set-full-width">全幅</button>
-                <button class="sidebar-btn" id="set-half-width">半分の幅</button>
-            </div>
-
-            <div class="sidebar-section">
-                <div class="content-group">
-                    <div class="sidebar-item group-header">
-                        <svg class="icon" viewBox="0 0 24 24"><path fill="currentColor" d="M17,5V12.09L19.5,9.59L20.91,11L16,15.91L11.09,11L12.5,9.59L15,12.09V5H17M3,3H21V19H3V3M5,5V17H19V5H5Z" /></svg>
-                        <span>テキスト</span>
-                    </div>
-                    <div class="template-list" id="text-templates-container"></div>
-                </div>
-            </div>
-
-            <div class="sidebar-section">
-                <div class="content-group">
-                    <div class="sidebar-item group-header">
-                        <svg class="icon" viewBox="0 0 24 24"><path fill="currentColor" d="M21.58,16.09L19.67,14.18L18.26,15.59L20.17,17.5L18.26,19.41L19.67,20.82L21.58,18.91L23,20.33L21.58,21.75L19.67,19.84L17.76,21.75L16.34,20.33L18.24,18.43L16.34,16.5L17.76,15.09L19.67,17L21.58,15.09L23,16.5L21.58,17.91V16.09M19,12A1,1 0 0,0 18,11A1,1 0 0,0 17,12A1,1 0 0,0 18,13A1,1 0 0,0 19,12M22,8.5C22,9.88 20.88,11 19.5,11C18.12,11 17,9.88 17,8.5C17,7.12 18.12,6 19.5,6C20.88,6 22,7.12 22,8.5M14,5H4A2,2 0 0,0 2,7V19A2,2 0 0,0 4,21H14A2,2 0 0,0 16,19V12.08C15.72,12.03 15.45,12 15.17,12C15.11,12 15.06,12 15,12.03V19H4V7H14V10.25C14.33,10.09 14.67,10 15,10C15.09,10 15.19,10 15.28,10.04L14,5Z" /></svg>
-                        <span>画像</span>
-                    </div>
-                    <div class="template-list" id="image-templates-container"></div>
-                </div>
-            </div>
-
-            <!-- ИЗМЕНЕНО: Возвращаем секцию для графиков -->
-            <div class="sidebar-section">
-                <div class="content-group">
-                    <div class="sidebar-item group-header">
-                        <svg class="icon" viewBox="0 0 24 24"><path fill="currentColor" d="M16,11.78L20.24,4.45L21.66,5.87L17.41,13.2L16,11.78M15.5,13.25L14.08,14.67L11.5,12.09L8.92,14.67L7.5,13.25L11.5,9.25L15.5,13.25M5,18L10,13L11.5,14.5L6.42,19.58L5,18M3,20L4.42,18.58L2,16.17L3,15.17L5.83,18L7.25,16.58L3.83,13.17L2.41,14.59L6,18.17L5,19.17L2,16.17V20H3Z" /></svg>
-                        <span>定量情報を追加する</span>
-                    </div>
-                    <div class="template-list" id="charts-container">
-                        <div class="form-group">
-                            <label class="form-label">抽出項目</label>
-                            <input type="month" class="sidebar-input" id="chart-month-input">
-                        </div>
-                        <div class="form-group checkbox-group">
-                            <label><input type="checkbox" value="reading"><span>学習教材【読み書き】</span></label>
-                            <label><input type="checkbox" value="calculation"><span>学習教材【計算】</span></label>
-                            <label><input type="checkbox" value="sessions"><span>学習回数</span></label>
-                        </div>
-                        <div class="form-group number-group">
-                            <input type="number" class="sidebar-input small" id="chart-number-input" value="5">
-                            <span>回前まで抽出</span>
-                        </div>
-                        <div class="form-group checkbox-group">
-                            <label><input type="checkbox" value="fab-table"><span>FAB(表)</span></label>
-                            <label><input type="checkbox" value="mmse-table"><span>MMSE(表)</span></label>
-                            <label><input type="checkbox" value="fab-graph" checked><span>FAB(グラフ)</span></label>
-                            <label><input type="checkbox" value="mmse-graph" checked><span>MMSE(グラフ)</span></label>
-                        </div>
-                        <div class="form-group chart-previews">
-                            <img src="https://i.imgur.com/2k9v3Sg.png" alt="Chart Preview 1">
-                            <img src="https://i.imgur.com/B4J4d2H.png" alt="Chart Preview 2">
-                        </div>
-                        <button class="sidebar-btn" id="add-chart-btn">保存</button>
+            <div id="step2-panel" class="sidebar-panel">
+                <div class="sidebar-section">
+                    <h3>テンプレートを選択</h3>
+                    <div class="template-selector">
+                        <div class="theme-option active" data-color="#ffffff" title="White Theme"></div>
+                        <div class="theme-option" data-color="#eaf6ff" title="Blue Theme"></div>
+                        <div class="theme-option" data-color="#fdf6e3" title="Beige Theme"></div>
                     </div>
                 </div>
-            </div>
+                <div class="sidebar-section">
+                    <h3>ブロック幅</h3>
+                    <button class="sidebar-btn" id="set-full-width">全幅</button>
+                    <button class="sidebar-btn" id="set-half-width">半分の幅</button>
+                </div>
 
-            <div class="sidebar-section">
-                <h3>あなたのメディア</h3>
-                <label for="image-upload" class="upload-btn">画像をアップロード</label>
-                <input type="file" id="image-upload" accept="image/*" style="display: none;">
-                <div id="user-images" class="image-templates"></div>
-            </div>
+                <div class="sidebar-section">
+                    <div class="content-group">
+                        <div class="sidebar-item group-header"><span>学習者情報を追加する</span></div>
+                        <div class="template-list">
+                            <div id="student-info-options" class="form-group checkbox-group">
+                                <label><input type="checkbox" value="name"><span>名前</span></label>
+                                <label><input type="checkbox" value="affiliation"><span>所属</span></label>
+                                <label><input type="checkbox" value="dob"><span>生年月日</span></label>
+                                <label><input type="checkbox" value="age"><span>年齢</span></label>
+                                <label><input type="checkbox" value="startDate"><span>学習開始日</span></label>
+                                <label><input type="checkbox" value="careLevel"><span>介護度</span></label>
+                                <label><input type="checkbox" value="diagnosis"><span>学習診断の情報</span></label>
+                            </div>
+                            <button class="sidebar-btn" id="add-student-info-btn">追加</button>
+                        </div>
+                    </div>
+                </div>
 
-            <div class="sidebar-section">
-                <h3>エクスポート</h3>
-                <button class="sidebar-btn" id="export-png">PNGとしてエクスポート</button>
-                <button class="sidebar-btn" id="export-pdf">PDFとしてエクスポート</button>
+                <div class="sidebar-section">
+                    <div class="content-group">
+                        <div class="sidebar-item group-header"><span>定量情報</span></div>
+                        <div class="template-list">
+                            <div class="form-group">
+                                <input type="month" class="sidebar-input" id="qualitative-month-input">
+                            </div>
+                            <div class="form-group">
+                                <p class="form-sub-label">抽出項目</p>
+                                <div id="qualitative-info-options" class="checkbox-group">
+                                    <label><input type="checkbox" id="select-all-qualitative"><span>すべて選択</span></label>
+                                    <hr class="sidebar-divider">
+                                    <label><input type="checkbox" class="qualitative-option" value="target"><span>目標</span></label>
+                                    <label><input type="checkbox" class="qualitative-option" value="review"><span>振返り</span></label>
+                                    <label><input type="checkbox" class="qualitative-option" value="freeText"><span>自由記入欄</span></label>
+                                </div>
+                            </div>
+                            <button class="sidebar-btn" id="add-qualitative-info-btn">追加</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sidebar-section">
+                    <div class="content-group">
+                        <div class="sidebar-item group-header">
+                            <svg class="icon" viewBox="0 0 24 24"><path fill="currentColor" d="M16,11.78L20.24,4.45L21.66,5.87L17.41,13.2L16,11.78M15.5,13.25L14.08,14.67L11.5,12.09L8.92,14.67L7.5,13.25L11.5,9.25L15.5,13.25M5,18L10,13L11.5,14.5L6.42,19.58L5,18M3,20L4.42,18.58L2,16.17L3,15.17L5.83,18L7.25,16.58L3.83,13.17L2.41,14.59L6,18.17L5,19.17L2,16.17V20H3Z" /></svg>
+                            <span>定量情報を追加する</span>
+                        </div>
+                        <div class="template-list" id="charts-container">
+                            <div class="form-group">
+                                <label class="form-label">抽出項目</label>
+                                <input type="month" class="sidebar-input" id="chart-month-input">
+                            </div>
+                            <div class="form-group checkbox-group">
+                                <label><input type="checkbox" value="reading"><span>学習教材【読み書き】</span></label>
+                                <label><input type="checkbox" value="calculation"><span>学習教材【計算】</span></label>
+                                <label><input type="checkbox" value="sessions"><span>学習回数</span></label>
+                            </div>
+                            <div class="form-group number-group">
+                                <input type="number" class="sidebar-input small" id="chart-number-input" value="5">
+                                <span>回前まで抽出</span>
+                            </div>
+                            <div class="form-group checkbox-group">
+                                <label><input type="checkbox" value="fab-table"><span>FAB(表)</span></label>
+                                <label><input type="checkbox" value="mmse-table"><span>MMSE(表)</span></label>
+                                <label><input type="checkbox" value="fab-graph" checked><span>FAB(グラフ)</span></label>
+                                <label><input type="checkbox" value="mmse-graph" checked><span>MMSE(グラフ)</span></label>
+                            </div>
+                            <div class="form-group chart-previews">
+                                <img src="https://i.imgur.com/2k9v3Sg.png" alt="Chart Preview 1">
+                                <img src="https://i.imgur.com/B4J4d2H.png" alt="Chart Preview 2">
+                            </div>
+                            <button class="sidebar-btn" id="add-chart-btn">保存</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ИСПРАВЛЕНО: Возвращены секции для Текста и Изображений -->
+                <div class="sidebar-section">
+                    <div class="content-group">
+                        <div class="sidebar-item group-header"><span>テキスト</span></div>
+                        <div class="template-list" id="text-templates-container"></div>
+                    </div>
+                </div>
+                <div class="sidebar-section">
+                    <div class="content-group">
+                        <div class="sidebar-item group-header"><span>画像</span></div>
+                        <div class="template-list" id="image-templates-container"></div>
+                    </div>
+                </div>
+
+                <div class="sidebar-section">
+                    <h3>エクスポート</h3>
+                    <button class="sidebar-btn" id="export-png">PNGとしてエクスポート</button>
+                    <button class="sidebar-btn" id="export-pdf">PDFとしてエクスポート</button>
+                </div>
+
+                <div class="sidebar-section navigation-section">
+                    <button class="sidebar-btn" id="prev-step-btn">戻る</button>
+                </div>
             </div>
         </aside>
 
         <div class="resizer"></div>
-
         <main class="canvas-area">
             <div id="canvas" class="canvas"></div>
         </main>
+    </div>
+
+    <div id="student-modal" class="modal-overlay">
+        <div class="modal-content">
+            <h3>学習者を選択</h3>
+            <input type="text" id="student-search-input" class="sidebar-input" placeholder="名前で検索...">
+            <div class="student-table-container">
+                <table id="student-table">
+                    <thead>
+                        <tr>
+                            <th>選択</th>
+                            <th>ID</th>
+                            <th>氏名</th>
+                            <th>所属</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+            <div class="modal-actions">
+                <button class="sidebar-btn" id="cancel-student-selection-btn">キャンセル</button>
+                <button class="sidebar-btn" id="save-student-selection-btn">保存</button>
+            </div>
+        </div>
     </div>
 
     <script src="editor.js" type="module"></script>

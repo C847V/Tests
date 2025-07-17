@@ -1,4 +1,4 @@
-/* ================================================== */
+
 /* CSS Variables and Base Styles                      */
 /* ================================================== */
 :root {
@@ -25,7 +25,7 @@ body {
 }
 
 /* ================================================== */
-/* Sidebar and Accordion (NEW DESIGN)                 */
+/* Sidebar and Step Panels                            */
 /* ================================================== */
 .sidebar {
     width: 392px;
@@ -38,21 +38,25 @@ body {
     overflow-y: auto;
     box-sizing: border-box;
     user-select: none;
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
+}
+
+/* ИЗМЕНЕНО: Правила для скрытия/отображения шагов */
+.sidebar-panel {
+    display: none;
+}
+.sidebar-panel.active {
+    display: block;
 }
 
 .sidebar-section {
-    margin-bottom: 0;
     padding-bottom: 15px;
+    margin-bottom: 15px;
     border-bottom: 1px solid var(--border-color);
 }
 .sidebar-section:last-child {
     border-bottom: none;
     padding-bottom: 0;
 }
-
 
 .sidebar h3 {
     margin-top: 0;
@@ -62,21 +66,35 @@ body {
     color: #333;
 }
 
+.selected-students-info {
+    margin-top: 15px;
+    font-size: 14px;
+    color: #555;
+}
+
+.navigation-section {
+    border-top: 1px solid var(--border-color);
+    padding-top: 15px;
+    margin-top: 20px;
+}
+
+/* ================================================== */
+/* Accordion Styles                                   */
+/* ================================================== */
+.content-group {
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    margin-bottom: 15px;
+}
+
 .sidebar-item.group-header {
     display: flex;
     align-items: center;
     gap: 10px;
     padding: 15px;
-    background-color: #fff;
-    border-radius: 8px;
-    margin-bottom: 0;
     cursor: pointer;
-    transition: box-shadow 0.2s;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
     font-weight: 500;
-}
-.sidebar-item.group-header:hover {
-    box-shadow: 0 4px 8px rgba(0,0,0,0.08);
 }
 .sidebar-item .icon {
     width: 24px;
@@ -99,16 +117,12 @@ body {
     max-height: 0;
     overflow: hidden;
     transition: max-height 0.4s ease-in-out;
-    background-color: #fff;
-    margin-top: -8px;
-    border-radius: 0 0 8px 8px;
     padding: 0 15px;
 }
 .content-group.active .template-list {
     max-height: 1000px;
-    padding: 15px;
-    border: 1px solid #eee;
-    border-top: none;
+    padding: 0 15px 15px 15px;
+    border-top: 1px solid #eee;
 }
 
 .template-list-item {
@@ -126,25 +140,33 @@ body {
     border-color: var(--primary-color);
 }
 
-.template-selector { 
-    display: flex; 
-    gap: 15px; 
+/* ================================================== */
+/* General UI Elements                                */
+/* ================================================== */
+.template-selector { display: flex; gap: 15px; }
+.theme-option { width: 30px; height: 30px; border-radius: 50%; cursor: pointer; border: 2px solid #ccc; transition: transform 0.2s; box-sizing: border-box; }
+.theme-option:hover { transform: scale(1.1); }
+.theme-option.active { border-color: var(--primary-color); box-shadow: 0 0 0 2px var(--primary-color); }
+
+.sidebar-btn {
+    background-color: var(--primary-color);
+    color: white;
+    text-align: center;
+    font-weight: 500;
+    border: none;
+    padding: 12px;
+    cursor: pointer;
+    border-radius: 6px;
+    width: 100%;
+    margin-bottom: 5px;
+    transition: background-color 0.2s;
 }
-.theme-option { 
-    width: 30px; 
-    height: 30px; 
-    border-radius: 50%; 
-    cursor: pointer; 
-    border: 2px solid #ccc; 
-    transition: transform 0.2s; 
-    box-sizing: border-box; 
+.sidebar-btn:hover:not(:disabled) {
+    background-color: #2980b9;
 }
-.theme-option:hover { 
-    transform: scale(1.1); 
-}
-.theme-option.active { 
-    border-color: var(--primary-color);
-    box-shadow: 0 0 0 2px var(--primary-color);
+.sidebar-btn:disabled {
+    background-color: #bdc3c7;
+    cursor: not-allowed;
 }
 
 /* ================================================== */
@@ -190,16 +212,17 @@ body {
     flex-direction: column;
     gap: 12px;
 }
-.checkbox-group label {
+/* ИЗМЕНЕНО: Универсальный селектор для всех кастомных чекбоксов */
+.checkbox-group label, .table-checkbox-label {
     display: flex;
     align-items: center;
     cursor: pointer;
     font-size: 14px;
 }
-.checkbox-group input {
+.checkbox-group input, .table-checkbox-label input {
     display: none;
 }
-.checkbox-group span::before {
+.checkbox-group span::before, .table-checkbox-label span::before {
     content: '';
     display: inline-block;
     width: 24px;
@@ -230,26 +253,87 @@ input:checked + span::before {
     background-color: #fff;
 }
 
-.sidebar-btn, .upload-btn {
-    background-color: var(--primary-color);
-    color: white;
-    text-align: center;
-    font-weight: 500;
-    border: none;
-    padding: 12px;
-    cursor: pointer;
-    border-radius: 6px;
+/* ================================================== */
+/* Student Selection Modal                            */
+/* ================================================== */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
     width: 100%;
-    margin-bottom: 5px;
-    display: block; /* Для <label> */
-    box-sizing: border-box; /* Для <label> */
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    opacity: 0;
+    transition: opacity 0.3s;
 }
-.sidebar-btn:hover, .upload-btn:hover {
-    background-color: #2980b9;
+.modal-overlay.visible {
+    display: flex;
+    opacity: 1;
+}
+.modal-content {
+    background-color: white;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    width: 90%;
+    max-width: 700px;
+    display: flex;
+    flex-direction: column;
+}
+.modal-content h3 {
+    margin-top: 0;
+}
+#student-search-input {
+    margin-bottom: 15px;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+.student-table-container {
+    max-height: 50vh;
+    overflow-y: auto;
+    border: 1px solid #eee;
+}
+#student-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+#student-table th, #student-table td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+#student-table th {
+    background-color: #f9f9f9;
+    position: sticky;
+    top: 0;
+}
+#student-table tbody tr:hover {
+    background-color: #f5f5f5;
+}
+.modal-actions {
+    margin-top: 20px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+.modal-actions .sidebar-btn {
+    width: auto;
+    padding: 10px 20px;
+}
+#cancel-student-selection-btn {
+    background-color: #95a5a6;
+}
+#cancel-student-selection-btn:hover {
+    background-color: #7f8c8d;
 }
 
 /* ================================================== */
-/* Canvas Area and Content Blocks (No changes needed) */
+/* Canvas and Content Blocks (No changes)             */
 /* ================================================== */
 .resizer { width: 5px; cursor: col-resize; background: var(--resizer-color); }
 .resizer:hover { background: var(--primary-color); }
@@ -283,14 +367,6 @@ input:checked + span::before {
 .resize-handle.sw { bottom: -5px; left: -5px; cursor: sw-resize; }
 .resize-handle.ne { top: -5px; right: -5px; cursor: ne-resize; }
 .resize-handle.nw { top: -5px; left: -5px; cursor: nw-resize; }
-.image-templates { display: grid; grid-template-columns: repeat(auto-fill, minmax(60px, 1fr)); gap: 10px; margin-top: 10px; }
-.image-template { width: 100%; padding-top: 100%; position: relative; border-radius: 5px; cursor: pointer; background-size: cover; background-position: center; border: 1px solid var(--border-color); }
-.image-template:hover { outline: 2px solid var(--primary-color); }
-.canvas.theme-blue { border-top: 8px solid #3498db; }
-.canvas.theme-green { border-top: 8px solid #2ecc71; }
-.canvas.theme-red { background-color: #e74c3c; border-top: 8px solid #c0392b; }
-.canvas.theme-red .content-block .content-wrapper { background-color: rgba(255, 255, 255, 0.15); }
-.canvas.theme-red .content-block { color: white; }
 .export-mode .content-block { border-color: transparent !important; }
 .export-mode .content-block .content-wrapper { background-color: transparent !important; }
 .export-mode .content-block::after { border-style: none !important; }
