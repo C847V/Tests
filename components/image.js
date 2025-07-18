@@ -1,34 +1,99 @@
 // /components/image.js
 
 /**
- * Returns an array of image templates for the accordion.
+ * Returns an array of image templates with preview data.
  * @returns {Array<object>}
  */
 export function getImageTemplates() {
+    // ИЗМЕНЕНИЕ: Добавлены 3 скопированных шаблона для теста (всего 6)
     return [
         {
-            name: 'Color Block',
-            data: { type: 'color', value: '#3498db' }
+            name: '高齢の男性',
+            data: { type: 'url', value: 'assets/image/old-man.png' },
+            preview: { type: 'url', value: 'assets/image/old-man.png' }
         },
         {
-            name: 'Placeholder Image',
-            data: { type: 'url', value: 'https://via.placeholder.com/300x150' }
+            name: '高齢の女性',
+            data: { type: 'url', value: 'assets/image/old-women.png' },
+            preview: { type: 'url', value: 'assets/image/old-women.png' }
         },
-        // Этот шаблон будет инициировать загрузку файла
         {
-            name: 'Upload from PC',
-            data: { type: 'upload' }
+            name: '若い女性',
+            data: { type: 'url', value: 'assets/image/student-girl.jpg' },
+            preview: { type: 'url', value: 'assets/image/student-girl.jpg' }
+        },
+        // --- Копии для теста ---
+        {
+            name: '高齢の男性 (コピー)',
+            data: { type: 'url', value: 'assets/image/old-man.png' },
+            preview: { type: 'url', value: 'assets/image/old-man.png' }
+        },
+        {
+            name: '高齢の女性 (コピー)',
+            data: { type: 'url', value: 'assets/image/old-women.png' },
+            preview: { type: 'url', value: 'assets/image/old-women.png' }
+        },
+        {
+            name: '若い女性 (コピー)',
+            data: { type: 'url', value: 'assets/image/student-girl.jpg' },
+            preview: { type: 'url', value: 'assets/image/student-girl.jpg' }
         }
     ];
 }
 
 /**
+ * Populates the given container with a grid of image templates.
+ * @param {HTMLElement} container - The container element to populate.
+ */
+export function populateImageTemplates(container) {
+    container.innerHTML = '';
+    container.className = 'template-list template-grid';
+
+    const addBtn = document.createElement('div');
+    addBtn.className = 'template-grid-item';
+    addBtn.id = 'add-photo-btn';
+    addBtn.title = 'PCからアップロード';
+    addBtn.innerHTML = `
+        <img src="assets/icons/plus.svg" class="icon" alt="Add">
+        <span class="add-photo-text">写真を追加</span>
+    `;
+    addBtn.addEventListener('dblclick', () => {
+        addImageBlock({ type: 'upload' });
+    });
+    container.appendChild(addBtn);
+
+    const templates = getImageTemplates();
+    templates.forEach(template => {
+        const item = document.createElement('div');
+        item.className = 'template-grid-item';
+        item.title = template.name;
+
+        if (template.preview.type === 'color') {
+            item.style.backgroundColor = template.preview.value;
+        } else if (template.preview.type === 'url') {
+            item.style.backgroundImage = `url(${template.preview.value})`;
+        }
+
+        item.addEventListener('dblclick', () => {
+            document.dispatchEvent(new CustomEvent('addBlock', { 
+                detail: { 
+                    createFn: addImageBlock, 
+                    data: template.data 
+                } 
+            }));
+        });
+
+        container.appendChild(item);
+    });
+}
+
+
+/**
  * Creates and returns an image block element.
  * @param {object} data - Image data {type, value}.
- * @returns {HTMLElement} The created block element.
+ * @returns {HTMLElement|null} The created block element or null for async operations.
  */
 export function addImageBlock(data) {
-    // Если тип 'upload', создаем input для файла и симулируем клик
     if (data.type === 'upload') {
         const fileInput = document.createElement('input');
         fileInput.type = 'file';
@@ -40,8 +105,6 @@ export function addImageBlock(data) {
             if (file) {
                 const reader = new FileReader();
                 reader.onload = (event) => {
-                    // После загрузки файла, мы создаем новый блок уже с типом 'url'
-                    // и добавляем его на холст через кастомное событие.
                     const newImageData = { type: 'url', value: event.target.result };
                     document.dispatchEvent(new CustomEvent('addBlock', { 
                         detail: { 
@@ -52,18 +115,15 @@ export function addImageBlock(data) {
                 };
                 reader.readAsDataURL(file);
             }
-            // Удаляем инпут после использования
             fileInput.remove();
         });
         
         document.body.appendChild(fileInput);
         fileInput.click();
         
-        // Возвращаем null, так как блок будет создан асинхронно
         return null;
     }
 
-    // Создание обычного блока (цвет или URL)
     const block = document.createElement('div');
     block.className = 'content-block';
     block.dataset.type = 'image';
@@ -86,11 +146,6 @@ export function addImageBlock(data) {
     return block;
 }
 
-/**
- * Инициализирует загрузку изображений. В этой версии функция пуста,
- * так как вся логика перенесена в addImageBlock.
- * Оставляем ее для консистентности.
- */
 export function initImageUpload() {
-    // No direct upload functionality needed in the sidebar anymore.
+    // Logic is now handled within addImageBlock and populateImageTemplates.
 }

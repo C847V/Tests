@@ -27,9 +27,6 @@
                 </div>
             </div>
 
-                        <!-- ================================================== -->
-            <!-- ШАГ 2: ДОБАВЛЕНИЕ КОНТЕНТА (ОБНОВЛЕННЫЙ)         -->
-            <!-- ================================================== -->
             <div id="step2-panel" class="sidebar-panel">
                 <div class="sidebar-section">
                     <h3>テンプレートを選択</h3>
@@ -41,22 +38,31 @@
                 </div>
                 <div class="sidebar-section">
                     <h3>ブロック幅</h3>
-                    <button class="sidebar-btn" id="set-full-width">全幅</button>
-                    <button class="sidebar-btn" id="set-half-width">半分の幅</button>
+                    <!-- 1. Создаем контейнер для переключателя -->
+                    <div class="segmented-control">
+                        <!-- 2. Меняем классы у кнопок -->
+                        <button class="segmented-control-btn active" id="set-full-width">全幅</button>
+                        <button class="segmented-control-btn" id="set-half-width">半分の幅</button>
+                    </div>
                 </div>
 
                 <div class="sidebar-section">
                     <div class="content-group">
-                        <div class="sidebar-item group-header"><span>学習者情報を追加する</span></div>
+                        <div class="sidebar-item group-header">
+                            <img src="assets/icons/ph_student-fill.svg" class="icon" alt="Student Icon">
+                            <span>学習者情報を追加する</span>
+                        </div>
                         <div class="template-list">
                             <div id="student-info-options" class="form-group checkbox-group">
-                                <label><input type="checkbox" value="name"><span>名前</span></label>
-                                <label><input type="checkbox" value="affiliation"><span>所属</span></label>
-                                <label><input type="checkbox" value="dob"><span>生年月日</span></label>
-                                <label><input type="checkbox" value="age"><span>年齢</span></label>
-                                <label><input type="checkbox" value="startDate"><span>学習開始日</span></label>
-                                <label><input type="checkbox" value="careLevel"><span>介護度</span></label>
-                                <label><input type="checkbox" value="diagnosis"><span>学習診断の情報</span></label>
+                                <label><input type="checkbox" id="select-all-student-info"><span>すべて選択</span></label>
+                                <hr class="sidebar-divider">
+                                <label><input type="checkbox" class="student-info-option" value="name"><span>名前</span></label>
+                                <label><input type="checkbox" class="student-info-option" value="affiliation"><span>所属</span></label>
+                                <label><input type="checkbox" class="student-info-option" value="dob"><span>生年月日</span></label>
+                                <label><input type="checkbox" class="student-info-option" value="age"><span>年齢</span></label>
+                                <label><input type="checkbox" class="student-info-option" value="startDate"><span>学習開始日</span></label>
+                                <label><input type="checkbox" class="student-info-option" value="careLevel"><span>介護度</span></label>
+                                <label><input type="checkbox" class="student-info-option" value="diagnosis"><span>学習診断の情報</span></label>
                             </div>
                             <button class="sidebar-btn" id="add-student-info-btn">追加</button>
                         </div>
@@ -65,7 +71,10 @@
 
                 <div class="sidebar-section">
                     <div class="content-group">
-                        <div class="sidebar-item group-header"><span>定量情報</span></div>
+                        <div class="sidebar-item group-header">
+                            <img src="assets/icons/ri-numbers-line.svg" class="icon" alt="Qualitative Info Icon">
+                            <span>定量情報</span>
+                        </div>
                         <div class="template-list">
                             <div class="form-group">
                                 <input type="month" class="sidebar-input" id="qualitative-month-input">
@@ -88,7 +97,7 @@
                 <div class="sidebar-section">
                     <div class="content-group">
                         <div class="sidebar-item group-header">
-                            <svg class="icon" viewBox="0 0 24 24"><path fill="currentColor" d="M16,11.78L20.24,4.45L21.66,5.87L17.41,13.2L16,11.78M15.5,13.25L14.08,14.67L11.5,12.09L8.92,14.67L7.5,13.25L11.5,9.25L15.5,13.25M5,18L10,13L11.5,14.5L6.42,19.58L5,18M3,20L4.42,18.58L2,16.17L3,15.17L5.83,18L7.25,16.58L3.83,13.17L2.41,14.59L6,18.17L5,19.17L2,16.17V20H3Z" /></svg>
+                            <img src="assets/icons/octicon_graph-16.svg" class="icon" alt="Quantitative Info Icon">
                             <span>定量情報を追加する</span>
                         </div>
                         <div class="template-list" id="charts-container">
@@ -123,7 +132,7 @@
                 <div class="sidebar-section">
                     <div class="content-group">
                         <div class="sidebar-item group-header">
-                            <svg class="icon" viewBox="0 0 24 24"><path fill="currentColor" d="M17,5V12.09L19.5,9.59L20.91,11L16,15.91L11.09,11L12.5,9.59L15,12.09V5H17M3,3H21V19H3V3M5,5V17H19V5H5Z" /></svg>
+                            <img src="assets/icons/text.svg" class="icon" alt="Text Icon">
                             <span>テキスト</span>
                         </div>
                         <div class="template-list" id="text-templates-container"></div>
@@ -131,9 +140,10 @@
                 </div>
 
                 <div class="sidebar-section">
+                    <!-- ИЗМЕНЕНИЕ: Структура блока "Изображения" возвращена к исходной -->
                     <div class="content-group">
                         <div class="sidebar-item group-header">
-                            <svg class="icon" viewBox="0 0 24 24"><path fill="currentColor" d="M21.58,16.09L19.67,14.18L18.26,15.59L20.17,17.5L18.26,19.41L19.67,20.82L21.58,18.91L23,20.33L21.58,21.75L19.67,19.84L17.76,21.75L16.34,20.33L18.24,18.43L16.34,16.5L17.76,15.09L19.67,17L21.58,15.09L23,16.5L21.58,17.91V16.09M19,12A1,1 0 0,0 18,11A1,1 0 0,0 17,12A1,1 0 0,0 18,13A1,1 0 0,0 19,12M22,8.5C22,9.88 20.88,11 19.5,11C18.12,11 17,9.88 17,8.5C17,7.12 18.12,6 19.5,6C20.88,6 22,7.12 22,8.5M14,5H4A2,2 0 0,0 2,7V19A2,2 0 0,0 4,21H14A2,2 0 0,0 16,19V12.08C15.72,12.03 15.45,12 15.17,12C15.11,12 15.06,12 15,12.03V19H4V7H14V10.25C14.33,10.09 14.67,10 15,10C15.09,10 15.19,10 15.28,10.04L14,5Z" /></svg>
+                            <img src="assets/icons/ic_outline-photo.svg" class="icon" alt="Image Icon">
                             <span>画像</span>
                         </div>
                         <div class="template-list" id="image-templates-container"></div>
@@ -146,9 +156,6 @@
                 </div>
             </div>
 
-            <!-- ================================================== -->
-            <!-- НОВЫЙ ШАГ 3: ЭКСПОРТ                             -->
-            <!-- ================================================== -->
             <div id="step3-panel" class="sidebar-panel">
                 <div class="sidebar-section">
                     <h3>ステップ 3: エクスポート</h3>
@@ -164,6 +171,8 @@
                        <button class="sidebar-btn secondary" id="back-to-edit-btn">戻る
                       <br> <small>(コンテンツ編集)</small></button>
                    </div>
+                </div>
+            </div>
         </aside>
 
         <div class="resizer"></div>

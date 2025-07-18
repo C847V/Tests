@@ -38,6 +38,7 @@
 }
 
 #student-search-input {
+    height: 48px; /* <-- ИЗМЕНЕНИЕ ЗДЕСЬ */
     margin-bottom: 15px;
     padding: 10px;
     border: 1px solid #ccc;

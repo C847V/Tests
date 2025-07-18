@@ -1,6 +1,6 @@
 import { studentsDB } from './database/students.js';
 import { addTextBlock, getTextTemplates } from './components/text.js';
-import { addImageBlock, getImageTemplates, initImageUpload } from './components/image.js';
+import { addImageBlock, populateImageTemplates, initImageUpload } from './components/image.js';
 import { addStudentInfoBlock } from './components/studentInfo.js';
 import { addQualitativeInfoBlock } from './components/qualitativeInfo.js';
 import { addChartBlock } from './components/chart.js';
@@ -71,13 +71,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         if (imageContainer) {
-            getImageTemplates().forEach(template => {
-                const item = document.createElement('div');
-                item.className = 'template-list-item';
-                item.textContent = template.name;
-                item.addEventListener('dblclick', () => addBlockToCanvas(addImageBlock, template.data));
-                imageContainer.appendChild(item);
-            });
+            populateImageTemplates(imageContainer);
         }
     }
 
@@ -159,21 +153,31 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
         // --- Block Width Controls ---
-        document.getElementById('set-full-width').addEventListener('click', () => {
+        // ИЗМЕНЕНИЕ: Логика для переключателя ширины
+        const fullWidthBtn = document.getElementById('set-full-width');
+        const halfWidthBtn = document.getElementById('set-half-width');
+
+        fullWidthBtn.addEventListener('click', () => {
             const selected = document.querySelector('.content-block.selected');
             if (selected) {
                 selected.style.width = '';
                 selected.classList.remove('half-width');
                 selected.classList.add('full-width');
+                // Обновляем активное состояние кнопок
+                fullWidthBtn.classList.add('active');
+                halfWidthBtn.classList.remove('active');
             }
         });
 
-        document.getElementById('set-half-width').addEventListener('click', () => {
+        halfWidthBtn.addEventListener('click', () => {
             const selected = document.querySelector('.content-block.selected');
             if (selected) {
                 selected.style.width = '';
                 selected.classList.remove('full-width');
                 selected.classList.add('half-width');
+                // Обновляем активное состояние кнопок
+                halfWidthBtn.classList.add('active');
+                fullWidthBtn.classList.remove('active');
             }
         });
 
@@ -206,11 +210,32 @@ document.addEventListener('DOMContentLoaded', () => {
             addBlockToCanvas(addQualitativeInfoBlock, options);
         });
 
+        // --- "Select All" for Qualitative Info ---
         document.getElementById('select-all-qualitative').addEventListener('change', (e) => {
             document.querySelectorAll('#qualitative-info-options .qualitative-option').forEach(checkbox => {
                 checkbox.checked = e.target.checked;
             });
         });
+
+        // --- "Select All" for Student Info ---
+        const selectAllStudentInfoCheckbox = document.getElementById('select-all-student-info');
+        const studentInfoOptions = document.querySelectorAll('.student-info-option');
+
+        if (selectAllStudentInfoCheckbox && studentInfoOptions.length > 0) {
+            selectAllStudentInfoCheckbox.addEventListener('change', (event) => {
+                const isChecked = event.target.checked;
+                studentInfoOptions.forEach(checkbox => {
+                    checkbox.checked = isChecked;
+                });
+            });
+
+            studentInfoOptions.forEach(checkbox => {
+                checkbox.addEventListener('change', () => {
+                    const allAreChecked = [...studentInfoOptions].every(option => option.checked);
+                    selectAllStudentInfoCheckbox.checked = allAreChecked;
+                });
+            });
+        }
 
         document.getElementById('add-chart-btn').addEventListener('click', () => {
             const selectedOptions = [];

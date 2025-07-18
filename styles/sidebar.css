@@ -68,11 +68,9 @@
     background-color: #fff;
     border-radius: 8px;
     box-shadow: 0 1px 3px rgba(0,0,0,0.05);
-    /* ИЗМЕНЕНО: Уменьшаем отступ между группами */
     margin-bottom: 10px; 
     transition: box-shadow 0.2s;
 }
-/* ИЗМЕНЕНО: Добавляем тень при наведении на всю группу */
 .content-group:hover {
     box-shadow: 0 4px 12px rgba(0,0,0,0.1);
 }
@@ -86,21 +84,31 @@
     cursor: pointer;
     font-weight: 500;
 }
+
 .sidebar-item .icon {
     width: 24px;
     height: 24px;
-    color: #888;
+    filter: invert(60%) sepia(11%) saturate(0%) hue-rotate(180deg) brightness(95%) contrast(90%);
 }
 
 .group-header::after {
-    content: '▼';
+    content: '';
     margin-left: auto;
     transition: transform 0.3s;
-    font-size: 12px;
-    color: #aaa;
-}
-.content-group:not(.active) .group-header::after {
+    width: 24px;
+    height: 24px;
+    background-image: url('../assets/icons/iconamoon_arrow-up-2.svg');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    filter: invert(60%) sepia(11%) saturate(0%) hue-rotate(180deg) brightness(95%) contrast(90%);
+    /* ИЗМЕНЕНИЕ: По умолчанию (закрытое состояние) поворачиваем на -90 градусов, чтобы стрелка смотрела вправо */
     transform: rotate(-90deg);
+}
+
+/* ИЗМЕНЕНИЕ: В открытом состоянии возвращаем стрелку в исходное положение (0 градусов), чтобы она смотрела вниз */
+.content-group.active .group-header::after {
+    transform: rotate(-180deg);
 }
 
 .template-list {
@@ -111,8 +119,12 @@
 }
 .content-group.active .template-list {
     max-height: 1000px;
-    padding: 0 15px 15px 15px;
+    padding: 20px 15px 20px 15px;
     border-top: 1px solid #eee;
+}
+
+.template-list > .sidebar-btn {
+    margin-top: 20px;
 }
 
 .template-list-item {
@@ -128,4 +140,40 @@
 .template-list-item:hover {
     background-color: #f0f8ff;
     border-color: var(--primary-color);
+}
+.segmented-control {
+    display: flex;
+    width: 100%;
+    border: 1px solid var(--primary-color, #3498db);
+    border-radius: 6px;
+    overflow: hidden; /* Чтобы скруглить углы всего блока */
+}
+
+.segmented-control-btn {
+    flex: 1; /* Каждая кнопка занимает равное пространство */
+    padding: 10px;
+    background-color: #fff;
+    color: var(--primary-color, #3498db);
+    border: none;
+    cursor: pointer;
+    text-align: center;
+    font-weight: 500;
+    font-size: 14px;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+/* Разделитель между кнопками */
+.segmented-control-btn:not(:first-child) {
+    border-left: 1px solid var(--primary-color, #3498db);
+}
+
+/* Стиль для активной кнопки */
+.segmented-control-btn.active {
+    background-color: var(--primary-color, #3498db);
+    color: #fff;
+}
+
+/* Стиль при наведении на неактивную кнопку */
+.segmented-control-btn:not(.active):hover {
+    background-color: #eaf6ff;
 }
