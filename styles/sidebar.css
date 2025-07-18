@@ -177,3 +177,9 @@
 .segmented-control-btn:not(.active):hover {
     background-color: #eaf6ff;
 }
+/* Добавьте в конец файла styles/sidebar.css */
+
+/* Скрываем секцию выбора цветовой схемы для шаблона по умолчанию */
+#template-color-scheme-section {
+    display: none;
+}

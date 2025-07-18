@@ -1,3 +1,5 @@
+// /editor.js
+
 import { studentsDB } from './database/students.js';
 import { addTextBlock, getTextTemplates } from './components/text.js';
 import { addImageBlock, populateImageTemplates, initImageUpload } from './components/image.js';
@@ -45,12 +47,24 @@ document.addEventListener('DOMContentLoaded', () => {
         const block = createBlockFunction(data, students);
         if (!block) return;
 
+        // ИЗМЕНЕНИЕ: Динамически устанавливаем ширину в зависимости от активной кнопки
+        if (document.getElementById('set-full-width').classList.contains('active')) {
+            block.classList.add('full-width');
+        } else if (document.getElementById('set-half-width').classList.contains('active')) {
+            block.classList.add('half-width');
+        }
+
         const canvasRect = canvas.getBoundingClientRect();
-        const blockWidth = parseInt(block.style.width) || 300;
         const blockHeight = parseInt(block.style.height) || 150;
         
+        // Центрируем только по вертикали
         block.style.top = `${(canvas.clientHeight / 2) - (blockHeight / 2)}px`;
-        block.style.left = `${(canvas.clientWidth / 2) - (blockWidth / 2)}px`;
+        
+        // Если блок не на всю ширину, центрируем его и по горизонтали
+        if (!block.classList.contains('full-width')) {
+            const blockWidth = parseInt(block.style.width) || 300;
+            block.style.left = `${(canvas.clientWidth / 2) - (blockWidth / 2)}px`;
+        }
 
         canvas.appendChild(block);
         makeInteractive(block, canvas);
@@ -153,7 +167,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
         // --- Block Width Controls ---
-        // ИЗМЕНЕНИЕ: Логика для переключателя ширины
         const fullWidthBtn = document.getElementById('set-full-width');
         const halfWidthBtn = document.getElementById('set-half-width');
 
@@ -163,7 +176,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 selected.style.width = '';
                 selected.classList.remove('half-width');
                 selected.classList.add('full-width');
-                // Обновляем активное состояние кнопок
                 fullWidthBtn.classList.add('active');
                 halfWidthBtn.classList.remove('active');
             }
@@ -175,7 +187,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 selected.style.width = '';
                 selected.classList.remove('full-width');
                 selected.classList.add('half-width');
-                // Обновляем активное состояние кнопок
                 halfWidthBtn.classList.add('active');
                 fullWidthBtn.classList.remove('active');
             }

@@ -1,22 +1,18 @@
+// /utils/interactions.js
+
 export function deselectAllBlocks() {
     document.querySelectorAll('.content-block.selected').forEach(block => {
         block.classList.remove('selected');
     });
 }
 
-/**
- * Creates a toolbar for an image block.
- * @param {HTMLElement} block - The image block element.
- */
 function createImageToolbar(block) {
     const toolbar = document.createElement('div');
     toolbar.className = 'image-toolbar';
 
-    // Border selection
     const borderSelect = document.createElement('select');
     borderSelect.className = 'toolbar-select';
     
-    // ИЗМЕНЕНО: Обновленный список рамок
     const borders = {
         'No Border': '',
         'Solid Black': 'border-solid',
@@ -34,17 +30,14 @@ function createImageToolbar(block) {
         borderSelect.appendChild(option);
     }
     borderSelect.addEventListener('change', (e) => {
-        // Сначала удаляем все возможные классы рамок
         Object.values(borders).forEach(cls => {
             if (cls) block.classList.remove(cls);
         });
-        // Затем добавляем новый, если он не пустой
         if (e.target.value) {
             block.classList.add(e.target.value);
         }
     });
 
-    // Add/Remove Description button
     const descButton = document.createElement('button');
     descButton.className = 'toolbar-btn';
     descButton.textContent = 'Add Description';
@@ -83,7 +76,6 @@ function createImageToolbar(block) {
 }
 
 export function makeInteractive(block, canvas) {
-    // --- Selection ---
     block.addEventListener('mousedown', (e) => {
         if (!e.target.closest('.resize-handle, .image-toolbar')) {
             deselectAllBlocks();
@@ -91,7 +83,6 @@ export function makeInteractive(block, canvas) {
         }
     });
 
-    // --- Drag and Drop ---
     let offsetX, offsetY;
     block.addEventListener('mousedown', (e) => {
         if (e.target.closest('.resize-handle, .image-toolbar') || e.target.isContentEditable) return;
@@ -104,12 +95,19 @@ export function makeInteractive(block, canvas) {
     });
 
     function onMouseMove(e) {
+        const padding = 40;
         let newLeft = e.clientX - offsetX;
         let newTop = e.clientY - offsetY;
-        if (newLeft < 0) newLeft = 0;
-        if (newTop < 0) newTop = 0;
-        if (newLeft + block.offsetWidth > canvas.clientWidth) newLeft = canvas.clientWidth - block.offsetWidth;
-        if (newTop + block.offsetHeight > canvas.clientHeight) newTop = canvas.clientHeight - block.offsetHeight;
+
+        if (newLeft < padding) newLeft = padding;
+        if (newTop < padding) newTop = padding;
+        if (newLeft + block.offsetWidth > canvas.clientWidth - padding) {
+            newLeft = canvas.clientWidth - block.offsetWidth - padding;
+        }
+        if (newTop + block.offsetHeight > canvas.clientHeight - padding) {
+            newTop = canvas.clientHeight - block.offsetHeight - padding;
+        }
+        
         block.style.left = `${newLeft}px`;
         block.style.top = `${newTop}px`;
     }
@@ -119,7 +117,6 @@ export function makeInteractive(block, canvas) {
         document.removeEventListener('mouseup', onMouseUp);
     }
     
-    // --- Controls ---
     const deleteBtn = document.createElement('div');
     deleteBtn.className = 'delete-btn';
     deleteBtn.innerHTML = '×';
@@ -157,6 +154,7 @@ function addResizeListener(handle, block, canvas) {
     });
 
     function onResize(e) {
+        const padding = 40;
         const dx = e.clientX - startX;
         const dy = e.clientY - startY;
         let newWidth = startWidth, newHeight = startHeight, newLeft = startLeft, newTop = startTop;
@@ -166,10 +164,10 @@ function addResizeListener(handle, block, canvas) {
         else if (handle.classList.contains('ne')) { newWidth = startWidth + dx; newHeight = startHeight - dy; newTop = startTop + dy; } 
         else { newWidth = startWidth - dx; newHeight = startHeight - dy; newLeft = startLeft + dx; newTop = startTop + dy; }
 
-        if (newLeft < 0) { newWidth += newLeft; newLeft = 0; }
-        if (newTop < 0) { newHeight += newTop; newTop = 0; }
-        if (newLeft + newWidth > canvas.clientWidth) { newWidth = canvas.clientWidth - newLeft; }
-        if (newTop + newHeight > canvas.clientHeight) { newHeight = canvas.clientHeight - newTop; }
+        if (newLeft < padding) { newWidth += (newLeft - padding); newLeft = padding; }
+        if (newTop < padding) { newHeight += (newTop - padding); newTop = padding; }
+        if (newLeft + newWidth > canvas.clientWidth - padding) { newWidth = canvas.clientWidth - newLeft - padding; }
+        if (newTop + newHeight > canvas.clientHeight - padding) { newHeight = canvas.clientHeight - newTop - padding; }
 
         if (newWidth > 50) { block.style.width = `${newWidth}px`; block.style.left = `${newLeft}px`; }
         if (newHeight > 50) { block.style.height = `${newHeight}px`; block.style.top = `${newTop}px`; }

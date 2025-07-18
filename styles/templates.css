@@ -1,0 +1,91 @@
+/* /styles/templates.css */
+
+/* 
+  Определяем переменные по умолчанию внутри класса.
+  Мы будем применять этот класс к нашему шаблону.
+*/
+.template-theme-default {
+    --template-primary: #49BCEE;   /* Основной синий */
+    --template-secondary: #F39C79; /* Второстепенный оранжевый */
+    --template-accent: #008ACE;    /* Акцентный темно-синий для значка */
+    --template-light-text: white;  /* Светлый текст */
+    --template-dark-text: #333;    /* Темный текст */
+}
+
+/* Общие стили для шаблона "standard" */
+#standard {
+    background-color: #fff;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+}
+
+/* --- Стили для хедера --- */
+.standard-header {
+    background-color: var(--template-primary); /* Используем переменную */
+    color: var(--template-light-text);
+    padding: 40px;
+    text-align: left;
+}
+
+.standard-date-badge-01 {
+    background-color: var(--template-accent); /* Используем переменную */
+    color: var(--template-light-text);
+    padding: 8px 12px;
+    font-size: 14px;
+    display: inline-block;
+    border-radius: 4px;
+    margin-bottom: 20px;
+}
+
+.standard-heading1-wrap-01 {
+    border: 2px dashed var(--template-light-text);
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.standard-heading1-01 {
+    font-size: 36px;
+    text-align: center;
+    margin: 0;
+    color: var(--template-light-text);
+}
+
+.standard-subtitle {
+    background-color: var(--template-light-text);
+    color: var(--template-dark-text);
+    padding: 15px;
+    border-radius: 4px;
+    font-size: 16px;
+    text-align: left;
+    max-width: 100%;
+    margin: 0;
+}
+
+/* --- Стили для основного контента --- */
+.tpl-article {
+    padding: 20px 40px;
+    flex-grow: 1;
+}
+
+.standard-heading2-01 {
+    background-color: var(--template-secondary); /* Используем переменную */
+    color: var(--template-light-text);
+    font-size: 20px;
+    padding: 12px 20px;
+    margin: 40px 0 15px 0;
+}
+
+.standard-text {
+    font-size: 16px;
+    line-height: 1.7;
+    color: #555;
+}
+
+/* --- Стили для футера --- */
+.standard-footer {
+    background-color: var(--template-primary); /* Используем переменную */
+    height: 50px;
+    margin-top: auto;
+}

@@ -6,12 +6,11 @@
     <title>Web Page Editor</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📝</text></svg>">
     <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/templates.css"> 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-  
 </head>
 <body>
-
     <div class="editor-container">
         <aside class="sidebar">
             <div id="step1-panel" class="sidebar-panel active">
@@ -30,17 +29,28 @@
             <div id="step2-panel" class="sidebar-panel">
                 <div class="sidebar-section">
                     <h3>テンプレートを選択</h3>
-                    <div class="template-selector">
-                        <div class="theme-option active" data-color="#ffffff" title="White Theme"></div>
-                        <div class="theme-option" data-color="#eaf6ff" title="Blue Theme"></div>
-                        <div class="theme-option" data-color="#fdf6e3" title="Beige Theme"></div>
+                    <div class="template-choice-wrapper">
+                        <div class="template-selector" id="canvas-theme-selector">
+                            <div class="theme-option active" data-color="#ffffff" title="White Theme"></div>
+                            <div class="theme-option" data-color="#eaf6ff" title="Blue Theme"></div>
+                            <div class="theme-option" data-color="#fdf6e3" title="Beige Theme"></div>
+                        </div>
+                        <div id="page-templates-container" class="page-template-selector">
+                            <!-- JavaScript заполнит эту область -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- НОВЫЙ РАЗДЕЛ: Схема оформления для шаблона -->
+                <div class="sidebar-section" id="template-color-scheme-section">
+                    <h3>テンプレートの配色</h3>
+                    <div class="template-selector" id="template-color-scheme-selector">
+                        <!-- JavaScript заполнит эту область -->
                     </div>
                 </div>
                 <div class="sidebar-section">
                     <h3>ブロック幅</h3>
-                    <!-- 1. Создаем контейнер для переключателя -->
                     <div class="segmented-control">
-                        <!-- 2. Меняем классы у кнопок -->
                         <button class="segmented-control-btn active" id="set-full-width">全幅</button>
                         <button class="segmented-control-btn" id="set-half-width">半分の幅</button>
                     </div>
@@ -127,8 +137,8 @@
                             <button class="sidebar-btn" id="add-chart-btn">保存</button>
                         </div>
                     </div>
-                 
                 </div>
+
                 <div class="sidebar-section">
                     <div class="content-group">
                         <div class="sidebar-item group-header">
@@ -140,7 +150,6 @@
                 </div>
 
                 <div class="sidebar-section">
-                    <!-- ИЗМЕНЕНИЕ: Структура блока "Изображения" возвращена к исходной -->
                     <div class="content-group">
                         <div class="sidebar-item group-header">
                             <img src="assets/icons/ic_outline-photo.svg" class="icon" alt="Image Icon">
@@ -164,7 +173,6 @@
                     <button class="sidebar-btn" id="export-pdf">PDFとしてエクスポート</button>
                     <button class="sidebar-btn" id="export-excel">Excelとしてエクスポート (CSV)</button>
                     <button class="sidebar-btn" id="export-word">Wordとしてエクスポート</button>
-                  
                 </div>
                 <div class="sidebar-section navigation-section">
                     <div class="nav-button-wrapper">

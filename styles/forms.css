@@ -157,12 +157,11 @@ input:checked + span::before {
     margin-bottom: 0;
 }
 
-/* Стили для сетки шаблонов изображений */
 .template-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, 56px);
-    gap: 16px;
-
+    gap: 8px;
+    justify-content: space-between;
 }
 
 .template-grid-item {
@@ -182,7 +181,6 @@ input:checked + span::before {
     box-shadow: 0 0 0 2px var(--primary-color);
 }
 
-/* Стили для специальной кнопки "Добавить фото" */
 #add-photo-btn {
     display: flex;
     flex-direction: column;
@@ -202,4 +200,72 @@ input:checked + span::before {
     font-size: 10px;
     color: #777;
     margin-top: 4px;
+}
+
+.segmented-control {
+    display: flex;
+    width: 100%;
+    border: 1px solid var(--primary-color, #3498db);
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.segmented-control-btn {
+    flex: 1;
+    padding: 10px;
+    background-color: #fff;
+    color: var(--primary-color, #3498db);
+    border: none;
+    cursor: pointer;
+    text-align: center;
+    font-weight: 500;
+    font-size: 14px;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.segmented-control-btn:not(:first-child) {
+    border-left: 1px solid var(--primary-color, #3498db);
+}
+
+.segmented-control-btn.active {
+    background-color: var(--primary-color, #3498db);
+    color: #fff;
+}
+
+.segmented-control-btn:not(.active):hover {
+    background-color: #eaf6ff;
+}
+
+/* Стили для нового блока выбора шаблонов */
+.template-choice-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.page-template-selector {
+    display: flex;
+    gap: 10px;
+}
+
+.page-template-btn {
+    padding: 8px 16px;
+    border: 2px solid #ccc;
+    border-radius: 6px;
+    background-color: #fff;
+    cursor: pointer;
+    font-weight: 500;
+    font-size: 14px;
+    transition: all 0.2s;
+}
+
+.page-template-btn:hover {
+    border-color: #aaa;
+    background-color: #f7f7f7;
+}
+
+.page-template-btn.active {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 2px var(--primary-color);
+    color: var(--primary-color);
 }
