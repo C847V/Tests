@@ -89,3 +89,43 @@
     outline: 2px solid var(--primary-color);
     box-shadow: 0 0 5px var(--primary-color);
 }
+
+/* Стили для блока с информацией о студентах */
+.student-info-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    width: 100%;
+}
+
+.student-info-card {
+    padding-bottom: 15px;
+    margin-bottom: 15px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.student-info-card:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.student-info-card > strong {
+    font-size: 1.1em;
+    margin-bottom: 8px;
+    display: block;
+    color: #333;
+}
+
+.student-details span {
+    display: inline-block;
+    margin-right: 15px;
+    margin-bottom: 5px;
+    font-size: 0.95em;
+    color: #555;
+}
+
+.student-details span strong {
+    font-weight: 600;
+    color: #333;
+}

@@ -52,6 +52,27 @@
     justify-content: space-between;
     gap: 15px;
 }
+
+.navigation-section .sidebar-btn {
+    width: auto;
+    flex-grow: 1;
+}
+
+.navigation-section.single-right {
+    justify-content: flex-end;
+}
+
+.navigation-section.single-left {
+    justify-content: flex-start;
+}
+
+/* ИЗМЕНЕНИЕ: Задаем одиночным кнопкам ширину в 50% минус половина отступа */
+.navigation-section.single-right .sidebar-btn,
+.navigation-section.single-left .sidebar-btn {
+    flex-grow: 0; /* Запрещаем растягиваться больше, чем flex-basis */
+    flex-basis: calc(50% - 7.5px); /* 7.5px - это половина от gap: 15px */
+}
+
 .nav-button-wrapper {
     flex: 1;
     text-align: center;
@@ -102,13 +123,11 @@
     background-repeat: no-repeat;
     background-position: center;
     filter: invert(60%) sepia(11%) saturate(0%) hue-rotate(180deg) brightness(95%) contrast(90%);
-    /* ИЗМЕНЕНИЕ: По умолчанию (закрытое состояние) поворачиваем на -90 градусов, чтобы стрелка смотрела вправо */
     transform: rotate(-90deg);
 }
 
-/* ИЗМЕНЕНИЕ: В открытом состоянии возвращаем стрелку в исходное положение (0 градусов), чтобы она смотрела вниз */
 .content-group.active .group-header::after {
-    transform: rotate(-180deg);
+    transform: rotate(0deg);
 }
 
 .template-list {
@@ -141,45 +160,53 @@
     background-color: #f0f8ff;
     border-color: var(--primary-color);
 }
-.segmented-control {
-    display: flex;
-    width: 100%;
-    border: 1px solid var(--primary-color, #3498db);
-    border-radius: 6px;
-    overflow: hidden; /* Чтобы скруглить углы всего блока */
-}
-
-.segmented-control-btn {
-    flex: 1; /* Каждая кнопка занимает равное пространство */
-    padding: 10px;
-    background-color: #fff;
-    color: var(--primary-color, #3498db);
-    border: none;
-    cursor: pointer;
-    text-align: center;
-    font-weight: 500;
-    font-size: 14px;
-    transition: background-color 0.2s, color 0.2s;
-}
-
-/* Разделитель между кнопками */
-.segmented-control-btn:not(:first-child) {
-    border-left: 1px solid var(--primary-color, #3498db);
-}
-
-/* Стиль для активной кнопки */
-.segmented-control-btn.active {
-    background-color: var(--primary-color, #3498db);
-    color: #fff;
-}
-
-/* Стиль при наведении на неактивную кнопку */
-.segmented-control-btn:not(.active):hover {
-    background-color: #eaf6ff;
-}
-/* Добавьте в конец файла styles/sidebar.css */
 
 /* Скрываем секцию выбора цветовой схемы для шаблона по умолчанию */
 #template-color-scheme-section {
     display: none;
+}
+
+/* Стили для панели свойств */
+.properties-menu-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 15px;
+}
+
+.properties-menu-header h3 {
+    margin: 0;
+    font-size: 16px;
+}
+
+.back-btn {
+    background-color: var(--primary-color, #3498db);
+    border: none;
+    border-radius: 50%;
+    width: 48px;
+    height: 48px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s;
+    flex-shrink: 0;
+}
+
+.back-btn::before {
+    content: '';
+    display: block;
+    width: 24px;
+    height: 24px;
+    background-image: url('../assets/icons/back-arow.svg');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    filter: brightness(0) invert(1);
+}
+
+.back-btn:hover {
+    background-color: #2980b9;
 }

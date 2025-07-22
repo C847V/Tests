@@ -1,91 +1,31 @@
 // /utils/interactions.js
 
+let onDeselectCallback = null;
 export function deselectAllBlocks() {
     document.querySelectorAll('.content-block.selected').forEach(block => {
         block.classList.remove('selected');
     });
-}
-
-function createImageToolbar(block) {
-    const toolbar = document.createElement('div');
-    toolbar.className = 'image-toolbar';
-
-    const borderSelect = document.createElement('select');
-    borderSelect.className = 'toolbar-select';
-    
-    const borders = {
-        'No Border': '',
-        'Solid Black': 'border-solid',
-        'Dashed Gray': 'border-dashed',
-        'Groove': 'border-groove',
-        'Solid Blue': 'border-blue',
-        'Solid Red': 'border-red',
-        'Solid Green': 'border-green'
-    };
-
-    for (const name in borders) {
-        const option = document.createElement('option');
-        option.value = borders[name];
-        option.textContent = name;
-        borderSelect.appendChild(option);
+    if (onDeselectCallback) {
+        onDeselectCallback();
     }
-    borderSelect.addEventListener('change', (e) => {
-        Object.values(borders).forEach(cls => {
-            if (cls) block.classList.remove(cls);
-        });
-        if (e.target.value) {
-            block.classList.add(e.target.value);
-        }
-    });
-
-    const descButton = document.createElement('button');
-    descButton.className = 'toolbar-btn';
-    descButton.textContent = 'Add Description';
-    
-    descButton.addEventListener('click', () => {
-        const existingDesc = block.querySelector('.image-description');
-        if (existingDesc) {
-            existingDesc.remove();
-            descButton.textContent = 'Add Description';
-        } else {
-            const description = document.createElement('div');
-            description.className = 'image-description';
-            description.contentEditable = true;
-            description.textContent = 'Enter description...';
-
-            description.addEventListener('input', (e) => {
-                if (e.target.textContent.length > 30) {
-                    e.target.textContent = e.target.textContent.substring(0, 30);
-                    const range = document.createRange();
-                    const sel = window.getSelection();
-                    range.selectNodeContents(e.target);
-                    range.collapse(false);
-                    sel.removeAllRanges();
-                    sel.addRange(range);
-                }
-            });
-            
-            block.appendChild(description);
-            descButton.textContent = 'Remove Description';
-        }
-    });
-
-    toolbar.appendChild(borderSelect);
-    toolbar.appendChild(descButton);
-    return toolbar;
 }
 
-export function makeInteractive(block, canvas) {
+export function makeInteractive(block, canvas, onSelectCallback, _onDeselectCallback) {
+    onDeselectCallback = _onDeselectCallback;
+
     block.addEventListener('mousedown', (e) => {
-        if (!e.target.closest('.resize-handle, .image-toolbar')) {
+        if (!e.target.closest('.resize-handle')) {
             deselectAllBlocks();
             block.classList.add('selected');
+            if (onSelectCallback) {
+                onSelectCallback(block);
+            }
         }
     });
 
     let offsetX, offsetY;
     block.addEventListener('mousedown', (e) => {
-        if (e.target.closest('.resize-handle, .image-toolbar') || e.target.isContentEditable) return;
+        if (e.target.closest('.resize-handle') || e.target.isContentEditable) return;
         
         e.preventDefault();
         offsetX = e.clientX - block.offsetLeft;
@@ -121,13 +61,12 @@ export function makeInteractive(block, canvas) {
     deleteBtn.className = 'delete-btn';
     deleteBtn.innerHTML = '×';
     deleteBtn.title = 'Delete Block';
-    deleteBtn.addEventListener('click', () => block.remove());
+    // ИЗМЕНЕНИЕ: Добавляем вызов deselectAllBlocks() после удаления блока
+    deleteBtn.addEventListener('click', () => {
+        block.remove();
+        deselectAllBlocks(); // Эта строка вернет сайдбар в главное меню
+    });
     block.appendChild(deleteBtn);
-
-    if (block.dataset.type === 'image') {
-        const toolbar = createImageToolbar(block);
-        block.appendChild(toolbar);
-    }
 
     const handles = ['nw', 'ne', 'sw', 'se'];
     handles.forEach(handleName => {

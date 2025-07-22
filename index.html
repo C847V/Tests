@@ -21,145 +21,144 @@
                         <p>選択中の学習者: <span id="selected-count">0</span>名</p>
                     </div>
                 </div>
-                <div class="sidebar-section navigation-section">
+                <div class="sidebar-section navigation-section single-right">
                     <button class="sidebar-btn" id="next-step-btn" disabled>次へ</button>
                 </div>
             </div>
 
             <div id="step2-panel" class="sidebar-panel">
-                <div class="sidebar-section">
-                    <h3>テンプレートを選択</h3>
-                    <div class="template-choice-wrapper">
-                        <div class="template-selector" id="canvas-theme-selector">
-                            <div class="theme-option active" data-color="#ffffff" title="White Theme"></div>
-                            <div class="theme-option" data-color="#eaf6ff" title="Blue Theme"></div>
-                            <div class="theme-option" data-color="#fdf6e3" title="Beige Theme"></div>
-                        </div>
-                        <div id="page-templates-container" class="page-template-selector">
-                            <!-- JavaScript заполнит эту область -->
-                        </div>
-                    </div>
-                </div>
-
-                <!-- НОВЫЙ РАЗДЕЛ: Схема оформления для шаблона -->
-                <div class="sidebar-section" id="template-color-scheme-section">
-                    <h3>テンプレートの配色</h3>
-                    <div class="template-selector" id="template-color-scheme-selector">
-                        <!-- JavaScript заполнит эту область -->
-                    </div>
-                </div>
-                <div class="sidebar-section">
-                    <h3>ブロック幅</h3>
-                    <div class="segmented-control">
-                        <button class="segmented-control-btn active" id="set-full-width">全幅</button>
-                        <button class="segmented-control-btn" id="set-half-width">半分の幅</button>
-                    </div>
-                </div>
-
-                <div class="sidebar-section">
-                    <div class="content-group">
-                        <div class="sidebar-item group-header">
-                            <img src="assets/icons/ph_student-fill.svg" class="icon" alt="Student Icon">
-                            <span>学習者情報を追加する</span>
-                        </div>
-                        <div class="template-list">
-                            <div id="student-info-options" class="form-group checkbox-group">
-                                <label><input type="checkbox" id="select-all-student-info"><span>すべて選択</span></label>
-                                <hr class="sidebar-divider">
-                                <label><input type="checkbox" class="student-info-option" value="name"><span>名前</span></label>
-                                <label><input type="checkbox" class="student-info-option" value="affiliation"><span>所属</span></label>
-                                <label><input type="checkbox" class="student-info-option" value="dob"><span>生年月日</span></label>
-                                <label><input type="checkbox" class="student-info-option" value="age"><span>年齢</span></label>
-                                <label><input type="checkbox" class="student-info-option" value="startDate"><span>学習開始日</span></label>
-                                <label><input type="checkbox" class="student-info-option" value="careLevel"><span>介護度</span></label>
-                                <label><input type="checkbox" class="student-info-option" value="diagnosis"><span>学習診断の情報</span></label>
+                
+                <div id="main-menu-panel">
+                    <div class="sidebar-section">
+                        <h3>テンプレートを選択</h3>
+                        <div class="template-choice-wrapper">
+                            <div class="template-selector" id="canvas-theme-selector">
+                                <div class="theme-option active" data-color="#ffffff" title="White Theme"></div>
+                                <div class="theme-option" data-color="#eaf6ff" title="Blue Theme"></div>
+                                <div class="theme-option" data-color="#fdf6e3" title="Beige Theme"></div>
                             </div>
-                            <button class="sidebar-btn" id="add-student-info-btn">追加</button>
+                            <div id="page-templates-container" class="page-template-selector"></div>
                         </div>
                     </div>
-                </div>
-
-                <div class="sidebar-section">
-                    <div class="content-group">
-                        <div class="sidebar-item group-header">
-                            <img src="assets/icons/ri-numbers-line.svg" class="icon" alt="Qualitative Info Icon">
-                            <span>定量情報</span>
-                        </div>
-                        <div class="template-list">
-                            <div class="form-group">
-                                <input type="month" class="sidebar-input" id="qualitative-month-input">
+                    <div class="sidebar-section" id="template-color-scheme-section">
+                        <h3>テンプレートの配色</h3>
+                        <div class="template-selector" id="template-color-scheme-selector"></div>
+                    </div>
+                    
+                    <div class="sidebar-section">
+                        <div class="content-group">
+                            <div class="sidebar-item group-header">
+                                <img src="assets/icons/ph_student-fill.svg" class="icon" alt="Student Icon">
+                                <span>学習者情報を追加する</span>
                             </div>
-                            <div class="form-group">
-                                <p class="form-sub-label">抽出項目</p>
-                                <div id="qualitative-info-options" class="checkbox-group">
-                                    <label><input type="checkbox" id="select-all-qualitative"><span>すべて選択</span></label>
+                            <div class="template-list">
+                                <div id="student-info-options" class="form-group checkbox-group">
+                                    <label><input type="checkbox" id="select-all-student-info"><span>すべて選択</span></label>
                                     <hr class="sidebar-divider">
-                                    <label><input type="checkbox" class="qualitative-option" value="target"><span>目標</span></label>
-                                    <label><input type="checkbox" class="qualitative-option" value="review"><span>振返り</span></label>
-                                    <label><input type="checkbox" class="qualitative-option" value="freeText"><span>自由記入欄</span></label>
+                                    <label><input type="checkbox" class="student-info-option" value="name"><span>名前</span></label>
+                                    <label><input type="checkbox" class="student-info-option" value="affiliation"><span>所属</span></label>
+                                    <label><input type="checkbox" class="student-info-option" value="dob"><span>生年月日</span></label>
+                                    <label><input type="checkbox" class="student-info-option" value="age"><span>年齢</span></label>
+                                    <label><input type="checkbox" class="student-info-option" value="startDate"><span>学習開始日</span></label>
+                                    <label><input type="checkbox" class="student-info-option" value="careLevel"><span>介護度</span></label>
+                                    <label><input type="checkbox" class="student-info-option" value="diagnosis"><span>学習診断の情報</span></label>
                                 </div>
+                                <button class="sidebar-btn" id="add-student-info-btn">追加</button>
                             </div>
-                            <button class="sidebar-btn" id="add-qualitative-info-btn">追加</button>
+                        </div>
+                    </div>
+                    <div class="sidebar-section">
+                        <div class="content-group">
+                            <div class="sidebar-item group-header">
+                                <img src="assets/icons/ri-numbers-line.svg" class="icon" alt="Qualitative Info Icon">
+                                <span>定量情報</span>
+                            </div>
+                            <div class="template-list">
+                                <div class="form-group">
+                                    <input type="month" class="sidebar-input" id="qualitative-month-input">
+                                </div>
+                                <div class="form-group">
+                                    <p class="form-sub-label">抽出項目</p>
+                                    <div id="qualitative-info-options" class="checkbox-group">
+                                        <label><input type="checkbox" id="select-all-qualitative"><span>すべて選択</span></label>
+                                        <hr class="sidebar-divider">
+                                        <label><input type="checkbox" class="qualitative-option" value="target"><span>目標</span></label>
+                                        <label><input type="checkbox" class="qualitative-option" value="review"><span>振返り</span></label>
+                                        <label><input type="checkbox" class="qualitative-option" value="freeText"><span>自由記入欄</span></label>
+                                    </div>
+                                </div>
+                                <button class="sidebar-btn" id="add-qualitative-info-btn">追加</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="sidebar-section">
+                        <div class="content-group">
+                            <div class="sidebar-item group-header">
+                                <img src="assets/icons/octicon_graph-16.svg" class="icon" alt="Quantitative Info Icon">
+                                <span>定量情報を追加する</span>
+                            </div>
+                            <div class="template-list" id="charts-container">
+                                <div class="form-group">
+                                    <label class="form-label">抽出項目</label>
+                                    <input type="month" class="sidebar-input" id="chart-month-input">
+                                </div>
+                                <div class="form-group checkbox-group">
+                                    <label><input type="checkbox" value="reading"><span>学習教材【読み書き】</span></label>
+                                    <label><input type="checkbox" value="calculation"><span>学習教材【計算】</span></label>
+                                    <label><input type="checkbox" value="sessions"><span>学習回数</span></label>
+                                </div>
+                                <div class="form-group number-group">
+                                    <input type="number" class="sidebar-input small" id="chart-number-input" value="5">
+                                    <span>回前まで抽出</span>
+                                </div>
+                                <div class="form-group checkbox-group">
+                                    <label><input type="checkbox" value="fab-table"><span>FAB(表)</span></label>
+                                    <label><input type="checkbox" value="mmse-table"><span>MMSE(表)</span></label>
+                                    <label><input type="checkbox" value="fab-graph" checked><span>FAB(グラフ)</span></label>
+                                    <label><input type="checkbox" value="mmse-graph" checked><span>MMSE(グラフ)</span></label>
+                                </div>
+                                <button class="sidebar-btn" id="add-chart-btn">保存</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="sidebar-section">
+                        <div class="content-group">
+                            <div class="sidebar-item group-header">
+                                <img src="assets/icons/text.svg" class="icon" alt="Text Icon">
+                                <span>テキスト</span>
+                            </div>
+                            <div class="template-list" id="text-templates-container"></div>
+                        </div>
+                    </div>
+                    <div class="sidebar-section">
+                        <div class="content-group">
+                            <div class="sidebar-item group-header">
+                                <img src="assets/icons/ic_outline-photo.svg" class="icon" alt="Image Icon">
+                                <span>画像</span>
+                            </div>
+                            <div class="template-list" id="image-templates-container"></div>
                         </div>
                     </div>
                 </div>
 
-                <div class="sidebar-section">
-                    <div class="content-group">
-                        <div class="sidebar-item group-header">
-                            <img src="assets/icons/octicon_graph-16.svg" class="icon" alt="Quantitative Info Icon">
-                            <span>定量情報を追加する</span>
+                <div id="properties-panel" style="display: none;">
+                    <div class="properties-menu-header">
+                        <button id="back-to-main-menu-btn" class="back-btn"></button>
+                        <h3 id="properties-menu-title"></h3>
+                    </div>
+                    <div class="sidebar-section">
+                        <h3>ブロック幅</h3>
+                        <div class="segmented-control">
+                            <button class="segmented-control-btn" id="set-full-width">全幅</button>
+                            <button class="segmented-control-btn" id="set-half-width">半分の幅</button>
                         </div>
-                        <div class="template-list" id="charts-container">
-                            <div class="form-group">
-                                <label class="form-label">抽出項目</label>
-                                <input type="month" class="sidebar-input" id="chart-month-input">
-                            </div>
-                            <div class="form-group checkbox-group">
-                                <label><input type="checkbox" value="reading"><span>学習教材【読み書き】</span></label>
-                                <label><input type="checkbox" value="calculation"><span>学習教材【計算】</span></label>
-                                <label><input type="checkbox" value="sessions"><span>学習回数</span></label>
-                            </div>
-                            <div class="form-group number-group">
-                                <input type="number" class="sidebar-input small" id="chart-number-input" value="5">
-                                <span>回前まで抽出</span>
-                            </div>
-                            <div class="form-group checkbox-group">
-                                <label><input type="checkbox" value="fab-table"><span>FAB(表)</span></label>
-                                <label><input type="checkbox" value="mmse-table"><span>MMSE(表)</span></label>
-                                <label><input type="checkbox" value="fab-graph" checked><span>FAB(グラフ)</span></label>
-                                <label><input type="checkbox" value="mmse-graph" checked><span>MMSE(グラフ)</span></label>
-                            </div>
-                            <div class="form-group chart-previews">
-                                <img src="https://i.imgur.com/2k9v3Sg.png" alt="Chart Preview 1">
-                                <img src="https://i.imgur.com/B4J4d2H.png" alt="Chart Preview 2">
-                            </div>
-                            <button class="sidebar-btn" id="add-chart-btn">保存</button>
-                        </div>
+                    </div>
+                    <div id="properties-menu-content">
+                        <!-- Сюда JS будет вставлять остальные настройки -->
                     </div>
                 </div>
 
-                <div class="sidebar-section">
-                    <div class="content-group">
-                        <div class="sidebar-item group-header">
-                            <img src="assets/icons/text.svg" class="icon" alt="Text Icon">
-                            <span>テキスト</span>
-                        </div>
-                        <div class="template-list" id="text-templates-container"></div>
-                    </div>
-                </div>
-
-                <div class="sidebar-section">
-                    <div class="content-group">
-                        <div class="sidebar-item group-header">
-                            <img src="assets/icons/ic_outline-photo.svg" class="icon" alt="Image Icon">
-                            <span>画像</span>
-                        </div>
-                        <div class="template-list" id="image-templates-container"></div>
-                    </div>
-                </div>
-
-                <div class="sidebar-section navigation-section">
+                <div class="sidebar-section navigation-section" id="step2-navigation">
                     <button class="sidebar-btn secondary" id="prev-step-btn">戻る</button>
                     <button class="sidebar-btn" id="next-to-export-btn">次へ</button>
                 </div>
@@ -174,11 +173,10 @@
                     <button class="sidebar-btn" id="export-excel">Excelとしてエクスポート (CSV)</button>
                     <button class="sidebar-btn" id="export-word">Wordとしてエクスポート</button>
                 </div>
-                <div class="sidebar-section navigation-section">
-                    <div class="nav-button-wrapper">
-                       <button class="sidebar-btn secondary" id="back-to-edit-btn">戻る
-                      <br> <small>(コンテンツ編集)</small></button>
-                   </div>
+                <!-- ИЗМЕНЕНИЕ: Удалена лишняя обертка .nav-button-wrapper -->
+                <div class="sidebar-section navigation-section single-left">
+                   <button class="sidebar-btn secondary" id="back-to-edit-btn">戻る
+                  <br> <small>(コンテンツ編集)</small></button>
                 </div>
             </div>
         </aside>
