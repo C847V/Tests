@@ -1,7 +1,7 @@
 // /editor.js
 
 import { studentsDB } from './database/students.js';
-import { addTextBlock, getTextTemplates } from './components/text.js';
+import { addTextBlock, getTextTemplates, addDividerBlock } from './components/text.js';
 import { addImageBlock, populateImageTemplates, getImageTemplates, initImageUpload } from './components/image.js';
 import { addStudentInfoBlock } from './components/studentInfo.js';
 import { addQualitativeInfoBlock } from './components/qualitativeInfo.js';
@@ -16,13 +16,19 @@ document.addEventListener('DOMContentLoaded', () => {
     let selectedStudentIds = [];
     let activeSelection = null;
 
+    // Ссылки на панели и кнопки
     const step1Panel = document.getElementById('step1-panel');
-    const step2Panel = document.getElementById('step2-panel');
-    const step3Panel = document.getElementById('step3-panel');
-    const nextStepBtn = document.getElementById('next-step-btn');
-    const prevStepBtn = document.getElementById('prev-step-btn');
-    const nextToExportBtn = document.getElementById('next-to-export-btn');
-    const backToEditBtn = document.getElementById('back-to-edit-btn'); 
+    const step2TemplatePanel = document.getElementById('step2-template-panel');
+    const step3ContentPanel = document.getElementById('step3-content-panel');
+    const step4ExportPanel = document.getElementById('step4-export-panel');
+
+    const nextToStep2Btn = document.getElementById('next-to-step2-btn');
+    const backToStep1Btn = document.getElementById('back-to-step1-btn');
+    const nextToStep3Btn = document.getElementById('next-to-step3-btn');
+    const backToStep2Btn = document.getElementById('back-to-step2-btn');
+    const nextToStep4Btn = document.getElementById('next-to-step4-btn');
+    const backToStep3Btn = document.getElementById('back-to-step3-btn');
+
     const openModalBtn = document.getElementById('open-student-modal-btn');
     const studentModal = document.getElementById('student-modal');
     const studentTableBody = document.querySelector('#student-table tbody');
@@ -35,8 +41,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const propertiesTitle = document.getElementById('properties-menu-title');
     const propertiesContent = document.getElementById('properties-menu-content');
     const backToMainMenuBtn = document.getElementById('back-to-main-menu-btn');
-    // ИЗМЕНЕНИЕ: Получаем ссылку на навигационный блок
-    const step2Navigation = document.getElementById('step2-navigation');
+    const step3Navigation = document.getElementById('step3-navigation');
+    const fullWidthBtn = document.getElementById('set-full-width');
+    const halfWidthBtn = document.getElementById('set-half-width');
+    const selectAllStudentsModalCheckbox = document.getElementById('select-all-students-modal');
+     const studentSelectionWarning = document.getElementById('student-selection-warning');
 
     initTemplateManager(canvas);
     initExportManager(canvas);
@@ -44,6 +53,31 @@ document.addEventListener('DOMContentLoaded', () => {
     populateTemplateAccordions();
     initializeEventListeners();
 
+
+    function checkStudentSelectionCount() {
+        const selectedCount = studentTableBody.querySelectorAll('input[type="checkbox"]:checked').length;
+        if (selectedCount > 1) {
+            studentSelectionWarning.style.display = 'block';
+        } else {
+            studentSelectionWarning.style.display = 'none';
+        }
+    }
+
+    selectAllStudentsModalCheckbox.addEventListener('change', (e) => {
+        const isChecked = e.target.checked;
+        const checkboxesInTable = studentTableBody.querySelectorAll('input[type="checkbox"]');
+        checkboxesInTable.forEach(checkbox => {
+            checkbox.checked = isChecked;
+        });
+        checkStudentSelectionCount(); // Проверяем после изменения
+    });
+
+    studentTableBody.addEventListener('change', (e) => {
+        if (e.target.matches('input[type="checkbox"]')) {
+            syncSelectAllModalCheckbox();
+            checkStudentSelectionCount(); // Проверяем после изменения
+        }
+    });
     // ==================================================
     // Properties Panel Content Generators
     // ==================================================
@@ -152,13 +186,19 @@ document.addEventListener('DOMContentLoaded', () => {
             item.className = 'template-list-item';
             item.textContent = template.name;
             item.addEventListener('click', () => {
-                const newContent = document.createElement(template.data.tag);
-                newContent.contentEditable = true;
-                newContent.innerHTML = template.data.content;
-                
                 const wrapper = block.querySelector('.content-wrapper');
                 wrapper.innerHTML = '';
-                wrapper.appendChild(newContent);
+
+                if (template.name === '区切り線') {
+                    block.dataset.type = 'divider';
+                    wrapper.appendChild(document.createElement('hr'));
+                } else {
+                    block.dataset.type = 'text';
+                    const newContent = document.createElement(template.data.tag);
+                    newContent.contentEditable = true;
+                    newContent.innerHTML = template.data.content;
+                    wrapper.appendChild(newContent);
+                }
             });
             textTemplatesContainer.appendChild(item);
         });
@@ -174,11 +214,22 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!selectedBlock) {
             mainMenuPanel.style.display = 'block';
             propertiesPanel.style.display = 'none';
-            step2Navigation.style.display = 'flex'; 
+            step3Navigation.style.display = 'flex'; 
         } else {
             mainMenuPanel.style.display = 'none';
             propertiesPanel.style.display = 'block';
-            step2Navigation.style.display = 'none'; 
+            step3Navigation.style.display = 'none'; 
+            
+            if (selectedBlock.classList.contains('full-width')) {
+                fullWidthBtn.classList.add('active');
+                halfWidthBtn.classList.remove('active');
+            } else if (selectedBlock.classList.contains('half-width')) {
+                halfWidthBtn.classList.add('active');
+                fullWidthBtn.classList.remove('active');
+            } else {
+                fullWidthBtn.classList.remove('active');
+                halfWidthBtn.classList.remove('active');
+            }
             
             propertiesContent.innerHTML = '';
             const blockType = selectedBlock.dataset.type;
@@ -186,7 +237,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (blockType === 'image') {
                 propertiesTitle.textContent = '画像の編集';
                 propertiesContent.appendChild(createImagePropertiesMenu(selectedBlock));
-            } else if (blockType === 'text') {
+            } else if (blockType === 'text' || blockType === 'divider') {
                 propertiesTitle.textContent = 'テキストの編集';
                 propertiesContent.appendChild(createTextPropertiesMenu(selectedBlock));
             } else {
@@ -232,7 +283,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 const item = document.createElement('div');
                 item.className = 'template-list-item';
                 item.textContent = template.name;
-                item.addEventListener('dblclick', () => addBlockToCanvas(addTextBlock, template.data));
+                item.addEventListener('dblclick', () => addBlockToCanvas(template.createFn, template.data));
                 textContainer.appendChild(item);
             });
         }
@@ -240,6 +291,12 @@ document.addEventListener('DOMContentLoaded', () => {
         if (imageContainer) {
             populateImageTemplates(imageContainer);
         }
+    }
+
+    function syncSelectAllModalCheckbox() {
+        const allCheckboxes = [...studentTableBody.querySelectorAll('input[type="checkbox"]')];
+        const allChecked = allCheckboxes.every(checkbox => checkbox.checked);
+        selectAllStudentsModalCheckbox.checked = allCheckboxes.length > 0 && allChecked;
     }
 
     function populateStudentTable(students) {
@@ -260,32 +317,45 @@ document.addEventListener('DOMContentLoaded', () => {
             `;
             studentTableBody.appendChild(row);
         });
+        syncSelectAllModalCheckbox();
     }
 
     // ==================================================
     // EVENT LISTENERS INITIALIZATION
     // ==================================================
     function initializeEventListeners() {
-        nextStepBtn.addEventListener('click', () => {
+        // --- Step Navigation ---
+        nextToStep2Btn.addEventListener('click', () => {
             step1Panel.classList.remove('active');
-            step2Panel.classList.add('active');
+            step2TemplatePanel.classList.add('active');
         });
 
-        prevStepBtn.addEventListener('click', () => {
-            step2Panel.classList.remove('active');
+        backToStep1Btn.addEventListener('click', () => {
+            step2TemplatePanel.classList.remove('active');
             step1Panel.classList.add('active');
         });
 
-        nextToExportBtn.addEventListener('click', () => {
-            step2Panel.classList.remove('active');
-            step3Panel.classList.add('active');
+        nextToStep3Btn.addEventListener('click', () => {
+            step2TemplatePanel.classList.remove('active');
+            step3ContentPanel.classList.add('active');
         });
 
-        backToEditBtn.addEventListener('click', () => {
-            step3Panel.classList.remove('active');
-            step2Panel.classList.add('active');
+        backToStep2Btn.addEventListener('click', () => {
+            step3ContentPanel.classList.remove('active');
+            step2TemplatePanel.classList.add('active');
         });
 
+        nextToStep4Btn.addEventListener('click', () => {
+            step3ContentPanel.classList.remove('active');
+            step4ExportPanel.classList.add('active');
+        });
+
+        backToStep3Btn.addEventListener('click', () => {
+            step4ExportPanel.classList.remove('active');
+            step3ContentPanel.classList.add('active');
+        });
+
+        // --- Student Selection Modal ---
         openModalBtn.addEventListener('click', () => {
             populateStudentTable(studentsDB);
             studentModal.classList.add('visible');
@@ -304,7 +374,7 @@ document.addEventListener('DOMContentLoaded', () => {
             });
             
             selectedCountSpan.textContent = selectedStudentIds.length;
-            nextStepBtn.disabled = selectedStudentIds.length === 0;
+            nextToStep2Btn.disabled = selectedStudentIds.length === 0;
             
             studentModal.classList.remove('visible');
         });
@@ -317,35 +387,47 @@ document.addEventListener('DOMContentLoaded', () => {
             populateStudentTable(filteredStudents);
         });
 
-        const fullWidthBtn = document.getElementById('set-full-width');
-        const halfWidthBtn = document.getElementById('set-half-width');
+        selectAllStudentsModalCheckbox.addEventListener('change', (e) => {
+            const isChecked = e.target.checked;
+            const checkboxesInTable = studentTableBody.querySelectorAll('input[type="checkbox"]');
+            checkboxesInTable.forEach(checkbox => {
+                checkbox.checked = isChecked;
+            });
+        });
 
+        studentTableBody.addEventListener('change', (e) => {
+            if (e.target.matches('input[type="checkbox"]')) {
+                syncSelectAllModalCheckbox();
+            }
+        });
+
+        // --- Block Width Controls (in Properties Panel) ---
         fullWidthBtn.addEventListener('click', () => {
-            const selected = document.querySelector('.content-block.selected');
-            if (selected) {
-                selected.style.width = '';
-                selected.classList.remove('half-width');
-                selected.classList.add('full-width');
+            if (activeSelection) {
+                activeSelection.style.width = '';
+                activeSelection.classList.remove('half-width');
+                activeSelection.classList.add('full-width');
                 fullWidthBtn.classList.add('active');
                 halfWidthBtn.classList.remove('active');
             }
         });
 
         halfWidthBtn.addEventListener('click', () => {
-            const selected = document.querySelector('.content-block.selected');
-            if (selected) {
-                selected.style.width = '';
-                selected.classList.remove('full-width');
-                selected.classList.add('half-width');
+            if (activeSelection) {
+                activeSelection.style.width = '';
+                activeSelection.classList.remove('full-width');
+                activeSelection.classList.add('half-width');
                 halfWidthBtn.classList.add('active');
                 fullWidthBtn.classList.remove('active');
             }
         });
 
+        // --- Accordion Logic ---
         document.querySelectorAll('.group-header').forEach(header => {
             header.addEventListener('click', () => header.parentElement.classList.toggle('active'));
         });
 
+        // --- Add Block Buttons ---
         document.getElementById('add-student-info-btn').addEventListener('click', () => {
             if (selectedStudentIds.length === 0) {
                 alert('まず学習者を選択してください。');
@@ -408,6 +490,7 @@ document.addEventListener('DOMContentLoaded', () => {
             addBlockToCanvas(addChartBlock, selectedOptions);
         });
 
+        // --- Global Listeners ---
         backToMainMenuBtn.addEventListener('click', () => {
             deselectAllBlocks();
         });
@@ -424,6 +507,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (selectedBlock && !e.target.isContentEditable) {
                     e.preventDefault();
                     selectedBlock.remove();
+                    deselectAllBlocks();
                 }
             }
         });

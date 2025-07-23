@@ -13,6 +13,7 @@
 <body>
     <div class="editor-container">
         <aside class="sidebar">
+            <!-- ================== ШАГ 1: ВЫБОР СТУДЕНТОВ ================== -->
             <div id="step1-panel" class="sidebar-panel active">
                 <div class="sidebar-section">
                     <h3>ステップ 1: 学習者を選択</h3>
@@ -22,29 +23,37 @@
                     </div>
                 </div>
                 <div class="sidebar-section navigation-section single-right">
-                    <button class="sidebar-btn" id="next-step-btn" disabled>次へ</button>
+                    <button class="sidebar-btn" id="next-to-step2-btn" disabled>次へ</button>
                 </div>
             </div>
 
-            <div id="step2-panel" class="sidebar-panel">
-                
-                <div id="main-menu-panel">
-                    <div class="sidebar-section">
-                        <h3>テンプレートを選択</h3>
-                        <div class="template-choice-wrapper">
-                            <div class="template-selector" id="canvas-theme-selector">
-                                <div class="theme-option active" data-color="#ffffff" title="White Theme"></div>
-                                <div class="theme-option" data-color="#eaf6ff" title="Blue Theme"></div>
-                                <div class="theme-option" data-color="#fdf6e3" title="Beige Theme"></div>
-                            </div>
-                            <div id="page-templates-container" class="page-template-selector"></div>
+            <!-- ================== НОВЫЙ ШАГ 2: ВЫБОР ШАБЛОНА ================== -->
+            <div id="step2-template-panel" class="sidebar-panel">
+                <div class="sidebar-section">
+                    <h3>ステップ 2: テンプレートを選択</h3>
+                    <div class="template-choice-wrapper">
+                        <div class="template-selector" id="canvas-theme-selector">
+                            <div class="theme-option active" data-color="#ffffff" title="White Theme"></div>
+                            <div class="theme-option" data-color="#eaf6ff" title="Blue Theme"></div>
+                            <div class="theme-option" data-color="#fdf6e3" title="Beige Theme"></div>
                         </div>
+                        <div id="page-templates-container" class="page-template-selector"></div>
                     </div>
-                    <div class="sidebar-section" id="template-color-scheme-section">
-                        <h3>テンプレートの配色</h3>
-                        <div class="template-selector" id="template-color-scheme-selector"></div>
-                    </div>
-                    
+                </div>
+                <div class="sidebar-section" id="template-color-scheme-section">
+                    <h3>テンプレートの配色</h3>
+                    <div class="template-selector" id="template-color-scheme-selector"></div>
+                </div>
+                <div class="sidebar-section navigation-section">
+                    <button class="sidebar-btn secondary" id="back-to-step1-btn">戻る</button>
+                    <button class="sidebar-btn" id="next-to-step3-btn">次へ</button>
+                </div>
+            </div>
+
+            <!-- ================== ШАГ 3: РЕДАКТИРОВАНИЕ КОНТЕНТА (бывший Шаг 2) ================== -->
+            <div id="step3-content-panel" class="sidebar-panel">
+                <h3>ステップ 3: コンテンツを追加</h3>
+                <div id="main-menu-panel">
                     <div class="sidebar-section">
                         <div class="content-group">
                             <div class="sidebar-item group-header">
@@ -153,29 +162,27 @@
                             <button class="segmented-control-btn" id="set-half-width">半分の幅</button>
                         </div>
                     </div>
-                    <div id="properties-menu-content">
-                        <!-- Сюда JS будет вставлять остальные настройки -->
-                    </div>
+                    <div id="properties-menu-content"></div>
                 </div>
 
-                <div class="sidebar-section navigation-section" id="step2-navigation">
-                    <button class="sidebar-btn secondary" id="prev-step-btn">戻る</button>
-                    <button class="sidebar-btn" id="next-to-export-btn">次へ</button>
+                <div class="sidebar-section navigation-section" id="step3-navigation">
+                    <button class="sidebar-btn secondary" id="back-to-step2-btn">戻る</button>
+                    <button class="sidebar-btn" id="next-to-step4-btn">次へ</button>
                 </div>
             </div>
 
-            <div id="step3-panel" class="sidebar-panel">
+            <!-- ================== ШАГ 4: ЭКСПОРТ  ================== -->
+            <div id="step4-export-panel" class="sidebar-panel">
                 <div class="sidebar-section">
-                    <h3>ステップ 3: エクスポート</h3>
+                    <h3>ステップ 4: エクスポート</h3>
                     <p>希望の形式でドキュメントを保存します。</p>
                     <button class="sidebar-btn" id="export-png">PNGとしてエクスポート</button>
                     <button class="sidebar-btn" id="export-pdf">PDFとしてエクスポート</button>
                     <button class="sidebar-btn" id="export-excel">Excelとしてエクスポート (CSV)</button>
                     <button class="sidebar-btn" id="export-word">Wordとしてエクスポート</button>
                 </div>
-                <!-- ИЗМЕНЕНИЕ: Удалена лишняя обертка .nav-button-wrapper -->
                 <div class="sidebar-section navigation-section single-left">
-                   <button class="sidebar-btn secondary" id="back-to-edit-btn">戻る
+                   <button class="sidebar-btn secondary" id="back-to-step3-btn">戻る
                   <br> <small>(コンテンツ編集)</small></button>
                 </div>
             </div>
@@ -195,7 +202,12 @@
                 <table id="student-table">
                     <thead>
                         <tr>
-                            <th>選択</th>
+                            <th>
+                                <label class="table-checkbox-label">
+                                    <input type="checkbox" id="select-all-students-modal">
+                                    <span></span>
+                                </label>
+                            </th>
                             <th>ID</th>
                             <th>氏名</th>
                             <th>所属</th>
@@ -203,6 +215,10 @@
                     </thead>
                     <tbody></tbody>
                 </table>
+            </div>
+            
+            <div id="student-selection-warning" class="modal-warning" style="display: none;">
+                *複数人数を選ぶ場合、個別のメッセージは作成出来ません。よろしいですか
             </div>
             <div class="modal-actions">
                 <button class="sidebar-btn" id="cancel-student-selection-btn">キャンセル</button>

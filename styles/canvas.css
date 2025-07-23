@@ -90,7 +90,20 @@
     box-shadow: 0 0 5px var(--primary-color);
 }
 
-/* Стили для блока с информацией о студентах */
+/* Стили для блока с разделителем */
+.content-block[data-type="divider"] .content-wrapper {
+    padding: 0 10px;
+    background-color: transparent;
+}
+
+.content-block[data-type="divider"] hr {
+    width: 100%;
+    border: none;
+    border-top: 2px solid #e0e0e0;
+    margin: 0;
+}
+
+/* Стили для карточек студентов */
 .student-info-list {
     list-style: none;
     padding: 0;
@@ -128,4 +141,61 @@
 .student-details span strong {
     font-weight: 600;
     color: #333;
+}
+
+/* Убираем фон у текстовых блоков */
+.content-block[data-type="text"] .content-wrapper {
+    background-color: transparent;
+}
+
+/* Стили для УЛУЧШЕННОГО блока "定量情報" */
+.qualitative-info-vertical {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.qualitative-info-main-header {
+    font-size: 1.2em;
+    font-weight: bold;
+    color: #333;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #eee;
+    margin: 0;
+}
+
+.qualitative-info-fields-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.qualitative-field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.qualitative-field label {
+    font-weight: bold;
+    font-size: 1em;
+    color: #444;
+}
+
+.qualitative-field div[contenteditable="true"] {
+    font-size: 1em;
+    color: #555;
+    padding: 8px;
+    background-color: #f9f9f9;
+    border-radius: 4px;
+    min-height: 30px;
+    border: 1px solid #eee;
+}
+
+/* НОВЫЙ КОД: Стили для полей ввода в режиме экспорта */
+.export-mode .qualitative-field div[contenteditable="true"] {
+    background-color: transparent;
+    border-color: transparent;
+    padding-left: 0;
+    padding-right: 0;
 }

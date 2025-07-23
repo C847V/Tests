@@ -3,28 +3,51 @@
 import { makeInteractive } from '../utils/interactions.js';
 
 /**
+ * Creates and returns a simple divider block.
+ * @returns {HTMLElement} The created block element.
+ */
+export function addDividerBlock() {
+    const block = document.createElement('div');
+    block.className = 'content-block';
+    // ИЗМЕНЕНИЕ: Присваиваем правильный тип "divider"
+    block.dataset.type = 'divider'; 
+    block.style.height = 'auto';
+
+    const contentWrapper = document.createElement('div');
+    contentWrapper.className = 'content-wrapper';
+    
+    const divider = document.createElement('hr');
+    contentWrapper.appendChild(divider);
+    block.appendChild(contentWrapper);
+    
+    return block;
+}
+
+/**
  * Returns an array of text templates for the accordion.
  * @returns {Array<object>}
  */
 export function getTextTemplates() {
-    // ИЗМЕНЕНИЕ: Обновленный список шаблонов согласно требованиям
     return [
         {
-            name: 'タイトル', // Заголовок
+            name: 'タイトル',
+            createFn: addTextBlock,
             data: { 
-                tag: 'div', // Используем div как контейнер
+                tag: 'div',
                 content: '<h2 class="text-template-title" contenteditable="true">ここに見出しを入力</h2>' 
             }
         },
         {
-            name: '本文', // Основной текст
+            name: '本文',
+            createFn: addTextBlock,
             data: { 
                 tag: 'div',
                 content: '<p class="text-template-body" contenteditable="true">ここに本文を入力してください。</p>' 
             }
         },
         {
-            name: 'タイトル＋本文', // Заголовок + Основной текст
+            name: 'タイトル＋本文',
+            createFn: addTextBlock,
             data: { 
                 tag: 'div',
                 content: `
@@ -32,6 +55,11 @@ export function getTextTemplates() {
                     <p class="text-template-body" contenteditable="true">ここに本文を入力してください。</p>
                 `
             }
+        },
+        {
+            name: '区切り線',
+            createFn: addDividerBlock,
+            data: {}
         }
     ];
 }
@@ -49,11 +77,9 @@ export function addTextBlock(data) {
     const contentWrapper = document.createElement('div');
     contentWrapper.className = 'content-wrapper';
     
-    // Создаем контейнер, который будет содержать HTML из шаблона
     const contentContainer = document.createElement(data.tag || 'div');
     contentContainer.innerHTML = data.content;
     
-    // Делаем все дочерние элементы неперетаскиваемыми, чтобы работал только drag-n-drop блока
     contentContainer.querySelectorAll('*').forEach(el => {
         el.addEventListener('mousedown', (e) => e.stopPropagation());
     });

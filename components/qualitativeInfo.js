@@ -1,42 +1,65 @@
 // /components/qualitativeInfo.js
 
 /**
- * Creates a block with qualitative information fields.
+ * Creates a block with qualitative information fields in a clean, vertical layout.
  * @param {object} options - Contains which fields to display.
  * @returns {HTMLElement} The created block element.
  */
 export function addQualitativeInfoBlock(options) {
     const block = document.createElement('div');
     block.className = 'content-block';
-    block.style.width = '90%';
+    block.dataset.type = 'qualitative-info';
 
     const contentWrapper = document.createElement('div');
-    contentWrapper.className = 'content-wrapper';
+    contentWrapper.className = 'content-wrapper qualitative-info-vertical'; // Новый класс для нового макета
 
-    let html = `<h4>${options.month || 'YYYY-MM'} の定性情報</h4>`;
-    html += '<ul>';
+    // Создаем заголовок с датой
+    const header = document.createElement('h4');
+    header.className = 'qualitative-info-main-header';
+    header.textContent = `${options.month || 'YYYY-MM'} の定性情報`;
+
+    // Создаем контейнер для полей
+    const fieldsContainer = document.createElement('div');
+    fieldsContainer.className = 'qualitative-info-fields-container';
+
+    let fieldsHtml = '';
     
-    // ИЗМЕНЕНО: Добавлен атрибут contenteditable="true"
     if (options.showTarget) {
-        html += `<li><strong>目標:</strong> <span contenteditable="true">[ここに目標を記入]</span></li>`;
+        fieldsHtml += `
+            <div class="qualitative-field">
+                <label>目標</label>
+                <div contenteditable="true">[ここに目標を記入]</div>
+            </div>
+        `;
     }
     if (options.showReview) {
-        html += `<li><strong>振返り:</strong> <span contenteditable="true">[ここに振返りを記入]</span></li>`;
+        fieldsHtml += `
+            <div class="qualitative-field">
+                <label>振返り</label>
+                <div contenteditable="true">[ここに振返りを記入]</div>
+            </div>
+        `;
     }
     if (options.showFreeText) {
-        html += `<li><strong>自由記入欄:</strong> <span contenteditable="true">[自由記述]</span></li>`;
+        fieldsHtml += `
+            <div class="qualitative-field">
+                <label>自由記入欄</label>
+                <div contenteditable="true">[自由記述]</div>
+            </div>
+        `;
     }
     
-    html += '</ul>';
+    fieldsContainer.innerHTML = fieldsHtml;
 
     // Если ничего не выбрано, добавим сообщение
     if (!options.showTarget && !options.showReview && !options.showFreeText) {
-        html += '<p>項目が選択されていません。</p>';
+        fieldsContainer.innerHTML = '<p>項目が選択されていません。</p>';
     }
 
-    contentWrapper.innerHTML = html;
+    contentWrapper.appendChild(header);
+    contentWrapper.appendChild(fieldsContainer);
 
-    // Предотвращаем перетаскивание блока при попытке выделить текст для редактирования
+    // Предотвращаем перетаскивание блока при попытке выделить текст
     contentWrapper.querySelectorAll('[contenteditable="true"]').forEach(el => {
         el.addEventListener('mousedown', e => e.stopPropagation());
     });
