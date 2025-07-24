@@ -1,91 +1,256 @@
 /* /styles/templates.css */
 
-/* 
-  Определяем переменные по умолчанию внутри класса.
-  Мы будем применять этот класс к нашему шаблону.
-*/
-.template-theme-default {
-    --template-primary: #49BCEE;   /* Основной синий */
-    --template-secondary: #F39C79; /* Второстепенный оранжевый */
-    --template-accent: #008ACE;    /* Акцентный темно-синий для значка */
-    --template-light-text: white;  /* Светлый текст */
-    --template-dark-text: #333;    /* Темный текст */
+/* common */
+body {
+    margin: 0;
+    font-family: sans-serif;
+}
+  
+div, h1, h2, p, ul, li, header, article, footer {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+  
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+  
+.tpl-article {
+    padding: 40px 30px 30px 30px;
+    counter-reset: heading-counter;
+}
+  
+.tpl-article>* {
+    margin-top: 30px;
+}
+  
+.tpl-article>*:first-child {
+    margin-top: 0;
+}
+  
+.two-column {
+    display: flex;
+    width: 100%;
+    gap: 30px;
+    align-items: center;
+}
+  
+.two-column > * {
+    width: calc(50% - 15px);
+    box-sizing: border-box;
 }
 
-/* Общие стили для шаблона "standard" */
 #standard {
-    background-color: #fff;
-    height: 100%;
     display: flex;
     flex-direction: column;
-    font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+    height: 100%;
 }
-
-/* --- Стили для хедера --- */
-.standard-header {
-    background-color: var(--template-primary); /* Используем переменную */
-    color: var(--template-light-text);
-    padding: 40px;
-    text-align: left;
-}
-
-.standard-date-badge-01 {
-    background-color: var(--template-accent); /* Используем переменную */
-    color: var(--template-light-text);
-    padding: 8px 12px;
-    font-size: 14px;
-    display: inline-block;
-    border-radius: 4px;
-    margin-bottom: 20px;
-}
-
-.standard-heading1-wrap-01 {
-    border: 2px dashed var(--template-light-text);
-    padding: 20px;
-    margin-bottom: 20px;
-}
-
-.standard-heading1-01 {
-    font-size: 36px;
-    text-align: center;
-    margin: 0;
-    color: var(--template-light-text);
-}
-
-.standard-subtitle {
-    background-color: var(--template-light-text);
-    color: var(--template-dark-text);
-    padding: 15px;
-    border-radius: 4px;
-    font-size: 16px;
-    text-align: left;
-    max-width: 100%;
-    margin: 0;
-}
-
-/* --- Стили для основного контента --- */
-.tpl-article {
-    padding: 20px 40px;
+#standard .tpl-article {
     flex-grow: 1;
 }
-
-.standard-heading2-01 {
-    background-color: var(--template-secondary); /* Используем переменную */
-    color: var(--template-light-text);
-    font-size: 20px;
-    padding: 12px 20px;
-    margin: 40px 0 15px 0;
+  
+/* standard テンプレート専用 */
+.standard-header-01 {
+    background-color: #4db5d8;
+    padding: 20px 30px; 
+    flex-shrink: 0;
 }
-
-.standard-text {
+  
+.standard-header-01 > * {
+    margin-top: 20px;
+}
+  
+.standard-header-01 > *:first-child {
+    margin-top: 0;
+}
+  
+.standard-heading1-01 {
+    color: white;
+    display: block;
+    text-align: center;
+    font-size: 40px;
+    font-weight: bold;
+}
+  
+.standard-subtitle-01 {
+    background-color: #fff;
+    border-radius: 4px;
+    color: #333;
     font-size: 16px;
-    line-height: 1.7;
-    color: #555;
+    padding: 15px;
+    line-height: 1.6;
+}
+  
+.standard-heading1-wrap-01 {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 2px dashed #ffffff;
+    padding: 15px;
+    gap: 20px;
+    margin-bottom: 15px;
+}
+  
+.header-icon {
+    width: 60px;
+    height: 60px;
+    flex-shrink: 0;
+    fill: white;
+}
+  
+.standard-date-badge-01 {
+    background-color: #397aae;
+    color: #fff;
+    padding: 5px 10px;
+    font-size: 14px;
+    border-radius: 4px;
+    font-weight: bold;
+    display: inline-block;
+    margin-bottom: 15px;
+}
+  
+.standard-heading2-01 {
+    color: white;
+  background-color: #eb905c;
+  font-size: 20px;
+  font-weight: bold;
+  padding: 10px 10px 10px 50px;
+  background-image: url('../assets/templates_img/enpitsu.svg');
+  background-repeat: no-repeat;
+  background-position: 15px center;
+  background-size: 24px;
 }
 
-/* --- Стили для футера --- */
-.standard-footer {
-    background-color: var(--template-primary); /* Используем переменную */
+.standard-text-wrap {
+    display: block;
+}
+  
+.standard-text-wrap > * {
+    margin-top: 20px;
+}
+  
+.standard-text-wrap > *:first-child {
+    margin-top: 0;
+}
+  
+.standard-text {
+    font-size: 14px;
+    line-height: 1.5;
+}
+  
+.standard-unordered-list-01 {
+    list-style: none;
+    padding-left: 0;
+    margin-top: 20px;
+    margin-bottom: 0;
+}
+  
+.standard-unordered-list-item-01 {
+    position: relative;
+    padding-left: 1.2em;
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 8px;
+}
+  
+.standard-unordered-list-item-01::before {
+    content: '・';
+    position: absolute;
+    left: 0;
+    color: #7DCDF4;
+    font-weight: bold;
+}
+  
+.standard-img-wrap-01, .standard-img-wrap-02 {
+    display: flex;
+    align-items: center;
+}
+  
+.standard-img-01, .standard-img-02 {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+}
+  
+.standard-img-02 {
+    box-shadow: 10px 10px 0 #7bc4e8;
+}
+  
+.standard-footer-01 {
+    position: relative;
+    background-color: #4db5d8;
+    color: #fff;
+    padding: 15px;
+    text-align: center;
+    overflow: hidden;
     height: 50px;
-    margin-top: auto;
+    flex-shrink: 0;
+}
+  
+.standard-footer-inner-01 {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+}
+  
+.standard-footer-item-01 {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background-color: rgba(255, 255, 255, 0.1);
+    transform: rotate(45deg);
+}
+  
+.standard-footer-item-01:nth-child(1) { top: 10%; left: 15%; }
+.standard-footer-item-01:nth-child(2) { top: 20%; left: 70%; }
+.standard-footer-item-01:nth-child(3) { top: 50%; left: 40%; }
+.standard-footer-item-01:nth-child(4) { top: 80%; left: 20%; }
+.standard-footer-item-01:nth-child(5) { top: 65%; left: 85%; }
+  
+.standard-separator-line {
+    position: relative;
+    border: none;
+    height: 2px;
+    background-image: linear-gradient(to right, #92c3e5 50%, transparent 50%);
+    background-size: 10px 2px;
+    margin: 0;
+}
+
+/* =================================== */
+/* === СТИЛИ ДЛЯ РЕЖИМА ЭКСПОРТА === */
+/* =================================== */
+
+.export-mode {
+    display: block !important;
+    position: static !important;
+    height: auto !important;
+    box-sizing: border-box;
+}
+
+.export-mode .standard-header-01,
+.export-mode .standard-footer-01,
+.export-mode .tpl-article {
+    position: static !important;
+    width: 100% !important;
+    height: auto !important;
+    flex-grow: 0 !important;
+    box-sizing: border-box;
+}
+
+.export-mode .tpl-article {
+    padding: 40px 30px 30px 30px !important;
+}
+
+.export-mode .content-block {
+    margin-bottom: 25px !important;
+}
+
+.export-mode .content-block:last-child {
+    margin-bottom: 0 !important;
 }

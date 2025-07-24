@@ -1,5 +1,7 @@
 /* /styles/canvas.css */
 
+/* ... все ваши существующие стили до блока экспорта ... */
+
 /* Canvas Area and Content Blocks */
 .resizer { width: 5px; cursor: col-resize; background: var(--resizer-color); }
 .resizer:hover { background: var(--primary-color); }
@@ -50,12 +52,6 @@
 .canvas.theme-red { background-color: #e74c3c; border-top: 8px solid #c0392b; }
 .canvas.theme-red .content-block .content-wrapper { background-color: rgba(255, 255, 255, 0.15); }
 .canvas.theme-red .content-block { color: white; }
-
-/* Export Mode */
-.export-mode .content-block { border-color: transparent !important; }
-.export-mode .content-block .content-wrapper { background-color: transparent !important; }
-.export-mode .content-block::after { border-style: none !important; }
-.export-mode .resize-handle, .export-mode .delete-btn, .export-mode .image-toolbar { display: none !important; }
 
 /* Стили для режима шаблона */
 .canvas.template-mode {
@@ -192,10 +188,27 @@
     border: 1px solid #eee;
 }
 
-/* НОВЫЙ КОД: Стили для полей ввода в режиме экспорта */
-.export-mode .qualitative-field div[contenteditable="true"] {
-    background-color: transparent;
-    border-color: transparent;
-    padding-left: 0;
-    padding-right: 0;
+/* Стили для фона шаблона */
+.template-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    display: flex;
+    flex-direction: column;
 }
+
+.template-background [contenteditable="true"] {
+    pointer-events: auto;
+}
+
+.template-background .tpl-article {
+    flex-grow: 1;
+}
+
+/* =================================== */
+/* === СТИЛИ ДЛЯ РЕЖИМА ЭКСПОРТА === */
+/* =================================== */

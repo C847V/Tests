@@ -1,30 +1,16 @@
 <!-- /templates/standard.html -->
-<!-- 
-    Это "пустой" HTML-каркас для шаблона "Standard".
-    Он содержит только структуру и классы для стилизации.
-    Атрибут contenteditable="true" позволяет пользователю редактировать текст прямо на холсте.
-    Изображения и другой сложный контент добавляются через сайдбар.
--->
 <div id="standard">
-    <header class="standard-header">
+    <header class="standard-header-01">
         <div class="standard-date-badge-01" contenteditable="true">YYYY年MM月DD日</div>
         <div class="standard-heading1-wrap-01">
+            <!-- ИЗМЕНЕНИЕ: Добавлен contenteditable="true" -->
             <h1 class="standard-heading1-01" contenteditable="true">くもんの学習通信だより</h1>
         </div>
-        <p class="standard-subtitle" contenteditable="true">見出しの説明を入力してください。</p>
+        <!-- ИЗМЕНЕНИЕ: Добавлен contenteditable="true" -->
+        <p class="standard-subtitle-01" contenteditable="true">見出しの説明を入力してください。</p>
     </header>
-
     <article class="tpl-article">
-        <h2 class="standard-heading2-01" contenteditable="true">本文の見出し</h2>
-        <p class="standard-text" contenteditable="true">
-            ここに本文を入力してください。
-        </p>
-        
-        <h2 class="standard-heading2-01" contenteditable="true">本文の見出し</h2>
-        <p class="standard-text" contenteditable="true">
-            ここに本文を入力してください。
-        </p>
+        <!-- Пользователь будет добавлять сюда контент на Шаге 3 -->
     </article>
-    
-    <footer class="standard-footer"></footer>
+    <footer class="standard-footer-01"></footer>
 </div>

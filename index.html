@@ -1,3 +1,5 @@
+<!-- /index.html -->
+
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -7,8 +9,16 @@
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📝</text></svg>">
     <link rel="stylesheet" href="styles/main.css">
     <link rel="stylesheet" href="styles/templates.css"> 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    
+    <!-- 
+      ВАЖНЫЕ ИЗМЕНЕНИЯ:
+      1. Добавляем 'defer' ко всем скриптам для правильного порядка выполнения.
+      2. Порядок: html2canvas -> jspdf -> ШРИФТ.
+      3. ДОБАВЛЕН СКРИПТ ШРИФТА NotoSansJP-normal.js
+    -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+    <script src="utils/NotoSansJP-normal.js" defer></script>
 </head>
 <body>
     <div class="editor-container">
@@ -34,8 +44,6 @@
                     <div class="template-choice-wrapper">
                         <div class="template-selector" id="canvas-theme-selector">
                             <div class="theme-option active" data-color="#ffffff" title="White Theme"></div>
-                            <div class="theme-option" data-color="#eaf6ff" title="Blue Theme"></div>
-                            <div class="theme-option" data-color="#fdf6e3" title="Beige Theme"></div>
                         </div>
                         <div id="page-templates-container" class="page-template-selector"></div>
                     </div>
