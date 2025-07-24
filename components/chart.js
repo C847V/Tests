@@ -1,16 +1,21 @@
 // /components/chart.js
 
 /**
- * Creates and returns a chart block element based on selected options.
+ * Creates or updates a chart block element based on selected options.
  * @param {string[]} options - An array of selected option names from the sidebar form.
- * @returns {HTMLElement} The created block element.
+ * @param {HTMLElement|null} existingBlock - Optional. The block to update.
+ * @returns {HTMLElement} The created or updated block element.
  */
-export function addChartBlock(options) {
-    const block = document.createElement('div');
-    block.className = 'content-block';
-    block.dataset.type = 'chart'; // Добавим тип для будущих улучшений
-    block.style.height = '300px';
-    block.style.width = '400px';
+export function addChartBlock(options, existingBlock = null) {
+    const block = existingBlock || document.createElement('div');
+    if (!existingBlock) {
+        block.className = 'content-block';
+        block.dataset.type = 'chart';
+        block.style.height = '300px';
+        block.style.width = '400px';
+    }
+
+    block.innerHTML = ''; // Очищаем старое содержимое
 
     const contentWrapper = document.createElement('div');
     contentWrapper.className = 'content-wrapper';

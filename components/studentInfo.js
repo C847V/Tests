@@ -1,36 +1,39 @@
 // /components/studentInfo.js
 
 /**
- * Creates a block with student information, displayed as a list of cards.
+ * Creates or updates a block with student information.
  * @param {object} options - Contains which fields to display.
  * @param {Array} selectedStudents - Array of student objects from the database.
+ * @param {HTMLElement|null} existingBlock - Optional. The block to update.
  * @returns {HTMLElement} The created block element.
  */
-export function addStudentInfoBlock(options, selectedStudents) {
-    const block = document.createElement('div');
-    block.className = 'content-block';
-    block.dataset.type = 'student-info'; // Добавим тип для будущих улучшений
+export function addStudentInfoBlock(options, selectedStudents, existingBlock = null) {
+    const block = existingBlock || document.createElement('div');
+    if (!existingBlock) {
+        block.className = 'content-block';
+        block.dataset.type = 'student-info';
+    }
+
+    // Очищаем старое содержимое
+    block.innerHTML = '';
 
     const contentWrapper = document.createElement('div');
     contentWrapper.className = 'content-wrapper';
 
-    // Создаем список <ul>, который будет содержать карточки студентов
     const studentList = document.createElement('ul');
     studentList.className = 'student-info-list';
 
-    // Для каждого выбранного студента создаем свою карточку <li>
     selectedStudents.forEach(student => {
         const studentCard = document.createElement('li');
         studentCard.className = 'student-info-card';
 
-        // Формируем HTML для одной карточки
         let cardHtml = `<strong>${student.name} (${student.name_en || ''})</strong>`;
         
         const detailsContainer = document.createElement('div');
         detailsContainer.className = 'student-details';
 
         const info = [];
-        // Собираем все выбранные поля в массив
+        if (options.showName) info.push(`<span><strong>名前:</strong> ${student.name}</span>`); // Добавим имя для полноты
         if (options.showAffiliation) info.push(`<span><strong>所属:</strong> ${student.affiliation}</span>`);
         if (options.showDob) info.push(`<span><strong>生年月日:</strong> ${student.dob}</span>`);
         if (options.showAge) info.push(`<span><strong>年齢:</strong> ${student.age}</span>`);
