@@ -1,7 +1,13 @@
 // /utils/interactions.js
 
+let activeBlock = null;
 let onDeselectCallback = null;
+
 export function deselectAllBlocks() {
+    if (activeBlock) {
+        activeBlock.classList.remove('selected');
+        activeBlock = null;
+    }
     document.querySelectorAll('.content-block.selected').forEach(block => {
         block.classList.remove('selected');
     });
@@ -12,73 +18,88 @@ export function deselectAllBlocks() {
 
 export function makeInteractive(block, canvas, onSelectCallback, _onDeselectCallback) {
     onDeselectCallback = _onDeselectCallback;
+    let offsetX, offsetY;
 
-    block.addEventListener('mousedown', (e) => {
-        if (!e.target.closest('.resize-handle')) {
+    const mouseDownHandler = (e) => {
+        if (activeBlock !== block) {
             deselectAllBlocks();
             block.classList.add('selected');
+            activeBlock = block;
             if (onSelectCallback) {
                 onSelectCallback(block);
             }
         }
-    });
 
-    let offsetX, offsetY;
-    block.addEventListener('mousedown', (e) => {
-        if (e.target.closest('.resize-handle') || e.target.isContentEditable) return;
+        const isResizeHandle = e.target.closest('.resize-handle');
+        const isDeleteBtn = e.target.closest('.delete-btn');
+        const isEditable = e.target.isContentEditable;
+
+        if (isResizeHandle || isDeleteBtn || isEditable) {
+            return;
+        }
         
         e.preventDefault();
+        
         offsetX = e.clientX - block.offsetLeft;
         offsetY = e.clientY - block.offsetTop;
-        document.addEventListener('mousemove', onMouseMove);
-        document.addEventListener('mouseup', onMouseUp);
-    });
 
-    function onMouseMove(e) {
-        const padding = 40;
+        document.addEventListener('mousemove', mouseMoveHandler);
+        document.addEventListener('mouseup', mouseUpHandler);
+    };
+
+    const mouseMoveHandler = (e) => {
+        const padding = 30; // Ограничитель в 30px
         let newLeft = e.clientX - offsetX;
         let newTop = e.clientY - offsetY;
 
-        if (newLeft < padding) newLeft = padding;
-        if (newTop < padding) newTop = padding;
-        if (newLeft + block.offsetWidth > canvas.clientWidth - padding) {
-            newLeft = canvas.clientWidth - block.offsetWidth - padding;
-        }
-        if (newTop + block.offsetHeight > canvas.clientHeight - padding) {
-            newTop = canvas.clientHeight - block.offsetHeight - padding;
-        }
+        // Ограничение перемещения с учетом padding
+        newLeft = Math.max(padding, Math.min(newLeft, canvas.clientWidth - block.offsetWidth - padding));
+        newTop = Math.max(padding, Math.min(newTop, canvas.clientHeight - block.offsetHeight - padding));
         
-        block.style.left = `${newLeft}px`;
+        // *** ИЗМЕНЕНИЕ: ***
+        // Не устанавливаем left, если у блока есть класс full-width,
+        // так как его позиция по горизонтали управляется только CSS.
+        if (!block.classList.contains('full-width')) {
+            block.style.left = `${newLeft}px`;
+        }
         block.style.top = `${newTop}px`;
-    }
+    };
 
-    function onMouseUp() {
-        document.removeEventListener('mousemove', onMouseMove);
-        document.removeEventListener('mouseup', onMouseUp);
-    }
+    const mouseUpHandler = () => {
+        document.removeEventListener('mousemove', mouseMoveHandler);
+        document.removeEventListener('mouseup', mouseUpHandler);
+    };
+
+    block.addEventListener('mousedown', mouseDownHandler);
     
-    const deleteBtn = document.createElement('div');
-    deleteBtn.className = 'delete-btn';
-    deleteBtn.innerHTML = '×';
-    deleteBtn.title = 'Delete Block';
-    // ИЗМЕНЕНИЕ: Добавляем вызов deselectAllBlocks() после удаления блока
-    deleteBtn.addEventListener('click', () => {
-        block.remove();
-        deselectAllBlocks(); // Эта строка вернет сайдбар в главное меню
-    });
-    block.appendChild(deleteBtn);
+    if (!block.querySelector('.delete-btn')) {
+        const deleteBtn = document.createElement('div');
+        deleteBtn.className = 'delete-btn';
+        deleteBtn.innerHTML = '×';
+        deleteBtn.title = 'Delete Block';
+        deleteBtn.addEventListener('mousedown', e => e.stopPropagation());
+        deleteBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            block.remove();
+            deselectAllBlocks();
+        });
+        block.appendChild(deleteBtn);
+    }
 
-    const handles = ['nw', 'ne', 'sw', 'se'];
-    handles.forEach(handleName => {
-        const handle = document.createElement('div');
-        handle.classList.add('resize-handle', handleName);
-        block.appendChild(handle);
-        addResizeListener(handle, block, canvas);
-    });
+    if (!block.querySelector('.resize-handle')) {
+        const handles = ['nw', 'ne', 'sw', 'se'];
+        handles.forEach(handleName => {
+            const handle = document.createElement('div');
+            handle.classList.add('resize-handle', handleName);
+            block.appendChild(handle);
+            addResizeListener(handle, block, canvas);
+        });
+    }
 }
 
 function addResizeListener(handle, block, canvas) {
     let startX, startY, startWidth, startHeight, startLeft, startTop;
+    
     handle.addEventListener('mousedown', (e) => {
         e.preventDefault();
         e.stopPropagation();
@@ -93,7 +114,7 @@ function addResizeListener(handle, block, canvas) {
     });
 
     function onResize(e) {
-        const padding = 40;
+        const padding = 30; // Ограничитель в 30px
         const dx = e.clientX - startX;
         const dy = e.clientY - startY;
         let newWidth = startWidth, newHeight = startHeight, newLeft = startLeft, newTop = startTop;
@@ -103,8 +124,9 @@ function addResizeListener(handle, block, canvas) {
         else if (handle.classList.contains('ne')) { newWidth = startWidth + dx; newHeight = startHeight - dy; newTop = startTop + dy; } 
         else { newWidth = startWidth - dx; newHeight = startHeight - dy; newLeft = startLeft + dx; newTop = startTop + dy; }
 
-        if (newLeft < padding) { newWidth += (newLeft - padding); newLeft = padding; }
-        if (newTop < padding) { newHeight += (newTop - padding); newTop = padding; }
+        // Ограничения с учетом padding
+        newLeft = Math.max(padding, newLeft);
+        newTop = Math.max(padding, newTop);
         if (newLeft + newWidth > canvas.clientWidth - padding) { newWidth = canvas.clientWidth - newLeft - padding; }
         if (newTop + newHeight > canvas.clientHeight - padding) { newHeight = canvas.clientHeight - newTop - padding; }
 

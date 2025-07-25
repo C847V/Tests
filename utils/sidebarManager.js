@@ -16,11 +16,12 @@ const step3Navigation = document.getElementById('step3-navigation');
 const fullWidthBtn = document.getElementById('set-full-width');
 const halfWidthBtn = document.getElementById('set-half-width');
 
-let activeSelection = null;
+// *** УДАЛЕНО: Локальное состояние `let activeSelection = null;` ***
 
 // --- Generators for Properties Panel ---
 
-function createStudentInfoPropertiesMenu(block, getSelectedStudentIds) {
+// *** ИЗМЕНЕНИЕ: Функция принимает appState вместо getSelectedStudentIds ***
+function createStudentInfoPropertiesMenu(block, appState) {
     const container = document.createElement('div');
     container.innerHTML = `
         <div class="form-group checkbox-group">
@@ -39,7 +40,8 @@ function createStudentInfoPropertiesMenu(block, getSelectedStudentIds) {
 
     const updateBtn = container.querySelector('#update-student-info-btn');
     updateBtn.addEventListener('click', () => {
-        const selectedStudentIds = getSelectedStudentIds();
+        // *** ИЗМЕНЕНИЕ: Читаем ID студентов из appState ***
+        const selectedStudentIds = appState.selectedStudentIds;
         if (selectedStudentIds.length === 0) {
             alert('更新する学習者が選択されていません。ステップ1に戻って学習者を選択してください。');
             return;
@@ -264,70 +266,74 @@ function createTextPropertiesMenu(block) {
 }
 
 // --- Main View Update Function ---
-function updateSidebarView(selectedBlock, getSelectedStudentIds) {
-    activeSelection = selectedBlock;
+// *** ИЗМЕНЕНИЕ: Функция принимает appState и возвращает функцию обновления UI ***
+export function initSidebarManager(appState) {
+    
+    function updateSidebarView() {
+        // *** ИЗМЕНЕНИЕ: Читаем выбранный блок из appState ***
+        const selectedBlock = appState.selectedBlock;
 
-    if (!selectedBlock) {
-        mainMenuPanel.style.display = 'block';
-        propertiesPanel.style.display = 'none';
-        step3Navigation.style.display = 'flex'; 
-    } else {
-        mainMenuPanel.style.display = 'none';
-        propertiesPanel.style.display = 'block';
-        step3Navigation.style.display = 'none'; 
-        
-        if (selectedBlock.classList.contains('full-width')) {
-            fullWidthBtn.classList.add('active');
-            halfWidthBtn.classList.remove('active');
-        } else if (selectedBlock.classList.contains('half-width')) {
-            halfWidthBtn.classList.add('active');
-            fullWidthBtn.classList.remove('active');
+        if (!selectedBlock) {
+            mainMenuPanel.style.display = 'block';
+            propertiesPanel.style.display = 'none';
+            step3Navigation.style.display = 'flex'; 
         } else {
-            fullWidthBtn.classList.remove('active');
-            halfWidthBtn.classList.remove('active');
-        }
-        
-        propertiesContent.innerHTML = '';
-        const blockType = selectedBlock.dataset.type;
+            mainMenuPanel.style.display = 'none';
+            propertiesPanel.style.display = 'block';
+            step3Navigation.style.display = 'none'; 
+            
+            if (selectedBlock.classList.contains('full-width')) {
+                fullWidthBtn.classList.add('active');
+                halfWidthBtn.classList.remove('active');
+            } else if (selectedBlock.classList.contains('half-width')) {
+                halfWidthBtn.classList.add('active');
+                fullWidthBtn.classList.remove('active');
+            } else {
+                fullWidthBtn.classList.remove('active');
+                halfWidthBtn.classList.remove('active');
+            }
+            
+            propertiesContent.innerHTML = '';
+            const blockType = selectedBlock.dataset.type;
 
-        if (blockType === 'image') {
-            propertiesTitle.textContent = '画像の編集';
-            propertiesContent.appendChild(createImagePropertiesMenu(selectedBlock));
-        } else if (blockType === 'text' || blockType === 'divider') {
-            propertiesTitle.textContent = 'テキストの編集';
-            propertiesContent.appendChild(createTextPropertiesMenu(selectedBlock));
-        } else if (blockType === 'chart') {
-            propertiesTitle.textContent = 'グラフの編集';
-            propertiesContent.appendChild(createChartPropertiesMenu(selectedBlock));
-        } else if (blockType === 'qualitative-info') {
-            propertiesTitle.textContent = '定性情報の編集';
-            propertiesContent.appendChild(createQualitativePropertiesMenu(selectedBlock));
-        } else if (blockType === 'student-info') {
-            propertiesTitle.textContent = '学習者情報の編集';
-            propertiesContent.appendChild(createStudentInfoPropertiesMenu(selectedBlock, getSelectedStudentIds));
-        } else {
-            propertiesTitle.textContent = 'プロパティ';
-            propertiesContent.innerHTML = `<p>このブロックには編集可能なプロパティがありません。</p>`;
+            if (blockType === 'image') {
+                propertiesTitle.textContent = '画像の編集';
+                propertiesContent.appendChild(createImagePropertiesMenu(selectedBlock));
+            } else if (blockType === 'text' || blockType === 'divider') {
+                propertiesTitle.textContent = 'テキストの編集';
+                propertiesContent.appendChild(createTextPropertiesMenu(selectedBlock));
+            } else if (blockType === 'chart') {
+                propertiesTitle.textContent = 'グラフの編集';
+                propertiesContent.appendChild(createChartPropertiesMenu(selectedBlock));
+            } else if (blockType === 'qualitative-info') {
+                propertiesTitle.textContent = '定性情報の編集';
+                propertiesContent.appendChild(createQualitativePropertiesMenu(selectedBlock));
+            } else if (blockType === 'student-info') {
+                propertiesTitle.textContent = '学習者情報の編集';
+                // *** ИЗМЕНЕНИЕ: Передаем appState дальше ***
+                propertiesContent.appendChild(createStudentInfoPropertiesMenu(selectedBlock, appState));
+            } else {
+                propertiesTitle.textContent = 'プロパティ';
+                propertiesContent.innerHTML = `<p>このブロックには編集可能なプロパティがありません。</p>`;
+            }
         }
     }
-}
 
-export function initSidebarManager(getSelectedStudentIds) {
     fullWidthBtn.addEventListener('click', () => {
-        if (activeSelection) {
-            activeSelection.style.width = '';
-            activeSelection.classList.remove('half-width');
-            activeSelection.classList.add('full-width');
+        if (appState.selectedBlock) {
+            appState.selectedBlock.style.width = '';
+            appState.selectedBlock.classList.remove('half-width');
+            appState.selectedBlock.classList.add('full-width');
             fullWidthBtn.classList.add('active');
             halfWidthBtn.classList.remove('active');
         }
     });
 
     halfWidthBtn.addEventListener('click', () => {
-        if (activeSelection) {
-            activeSelection.style.width = '';
-            activeSelection.classList.remove('full-width');
-            activeSelection.classList.add('half-width');
+        if (appState.selectedBlock) {
+            appState.selectedBlock.style.width = '';
+            appState.selectedBlock.classList.remove('full-width');
+            appState.selectedBlock.classList.add('half-width');
             halfWidthBtn.classList.add('active');
             fullWidthBtn.classList.remove('active');
         }
@@ -337,5 +343,6 @@ export function initSidebarManager(getSelectedStudentIds) {
         document.dispatchEvent(new CustomEvent('deselectAllBlocks'));
     });
 
-    return (selectedBlock) => updateSidebarView(selectedBlock, getSelectedStudentIds);
+    // *** ИЗМЕНЕНИЕ: Возвращаем функцию обновления для вызова извне ***
+    return updateSidebarView;
 }

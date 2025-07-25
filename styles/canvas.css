@@ -1,8 +1,5 @@
 /* /styles/canvas.css */
 
-/* ... все ваши существующие стили до блока экспорта ... */
-
-/* Canvas Area and Content Blocks */
 .resizer { width: 5px; cursor: col-resize; background: var(--resizer-color); }
 .resizer:hover { background: var(--primary-color); }
 .canvas-area { flex-grow: 1; display: flex; justify-content: center; align-items: flex-start; padding: 30px; overflow: auto; background-color: #e9ebee; }
@@ -14,201 +11,125 @@
     position: relative; 
     overflow: hidden; 
     transition: background-color 0.3s, border-color 0.3s; 
-    padding: 40px;
     box-sizing: border-box;
+    padding: 40px;
 }
-.content-block { position: absolute; min-height: 50px; min-width: 100px; width: 300px; height: auto; cursor: move; border: 1px dashed transparent; box-sizing: border-box; background-color: transparent; display: flex; flex-direction: column; }
+.canvas.template-mode {
+    padding: 0;
+}
+.content-block { 
+    position: absolute; 
+    min-height: 50px; 
+    min-width: 100px; 
+    width: 300px; 
+    height: auto; 
+    cursor: move; 
+    border: 1px dashed transparent; 
+    box-sizing: border-box; 
+    background-color: transparent; 
+    display: flex; 
+    flex-direction: column; 
+    z-index: 1;
+}
 .content-block:hover { border-color: var(--primary-color); }
-.content-block.selected { border: 2px solid var(--primary-color); z-index: 100; }
-.content-block.full-width { width: calc(100% - 80px); left: 40px !important; }
+.content-block.selected { 
+    border: 2px solid var(--primary-color); 
+    z-index: 100; 
+}
+/* *** ИЗМЕНЕНИЕ: Убран !important. Логика теперь обрабатывается в JS. *** */
+.content-block.full-width { width: calc(100% - 80px); left: 40px; }
 .content-block.half-width { width: calc(50% - 40px); }
 .content-wrapper { width: 100%; height: 100%; outline: none; overflow: visible; padding: 10px; background-color: rgba(236, 240, 241, 0.7); box-sizing: border-box; word-break: break-all; flex-grow: 1; display: flex; }
 .content-wrapper h1, .content-wrapper p { padding: 0; margin: 0; }
 .image-container { width: 100%; height: 100%; background-size: contain; background-repeat: no-repeat; background-position: center; }
 .image-description { padding: 10px; font-size: 14px; color: #555; background-color: #f9f9f9; text-align: center; outline: none; flex-shrink: 0; }
-.content-block::after { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; pointer-events: none; border-style: none; box-sizing: border-box; }
+
+/* --- Стили для рамок --- */
+.content-block::after { 
+    content: ''; 
+    position: absolute; 
+    top: 0; 
+    left: 0; 
+    right: 0; 
+    bottom: 0; 
+    pointer-events: none; 
+    border-style: none; 
+    box-sizing: border-box; 
+}
 .content-block.border-solid::after { border: 8px solid #333; }
 .content-block.border-dashed::after { border: 8px dashed #555; }
 .content-block.border-groove::after { border: 8px groove #ccc; }
 .content-block.border-blue::after { border: 8px solid #3498db; }
 .content-block.border-red::after { border: 8px solid #e74c3c; }
 .content-block.border-green::after { border: 8px solid #2ecc71; }
-.delete-btn, .image-toolbar { display: none; position: absolute; z-index: 101; }
-.content-block.selected .delete-btn, .content-block.selected .image-toolbar { display: flex; }
-.delete-btn { top: -16px; right: -16px; width: 32px; height: 32px; background: #e74c3c; color: white; border: 2px solid white; border-radius: 50%; cursor: pointer; font-size: 20px; font-weight: bold; box-shadow: 0 2px 4px rgba(0,0,0,0.25); transition: transform 0.2s ease; align-items: center; justify-content: center; padding-bottom: 2px; }
+
+/* --- Стили для кнопок управления --- */
+.delete-btn, .resize-handle {
+    display: none; /* По умолчанию ВСЕГДА скрыты */
+    position: absolute;
+    z-index: 101;
+}
+
+.content-block.selected .delete-btn,
+.content-block.selected .resize-handle {
+    display: block; /* Показываем ручки ресайза для выделенного блока */
+}
+
+.content-block.selected .delete-btn {
+    display: flex; /* Показываем кнопку и центрируем крестик */
+}
+
+.delete-btn { 
+    top: -16px; 
+    right: -16px; 
+    width: 32px; 
+    height: 32px; 
+    background: #e74c3c; 
+    color: white; 
+    border: 2px solid white; 
+    border-radius: 50%; 
+    cursor: pointer; 
+    font-size: 20px; 
+    font-weight: bold; 
+    box-shadow: 0 2px 4px rgba(0,0,0,0.25); 
+    transition: transform 0.2s ease; 
+    align-items: center; 
+    justify-content: center; 
+    padding-bottom: 2px; 
+}
 .delete-btn:hover { transform: scale(1.1); }
-.image-toolbar { top: -45px; left: 50%; transform: translateX(-50%); background-color: #34495e; padding: 8px; border-radius: 6px; box-shadow: 0 2px 8px rgba(0,0,0,0.2); gap: 10px; align-items: center; }
-.toolbar-select, .toolbar-btn { background-color: #fff; border: 1px solid #ccc; border-radius: 4px; padding: 5px 8px; font-size: 12px; cursor: pointer; }
-.resize-handle { display: none; position: absolute; z-index: 101; width: 10px; height: 10px; background: var(--primary-color); border: 1px solid white; border-radius: 50%; }
-.content-block.selected .resize-handle { display: block; }
+
+.resize-handle { 
+    width: 10px; 
+    height: 10px; 
+    background: var(--primary-color); 
+    border: 1px solid white; 
+    border-radius: 50%; 
+}
 .resize-handle.se { bottom: -5px; right: -5px; cursor: se-resize; }
 .resize-handle.sw { bottom: -5px; left: -5px; cursor: sw-resize; }
 .resize-handle.ne { top: -5px; right: -5px; cursor: ne-resize; }
 .resize-handle.nw { top: -5px; left: -5px; cursor: nw-resize; }
 
-/* Theme Styles */
-.canvas.theme-blue { border-top: 8px solid #3498db; }
-.canvas.theme-green { border-top: 8px solid #2ecc71; }
-.canvas.theme-red { background-color: #e74c3c; border-top: 8px solid #c0392b; }
-.canvas.theme-red .content-block .content-wrapper { background-color: rgba(255, 255, 255, 0.15); }
-.canvas.theme-red .content-block { color: white; }
+/* --- Остальные стили --- */
+[contenteditable="true"]:focus { outline: 2px solid var(--primary-color); box-shadow: 0 0 5px var(--primary-color); }
+.content-block[data-type="divider"] .content-wrapper { padding: 0 10px; background-color: transparent; }
+.content-block[data-type="divider"] hr { width: 100%; border: none; border-top: 2px solid #e0e0e0; margin: 0; }
+.content-block[data-type="text"] .content-wrapper { background-color: transparent; }
 
-/* Стили для режима шаблона */
-.canvas.template-mode {
-    padding: 0;
-}
-
-.canvas .template-content {
-    width: 100%;
-    height: 100%;
-    position: relative;
-}
-
-.image-placeholder {
-    width: 100%;
-    height: 200px;
-    border: 2px dashed #ccc;
-    background-color: #f9f9f9;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #aaa;
-    font-size: 14px;
-    border-radius: 8px;
-}
-
-.image-placeholder::before {
-    content: 'ここに画像をドラッグ';
-}
-
-[contenteditable="true"]:focus {
-    outline: 2px solid var(--primary-color);
-    box-shadow: 0 0 5px var(--primary-color);
-}
-
-/* Стили для блока с разделителем */
-.content-block[data-type="divider"] .content-wrapper {
-    padding: 0 10px;
-    background-color: transparent;
-}
-
-.content-block[data-type="divider"] hr {
-    width: 100%;
-    border: none;
-    border-top: 2px solid #e0e0e0;
-    margin: 0;
-}
-
-/* Стили для карточек студентов */
-.student-info-list {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    width: 100%;
-}
-
-.student-info-card {
-    padding-bottom: 15px;
-    margin-bottom: 15px;
-    border-bottom: 1px solid #e0e0e0;
-}
-
-.student-info-card:last-child {
-    border-bottom: none;
-    margin-bottom: 0;
-    padding-bottom: 0;
-}
-
-.student-info-card > strong {
-    font-size: 1.1em;
-    margin-bottom: 8px;
-    display: block;
-    color: #333;
-}
-
-.student-details span {
-    display: inline-block;
-    margin-right: 15px;
-    margin-bottom: 5px;
-    font-size: 0.95em;
-    color: #555;
-}
-
-.student-details span strong {
-    font-weight: 600;
-    color: #333;
-}
-
-/* Убираем фон у текстовых блоков */
-.content-block[data-type="text"] .content-wrapper {
-    background-color: transparent;
-}
-
-/* Стили для УЛУЧШЕННОГО блока "定量情報" */
-.qualitative-info-vertical {
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-}
-
-.qualitative-info-main-header {
-    font-size: 1.2em;
-    font-weight: bold;
-    color: #333;
-    padding-bottom: 10px;
-    border-bottom: 2px solid #eee;
-    margin: 0;
-}
-
-.qualitative-info-fields-container {
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-}
-
-.qualitative-field {
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-}
-
-.qualitative-field label {
-    font-weight: bold;
-    font-size: 1em;
-    color: #444;
-}
-
-.qualitative-field div[contenteditable="true"] {
-    font-size: 1em;
-    color: #555;
-    padding: 8px;
-    background-color: #f9f9f9;
-    border-radius: 4px;
-    min-height: 30px;
-    border: 1px solid #eee;
-}
-
-/* Стили для фона шаблона */
 .template-background {
     position: absolute;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
-    pointer-events: none;
     z-index: 0;
     display: flex;
     flex-direction: column;
 }
-
 .template-background [contenteditable="true"] {
     pointer-events: auto;
 }
-
 .template-background .tpl-article {
     flex-grow: 1;
 }
-
-/* =================================== */
-/* === СТИЛИ ДЛЯ РЕЖИМА ЭКСПОРТА === */
-/* =================================== */

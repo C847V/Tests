@@ -15,24 +15,31 @@ import { initSidebarManager } from './utils/sidebarManager.js';
 
 document.addEventListener('DOMContentLoaded', () => {
     const canvas = document.getElementById('canvas');
-    
+    const sidebar = document.querySelector('.sidebar');
+
+    // *** ИЗМЕНЕНИЕ: Создаем центральный объект состояния приложения ***
+    const appState = {
+        selectedBlock: null,
+        selectedStudentIds: [],
+    };
+
+    // *** ИЗМЕНЕНИЕ: Инициализируем менеджеры, передавая им состояние ***
     initStepManager();
-    const getSelectedStudentIds = initModalManager();
-    const updateSidebarView = initSidebarManager(getSelectedStudentIds);
+    initModalManager(appState); // Теперь не возвращает функцию
+    const updateSidebarView = initSidebarManager(appState); // Возвращает функцию для обновления UI
     initPageTemplateSelector();
-    initExportManager(canvas);
+    initExportManager();
     initImageUpload(addBlockToCanvas);
+    
     populateTemplateAccordions();
     initializeEventListeners();
 
-    // ==================================================
-    // CORE FUNCTIONS
-    // ==================================================
     function addBlockToCanvas(createBlockFunction, data, { position, size } = {}) {
-        // ИЗМЕНЕНИЕ: Проверяем, переданы ли студенты внутри data
+        const blockContainer = canvas.querySelector('.tpl-article') || canvas;
+        const boundaryContainer = canvas;
+
         const students = data.selectedStudents || null;
         const blockData = data.options || data;
-
         const block = createBlockFunction(blockData, students);
         if (!block) return;
 
@@ -42,113 +49,134 @@ document.addEventListener('DOMContentLoaded', () => {
         } else {
             const blockHeight = parseInt(block.style.height) || 150;
             const blockWidth = parseInt(block.style.width) || 300;
-            block.style.top = `${(canvas.clientHeight / 2) - (blockHeight / 2)}px`;
-            block.style.left = `${(canvas.clientWidth / 2) - (blockWidth / 2)}px`;
+            block.style.top = `${(blockContainer.clientHeight / 2) - (blockHeight / 2)}px`;
+            block.style.left = `${(blockContainer.clientWidth / 2) - (blockWidth / 2)}px`;
         }
 
         if (size) {
             block.style.width = size.width || '300px';
             block.style.height = size.height || 'auto';
-        } else if (!position) {
-            // Эта логика теперь не нужна, так как ширина задается в панели свойств
         }
 
-        canvas.appendChild(block);
-        makeInteractive(block, canvas, updateSidebarView, () => updateSidebarView(null));
+        blockContainer.appendChild(block);
+        
+        // *** ИЗМЕНЕНИЕ: Колбэки теперь обновляют центральное состояние ***
+        const onSelect = (selectedBlock) => {
+            appState.selectedBlock = selectedBlock;
+            updateSidebarView();
+        };
+        const onDeselect = () => {
+            appState.selectedBlock = null;
+            updateSidebarView();
+        };
+        makeInteractive(block, boundaryContainer, onSelect, onDeselect);
     }
 
     function populateTemplateAccordions() {
         const textContainer = document.getElementById('text-templates-container');
         const imageContainer = document.getElementById('image-templates-container');
-
+        
         if (textContainer) {
-            getTextTemplates().forEach(template => {
+            const templates = getTextTemplates();
+            templates.forEach((template, index) => {
                 const item = document.createElement('div');
                 item.className = 'template-list-item';
                 item.textContent = template.name;
-                item.addEventListener('dblclick', () => addBlockToCanvas(template.createFn, template.data));
+                item.dataset.templateIndex = index;
                 textContainer.appendChild(item);
             });
         }
-
         if (imageContainer) {
             populateImageTemplates(imageContainer);
         }
     }
 
-    // ==================================================
-    // EVENT LISTENERS INITIALIZATION
-    // ==================================================
     function initializeEventListeners() {
-        document.querySelectorAll('.group-header').forEach(header => {
-            header.addEventListener('click', () => header.parentElement.classList.toggle('active'));
-        });
-
-        document.getElementById('add-student-info-btn').addEventListener('click', () => {
-            const selectedStudentIds = getSelectedStudentIds();
-            if (selectedStudentIds.length === 0) {
-                alert('まず学習者を選択してください。');
+        sidebar.addEventListener('click', (e) => {
+            const groupHeader = e.target.closest('.group-header');
+            if (groupHeader) {
+                groupHeader.parentElement.classList.toggle('active');
                 return;
             }
-            const options = {};
-            document.querySelectorAll('#student-info-options input:checked').forEach(el => {
-                options[`show${el.value.charAt(0).toUpperCase() + el.value.slice(1)}`] = true;
-            });
-            const selectedStudents = studentsDB.filter(s => selectedStudentIds.includes(s.id));
-            addBlockToCanvas(addStudentInfoBlock, { options, selectedStudents });
-        });
 
-        document.getElementById('add-qualitative-info-btn').addEventListener('click', () => {
-            const options = {
-                month: document.getElementById('qualitative-month-input').value
-            };
-            document.querySelectorAll('#qualitative-info-options .qualitative-option:checked').forEach(el => {
-                options[`show${el.value.charAt(0).toUpperCase() + el.value.slice(1)}`] = true;
-            });
-            addBlockToCanvas(addQualitativeInfoBlock, options);
-        });
-
-        document.getElementById('select-all-qualitative').addEventListener('change', (e) => {
-            document.querySelectorAll('#qualitative-info-options .qualitative-option').forEach(checkbox => {
-                checkbox.checked = e.target.checked;
-            });
-        });
-
-        const selectAllStudentInfoCheckbox = document.getElementById('select-all-student-info');
-        const studentInfoOptions = document.querySelectorAll('.student-info-option');
-
-        if (selectAllStudentInfoCheckbox && studentInfoOptions.length > 0) {
-            selectAllStudentInfoCheckbox.addEventListener('change', (event) => {
-                const isChecked = event.target.checked;
-                studentInfoOptions.forEach(checkbox => {
-                    checkbox.checked = isChecked;
+            const addStudentBtn = e.target.closest('#add-student-info-btn');
+            if (addStudentBtn) {
+                // *** ИЗМЕНЕНИЕ: Читаем ID студентов из appState ***
+                if (appState.selectedStudentIds.length === 0) {
+                    alert('まず学習者を選択してください。');
+                    return;
+                }
+                const options = {};
+                document.querySelectorAll('#student-info-options input:checked').forEach(el => {
+                    options[`show${el.value.charAt(0).toUpperCase() + el.value.slice(1)}`] = true;
                 });
-            });
-
-            studentInfoOptions.forEach(checkbox => {
-                checkbox.addEventListener('change', () => {
-                    const allAreChecked = [...studentInfoOptions].every(option => option.checked);
-                    selectAllStudentInfoCheckbox.checked = allAreChecked;
-                });
-            });
-        }
-
-        document.getElementById('add-chart-btn').addEventListener('click', () => {
-            const selectedOptions = [];
-            document.querySelectorAll('#charts-container input[type="checkbox"]:checked').forEach(checkbox => {
-                selectedOptions.push(checkbox.parentElement.textContent.trim());
-            });
-
-            if (selectedOptions.length === 0) {
-                alert('Please select at least one chart option.');
+                const selectedStudents = studentsDB.filter(s => appState.selectedStudentIds.includes(s.id));
+                addBlockToCanvas(addStudentInfoBlock, { options, selectedStudents });
                 return;
             }
-            
-            addBlockToCanvas(addChartBlock, selectedOptions);
+
+            const addQualitativeBtn = e.target.closest('#add-qualitative-info-btn');
+            if (addQualitativeBtn) {
+                const options = { month: document.getElementById('qualitative-month-input').value };
+                document.querySelectorAll('#qualitative-info-options .qualitative-option:checked').forEach(el => {
+                    options[`show${el.value.charAt(0).toUpperCase() + el.value.slice(1)}`] = true;
+                });
+                addBlockToCanvas(addQualitativeInfoBlock, options);
+                return;
+            }
+
+            const addChartBtn = e.target.closest('#add-chart-btn');
+            if (addChartBtn) {
+                const selectedOptions = [];
+                document.querySelectorAll('#charts-container input[type="checkbox"]:checked').forEach(checkbox => {
+                    selectedOptions.push(checkbox.parentElement.textContent.trim());
+                });
+                if (selectedOptions.length === 0) {
+                    alert('Please select at least one chart option.');
+                    return;
+                }
+                addBlockToCanvas(addChartBlock, selectedOptions);
+                return;
+            }
         });
 
-        canvas.addEventListener('mousedown', (e) => {
-            if (e.target === canvas) {
+        sidebar.addEventListener('dblclick', (e) => {
+            const textTemplateItem = e.target.closest('#text-templates-container .template-list-item');
+            if (textTemplateItem) {
+                const templateIndex = textTemplateItem.dataset.templateIndex;
+                const templates = getTextTemplates();
+                const template = templates[templateIndex];
+                if (template) {
+                    addBlockToCanvas(template.createFn, template.data);
+                }
+            }
+        });
+
+        sidebar.addEventListener('change', (e) => {
+            if (e.target.id === 'select-all-qualitative') {
+                document.querySelectorAll('#qualitative-info-options .qualitative-option').forEach(checkbox => {
+                    checkbox.checked = e.target.checked;
+                });
+                return;
+            }
+
+            if (e.target.id === 'select-all-student-info') {
+                document.querySelectorAll('.student-info-option').forEach(checkbox => {
+                    checkbox.checked = e.target.checked;
+                });
+                return;
+            }
+
+            if (e.target.matches('.student-info-option')) {
+                const selectAllCheckbox = document.getElementById('select-all-student-info');
+                const allOptions = document.querySelectorAll('.student-info-option');
+                selectAllCheckbox.checked = [...allOptions].every(option => option.checked);
+                return;
+            }
+        });
+
+        document.addEventListener('mousedown', (e) => {
+            if (!e.target.closest('.content-block') && !e.target.closest('.sidebar')) {
                 deselectAllBlocks();
             }
         });
@@ -165,13 +193,11 @@ document.addEventListener('DOMContentLoaded', () => {
         });
         
         document.addEventListener('addBlock', (e) => {
-            const { createFn, data } = e.detail;
-            addBlockToCanvas(createFn, data);
+            addBlockToCanvas(e.detail.createFn, e.detail.data);
         });
 
         document.addEventListener('addBlockFromTemplate', (e) => {
-            const { createFn, data, options } = e.detail;
-            addBlockToCanvas(createFn, data, options);
+            addBlockToCanvas(e.detail.createFn, e.detail.data, e.detail.options);
         });
 
         document.addEventListener('deselectAllBlocks', () => {
@@ -179,5 +205,5 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
     
-    console.log("Web Editor with Steps initialized successfully.");
+    console.log("Web Editor with Central State initialized successfully.");
 });

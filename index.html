@@ -10,21 +10,40 @@
     <link rel="stylesheet" href="styles/main.css">
     <link rel="stylesheet" href="styles/templates.css"> 
     
-    <!-- 
-      ВАЖНЫЕ ИЗМЕНЕНИЯ:
-      1. Добавляем 'defer' ко всем скриптам для правильного порядка выполнения.
-      2. Порядок: html2canvas -> jspdf -> ШРИФТ.
-      3. ДОБАВЛЕН СКРИПТ ШРИФТА NotoSansJP-normal.js
-    -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js" defer></script>
     <script src="utils/NotoSansJP-normal.js" defer></script>
+    <script src="utils/NotoSansJP-Bold.js" defer></script>
 </head>
 <body>
     <div class="editor-container">
         <aside class="sidebar">
+            <!-- *** НОВЫЙ БЛОК: ПРОГРЕСС-БАР *** -->
+            <div class="progress-bar-container">
+                <ol class="progress-bar">
+                    <li class="progress-step" data-step="1">
+                        <div class="progress-marker">1</div>
+                        <span class="progress-label">学習者選択</span>
+                    </li>
+                    <li class="progress-step" data-step="2">
+                        <div class="progress-marker">2</div>
+                        <span class="progress-label">テンプレート</span>
+                    </li>
+                    <li class="progress-step" data-step="3">
+                        <div class="progress-marker">3</div>
+                        <span class="progress-label">コンテンツ</span>
+                    </li>
+                    <li class="progress-step" data-step="4">
+                        <div class="progress-marker">4</div>
+                        <span class="progress-label">エクスポート</span>
+                    </li>
+                </ol>
+            </div>
+            <!-- *** КОНЕЦ НОВОГО БЛОКА *** -->
+
             <!-- ================== ШАГ 1: ВЫБОР СТУДЕНТОВ ================== -->
-            <div id="step1-panel" class="sidebar-panel active">
+            <div id="step1-panel" class="sidebar-panel">
                 <div class="sidebar-section">
                     <h3>ステップ 1: 学習者を選択</h3>
                     <button class="sidebar-btn" id="open-student-modal-btn">学習者選択</button>
@@ -37,8 +56,8 @@
                 </div>
             </div>
 
-            <!-- ================== НОВЫЙ ШАГ 2: ВЫБОР ШАБЛОНА ================== -->
-            <div id="step2-template-panel" class="sidebar-panel">
+            <!-- ================== ШАГ 2: ВЫБОР ШАБЛОНА ================== -->
+            <div id="step2-panel" class="sidebar-panel">
                 <div class="sidebar-section">
                     <h3>ステップ 2: テンプレートを選択</h3>
                     <div class="template-choice-wrapper">
@@ -58,8 +77,8 @@
                 </div>
             </div>
 
-            <!-- ================== ШАГ 3: РЕДАКТИРОВАНИЕ КОНТЕНТА (бывший Шаг 2) ================== -->
-            <div id="step3-content-panel" class="sidebar-panel">
+            <!-- ================== ШАГ 3: РЕДАКТИРОВАНИЕ КОНТЕНТА ================== -->
+            <div id="step3-panel" class="sidebar-panel">
                 <h3>ステップ 3: コンテンツを追加</h3>
                 <div id="main-menu-panel">
                     <div class="sidebar-section">
@@ -180,7 +199,7 @@
             </div>
 
             <!-- ================== ШАГ 4: ЭКСПОРТ  ================== -->
-            <div id="step4-export-panel" class="sidebar-panel">
+            <div id="step4-panel" class="sidebar-panel">
                 <div class="sidebar-section">
                     <h3>ステップ 4: エクスポート</h3>
                     <p>希望の形式でドキュメントを保存します。</p>

@@ -49,6 +49,7 @@ export function populateImageTemplates(container) {
     container.innerHTML = '';
     container.className = 'template-list template-grid';
 
+    // Создаем кнопку "Добавить фото"
     const addBtn = document.createElement('div');
     addBtn.className = 'template-grid-item';
     addBtn.id = 'add-photo-btn';
@@ -57,33 +58,50 @@ export function populateImageTemplates(container) {
         <img src="assets/icons/plus.svg" class="icon" alt="Add">
         <span class="add-photo-text">写真を追加</span>
     `;
-    addBtn.addEventListener('dblclick', () => {
-        addImageBlock({ type: 'upload' });
-    });
     container.appendChild(addBtn);
 
+    // Создаем элементы для шаблонов
     const templates = getImageTemplates();
-    templates.forEach(template => {
+    templates.forEach((template, index) => {
         const item = document.createElement('div');
         item.className = 'template-grid-item';
         item.title = template.name;
+        item.dataset.templateIndex = index; // Добавляем data-атрибут
 
         if (template.preview.type === 'color') {
             item.style.backgroundColor = template.preview.value;
         } else if (template.preview.type === 'url') {
             item.style.backgroundImage = `url(${template.preview.value})`;
         }
-
-        item.addEventListener('dblclick', () => {
-            document.dispatchEvent(new CustomEvent('addBlock', { 
-                detail: { 
-                    createFn: addImageBlock, 
-                    data: template.data 
-                } 
-            }));
-        });
-
+        
+        // *** УДАЛЕНО: item.addEventListener('dblclick', ...) ***
         container.appendChild(item);
+    });
+
+    // *** ИЗМЕНЕНИЕ: Добавляем один делегированный обработчик на контейнер ***
+    container.addEventListener('dblclick', (e) => {
+        const targetItem = e.target.closest('.template-grid-item');
+        if (!targetItem) return;
+
+        // Если кликнули по кнопке "Добавить фото"
+        if (targetItem.id === 'add-photo-btn') {
+            addImageBlock({ type: 'upload' });
+            return;
+        }
+
+        // Если кликнули по шаблону
+        const templateIndex = targetItem.dataset.templateIndex;
+        if (templateIndex) {
+            const template = templates[templateIndex];
+            if (template) {
+                document.dispatchEvent(new CustomEvent('addBlock', { 
+                    detail: { 
+                        createFn: addImageBlock, 
+                        data: template.data 
+                    } 
+                }));
+            }
+        }
     });
 }
 

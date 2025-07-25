@@ -66,11 +66,10 @@
     justify-content: flex-start;
 }
 
-/* ИЗМЕНЕНИЕ: Задаем одиночным кнопкам ширину в 50% минус половина отступа */
 .navigation-section.single-right .sidebar-btn,
 .navigation-section.single-left .sidebar-btn {
-    flex-grow: 0; /* Запрещаем растягиваться больше, чем flex-basis */
-    flex-basis: calc(50% - 7.5px); /* 7.5px - это половина от gap: 15px */
+    flex-grow: 0;
+    flex-basis: calc(50% - 7.5px);
 }
 
 .nav-button-wrapper {
@@ -161,7 +160,6 @@
     border-color: var(--primary-color);
 }
 
-/* Скрываем секцию выбора цветовой схемы для шаблона по умолчанию */
 #template-color-scheme-section {
     display: none;
 }
@@ -209,4 +207,85 @@
 
 .back-btn:hover {
     background-color: #2980b9;
+}
+
+/* *** НОВЫЕ СТИЛИ: ПРОГРЕСС-БАР *** */
+.progress-bar-container {
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.progress-bar {
+    display: flex;
+    justify-content: space-between;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.progress-step {
+    flex: 1;
+    position: relative;
+    text-align: center;
+    color: #a8a8a8;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.progress-marker {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 2px solid #a8a8a8;
+    background-color: #fff;
+    margin: 0 auto 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    transition: all 0.3s;
+    position: relative;
+    z-index: 2;
+}
+
+.progress-label {
+    font-size: 12px;
+}
+
+/* Соединительная линия */
+.progress-step:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: 15px; /* Половина высоты маркера */
+    left: 50%;
+    width: 100%;
+    height: 2px;
+    background-color: #a8a8a8;
+    z-index: 1;
+    transition: background-color 0.3s;
+}
+
+/* Стили для активного шага */
+.progress-step.active .progress-marker {
+    border-color: var(--primary-color);
+    background-color: #fff;
+    color: var(--primary-color);
+}
+.progress-step.active {
+    color: var(--primary-color);
+}
+
+/* Стили для завершенного шага */
+.progress-step.completed .progress-marker {
+    border-color: var(--primary-color);
+    background-color: var(--primary-color);
+    color: #fff;
+}
+.progress-step.completed {
+    color: var(--sidebar-text);
+    cursor: pointer; /* Делаем завершенные шаги кликабельными */
+}
+.progress-step.completed::after {
+    background-color: var(--primary-color);
 }
