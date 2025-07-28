@@ -16,18 +16,16 @@ const step3Navigation = document.getElementById('step3-navigation');
 const fullWidthBtn = document.getElementById('set-full-width');
 const halfWidthBtn = document.getElementById('set-half-width');
 
-// *** УДАЛЕНО: Локальное состояние `let activeSelection = null;` ***
-
 // --- Generators for Properties Panel ---
 
-// *** ИЗМЕНЕНИЕ: Функция принимает appState вместо getSelectedStudentIds ***
 function createStudentInfoPropertiesMenu(block, appState) {
     const container = document.createElement('div');
     container.innerHTML = `
         <div class="form-group checkbox-group">
             <label><input type="checkbox" id="select-all-student-info-prop"><span>すべて選択</span></label>
             <hr class="sidebar-divider">
-            <label><input type="checkbox" class="student-info-option-prop" value="name"><span>名前</span></label>
+            <!-- ИЗМЕНЕНИЕ: Добавлен чекбокс "Имя" с атрибутами checked и disabled -->
+            <label><input type="checkbox" class="student-info-option-prop" value="name" checked disabled><span>名前</span></label>
             <label><input type="checkbox" class="student-info-option-prop" value="affiliation"><span>所属</span></label>
             <label><input type="checkbox" class="student-info-option-prop" value="dob"><span>生年月日</span></label>
             <label><input type="checkbox" class="student-info-option-prop" value="age"><span>年齢</span></label>
@@ -40,7 +38,6 @@ function createStudentInfoPropertiesMenu(block, appState) {
 
     const updateBtn = container.querySelector('#update-student-info-btn');
     updateBtn.addEventListener('click', () => {
-        // *** ИЗМЕНЕНИЕ: Читаем ID студентов из appState ***
         const selectedStudentIds = appState.selectedStudentIds;
         if (selectedStudentIds.length === 0) {
             alert('更新する学習者が選択されていません。ステップ1に戻って学習者を選択してください。');
@@ -56,8 +53,9 @@ function createStudentInfoPropertiesMenu(block, appState) {
         addStudentInfoBlock(options, selectedStudents, block);
     });
 
+    // ИЗМЕНЕНИЕ: Исправлен баг с "Выбрать все"
     container.querySelector('#select-all-student-info-prop').addEventListener('change', (e) => {
-        container.querySelectorAll('.student-info-option-prop').forEach(checkbox => {
+        container.querySelectorAll('.student-info-option-prop:not(:disabled)').forEach(checkbox => {
             checkbox.checked = e.target.checked;
         });
     });
@@ -266,11 +264,9 @@ function createTextPropertiesMenu(block) {
 }
 
 // --- Main View Update Function ---
-// *** ИЗМЕНЕНИЕ: Функция принимает appState и возвращает функцию обновления UI ***
 export function initSidebarManager(appState) {
     
     function updateSidebarView() {
-        // *** ИЗМЕНЕНИЕ: Читаем выбранный блок из appState ***
         const selectedBlock = appState.selectedBlock;
 
         if (!selectedBlock) {
@@ -310,7 +306,6 @@ export function initSidebarManager(appState) {
                 propertiesContent.appendChild(createQualitativePropertiesMenu(selectedBlock));
             } else if (blockType === 'student-info') {
                 propertiesTitle.textContent = '学習者情報の編集';
-                // *** ИЗМЕНЕНИЕ: Передаем appState дальше ***
                 propertiesContent.appendChild(createStudentInfoPropertiesMenu(selectedBlock, appState));
             } else {
                 propertiesTitle.textContent = 'プロパティ';
@@ -319,30 +314,39 @@ export function initSidebarManager(appState) {
         }
     }
 
-    fullWidthBtn.addEventListener('click', () => {
-        if (appState.selectedBlock) {
-            appState.selectedBlock.style.width = '';
-            appState.selectedBlock.classList.remove('half-width');
-            appState.selectedBlock.classList.add('full-width');
-            fullWidthBtn.classList.add('active');
-            halfWidthBtn.classList.remove('active');
-        }
-    });
+   // НОВЫЙ, ИСПРАВЛЕННЫЙ КОД
+fullWidthBtn.addEventListener('click', () => {
+    if (appState.selectedBlock) {
+        const block = appState.selectedBlock;
+        // Сбрасываем инлайновые стили ширины и левой позиции
+        block.style.width = '';
+        block.style.left = ''; 
+        
+        block.classList.remove('half-width');
+        block.classList.add('full-width');
+        fullWidthBtn.classList.add('active');
+        halfWidthBtn.classList.remove('active');
+    }
+});
 
-    halfWidthBtn.addEventListener('click', () => {
-        if (appState.selectedBlock) {
-            appState.selectedBlock.style.width = '';
-            appState.selectedBlock.classList.remove('full-width');
-            appState.selectedBlock.classList.add('half-width');
-            halfWidthBtn.classList.add('active');
-            fullWidthBtn.classList.remove('active');
-        }
-    });
+halfWidthBtn.addEventListener('click', () => {
+    if (appState.selectedBlock) {
+        const block = appState.selectedBlock;
+        // Сбрасываем инлайновый стиль ширины, чтобы класс .half-width мог работать
+        block.style.width = '';
+        
+        // Важно: НЕ сбрасываем left, так как блок половинной ширины должен быть перетаскиваемым
+        
+        block.classList.remove('full-width');
+        block.classList.add('half-width');
+        halfWidthBtn.classList.add('active');
+        fullWidthBtn.classList.remove('active');
+    }
+});
 
     backToMainMenuBtn.addEventListener('click', () => {
         document.dispatchEvent(new CustomEvent('deselectAllBlocks'));
     });
 
-    // *** ИЗМЕНЕНИЕ: Возвращаем функцию обновления для вызова извне ***
     return updateSidebarView;
 }

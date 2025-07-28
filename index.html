@@ -19,7 +19,6 @@
 <body>
     <div class="editor-container">
         <aside class="sidebar">
-            <!-- *** НОВЫЙ БЛОК: ПРОГРЕСС-БАР *** -->
             <div class="progress-bar-container">
                 <ol class="progress-bar">
                     <li class="progress-step" data-step="1">
@@ -40,9 +39,7 @@
                     </li>
                 </ol>
             </div>
-            <!-- *** КОНЕЦ НОВОГО БЛОКА *** -->
 
-            <!-- ================== ШАГ 1: ВЫБОР СТУДЕНТОВ ================== -->
             <div id="step1-panel" class="sidebar-panel">
                 <div class="sidebar-section">
                     <h3>ステップ 1: 学習者を選択</h3>
@@ -56,7 +53,6 @@
                 </div>
             </div>
 
-            <!-- ================== ШАГ 2: ВЫБОР ШАБЛОНА ================== -->
             <div id="step2-panel" class="sidebar-panel">
                 <div class="sidebar-section">
                     <h3>ステップ 2: テンプレートを選択</h3>
@@ -77,7 +73,6 @@
                 </div>
             </div>
 
-            <!-- ================== ШАГ 3: РЕДАКТИРОВАНИЕ КОНТЕНТА ================== -->
             <div id="step3-panel" class="sidebar-panel">
                 <h3>ステップ 3: コンテンツを追加</h3>
                 <div id="main-menu-panel">
@@ -85,13 +80,13 @@
                         <div class="content-group">
                             <div class="sidebar-item group-header">
                                 <img src="assets/icons/ph_student-fill.svg" class="icon" alt="Student Icon">
-                                <span>学習者情報を追加する</span>
+                                <span>学習者情報を追加する <span class="block-counter" data-type="student-info"></span></span>
                             </div>
                             <div class="template-list">
                                 <div id="student-info-options" class="form-group checkbox-group">
                                     <label><input type="checkbox" id="select-all-student-info"><span>すべて選択</span></label>
                                     <hr class="sidebar-divider">
-                                    <label><input type="checkbox" class="student-info-option" value="name"><span>名前</span></label>
+                                    <label><input type="checkbox" class="student-info-option" value="name" checked disabled><span>名前</span></label>
                                     <label><input type="checkbox" class="student-info-option" value="affiliation"><span>所属</span></label>
                                     <label><input type="checkbox" class="student-info-option" value="dob"><span>生年月日</span></label>
                                     <label><input type="checkbox" class="student-info-option" value="age"><span>年齢</span></label>
@@ -107,7 +102,7 @@
                         <div class="content-group">
                             <div class="sidebar-item group-header">
                                 <img src="assets/icons/ri-numbers-line.svg" class="icon" alt="Qualitative Info Icon">
-                                <span>定量情報</span>
+                                <span>定量情報 <span class="block-counter" data-type="qualitative-info"></span></span>
                             </div>
                             <div class="template-list">
                                 <div class="form-group">
@@ -131,7 +126,7 @@
                         <div class="content-group">
                             <div class="sidebar-item group-header">
                                 <img src="assets/icons/octicon_graph-16.svg" class="icon" alt="Quantitative Info Icon">
-                                <span>定量情報を追加する</span>
+                                <span>定量情報を追加する <span class="block-counter" data-type="chart"></span></span>
                             </div>
                             <div class="template-list" id="charts-container">
                                 <div class="form-group">
@@ -161,7 +156,7 @@
                         <div class="content-group">
                             <div class="sidebar-item group-header">
                                 <img src="assets/icons/text.svg" class="icon" alt="Text Icon">
-                                <span>テキスト</span>
+                                <span>テキスト <span class="block-counter" data-type="text"></span></span>
                             </div>
                             <div class="template-list" id="text-templates-container"></div>
                         </div>
@@ -170,7 +165,7 @@
                         <div class="content-group">
                             <div class="sidebar-item group-header">
                                 <img src="assets/icons/ic_outline-photo.svg" class="icon" alt="Image Icon">
-                                <span>画像</span>
+                                <span>画像 <span class="block-counter" data-type="image"></span></span>
                             </div>
                             <div class="template-list" id="image-templates-container"></div>
                         </div>
@@ -198,7 +193,6 @@
                 </div>
             </div>
 
-            <!-- ================== ШАГ 4: ЭКСПОРТ  ================== -->
             <div id="step4-panel" class="sidebar-panel">
                 <div class="sidebar-section">
                     <h3>ステップ 4: エクスポート</h3>

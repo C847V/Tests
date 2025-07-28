@@ -284,8 +284,30 @@
 }
 .progress-step.completed {
     color: var(--sidebar-text);
-    cursor: pointer; /* Делаем завершенные шаги кликабельными */
+    cursor: pointer;
 }
 .progress-step.completed::after {
     background-color: var(--primary-color);
+}
+
+/* ИЗМЕНЕНИЕ: Добавлены стили для счетчиков блоков */
+.block-counter {
+    display: none;
+    background-color: var(--primary-color);
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+    padding: 2px 6px;
+    border-radius: 10px;
+    min-width: 20px;
+    height: 20px;
+    box-sizing: border-box;
+    text-align: center;
+    line-height: 16px;
+    margin-left: 8px;
+    vertical-align: middle;
+}
+
+.block-counter:not(:empty) {
+    display: inline-block;
 }

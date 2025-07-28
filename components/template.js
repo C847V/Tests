@@ -9,33 +9,38 @@ const blockCreationMap = {
     imageBlock: addImageBlock
 };
 
-let templatesData = null;
+// Кэш для загруженных файлов шаблонов, чтобы не загружать их повторно
+let loadedTemplateFiles = new Map();
 
-async function getTemplatesData() {
-    if (!templatesData) {
-        const response = await fetch('templates.json');
-        if (!response.ok) throw new Error('Failed to load templates.json');
-        templatesData = await response.json();
+async function getTemplateData(templateId, templateFile) {
+    // Проверяем, загружен ли уже этот файл
+    if (!loadedTemplateFiles.has(templateFile)) {
+        const response = await fetch(templateFile);
+        if (!response.ok) throw new Error(`Failed to load ${templateFile}`);
+        const fileData = await response.json();
+        loadedTemplateFiles.set(templateFile, fileData);
     }
-    return templatesData;
+    
+    // Получаем данные из кэша и возвращаем нужный шаблон
+    const allTemplatesInData = loadedTemplateFiles.get(templateFile);
+    return allTemplatesInData[templateId];
 }
 
-async function applyPageTemplate(templateId, canvas) {
+async function applyPageTemplate(templateInfo, canvas) {
     try {
-        const data = await getTemplatesData();
-        const templateInfo = data[templateId];
-        if (!templateInfo) throw new Error(`Template with id "${templateId}" not found in templates.json`);
+        const templateData = await getTemplateData(templateInfo.id, templateInfo.file);
+        if (!templateData) throw new Error(`Template with id "${templateInfo.id}" not found in ${templateInfo.file}`);
 
         canvas.innerHTML = '';
         canvas.classList.add('template-mode');
 
         const templateRoot = document.createElement('div');
-        templateRoot.id = templateId;
+        templateRoot.id = templateInfo.id;
         
         const parser = new DOMParser();
 
-        if (templateInfo.structure.header) {
-            const headerDoc = parser.parseFromString(templateInfo.structure.header, 'text/html');
+        if (templateData.structure.header) {
+            const headerDoc = parser.parseFromString(templateData.structure.header, 'text/html');
             templateRoot.appendChild(headerDoc.body.firstChild);
         }
 
@@ -44,15 +49,15 @@ async function applyPageTemplate(templateId, canvas) {
         article.style.position = 'relative';
         templateRoot.appendChild(article);
 
-        if (templateInfo.structure.footer) {
-            const footerDoc = parser.parseFromString(templateInfo.structure.footer, 'text/html');
+        if (templateData.structure.footer) {
+            const footerDoc = parser.parseFromString(templateData.structure.footer, 'text/html');
             templateRoot.appendChild(footerDoc.body.firstChild);
         }
         
         canvas.appendChild(templateRoot);
 
-        if (templateInfo.blocks) {
-            templateInfo.blocks.forEach(blockInfo => {
+        if (templateData.blocks) {
+            templateData.blocks.forEach(blockInfo => {
                 const createFn = blockCreationMap[blockInfo.type];
                 if (createFn) {
                     document.dispatchEvent(new CustomEvent('addBlockFromTemplate', {
@@ -79,16 +84,18 @@ export async function initPageTemplateSelector() {
     const canvas = document.getElementById('canvas');
     
     try {
-        const data = await getTemplatesData();
-        const templates = Object.keys(data).map(id => ({ id, name: data[id].name }));
+        // Загружаем "индексный" файл
+        const response = await fetch('templates.json');
+        if (!response.ok) throw new Error('Failed to load template index.');
+        const templateIndex = await response.json();
 
         if (pageTemplatesContainer) {
-            templates.forEach(template => {
+            templateIndex.forEach(templateInfo => {
                 const button = document.createElement('button');
                 button.className = 'page-template-btn';
-                button.textContent = template.name;
+                button.textContent = templateInfo.name;
                 button.addEventListener('click', () => {
-                    applyPageTemplate(template.id, canvas);
+                    applyPageTemplate(templateInfo, canvas);
                 });
                 pageTemplatesContainer.appendChild(button);
             });

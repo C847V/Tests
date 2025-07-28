@@ -27,13 +27,15 @@ export function addStudentInfoBlock(options, selectedStudents, existingBlock = n
         const studentCard = document.createElement('li');
         studentCard.className = 'student-info-card';
 
+        // Имя студента всегда отображается здесь
         let cardHtml = `<strong>${student.name} (${student.name_en || ''})</strong>`;
         
         const detailsContainer = document.createElement('div');
         detailsContainer.className = 'student-details';
 
         const info = [];
-        if (options.showName) info.push(`<span><strong>名前:</strong> ${student.name}</span>`); // Добавим имя для полноты
+        // ИЗМЕНЕНИЕ: Эта строка удалена, так как имя теперь всегда включено и отображается выше.
+        // if (options.showName) info.push(`<span><strong>名前:</strong> ${student.name}</span>`);
         if (options.showAffiliation) info.push(`<span><strong>所属:</strong> ${student.affiliation}</span>`);
         if (options.showDob) info.push(`<span><strong>生年月日:</strong> ${student.dob}</span>`);
         if (options.showAge) info.push(`<span><strong>年齢:</strong> ${student.age}</span>`);

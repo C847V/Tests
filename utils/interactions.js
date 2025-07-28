@@ -34,6 +34,7 @@ export function makeInteractive(block, canvas, onSelectCallback, _onDeselectCall
         const isDeleteBtn = e.target.closest('.delete-btn');
         const isEditable = e.target.isContentEditable;
 
+        // ИЗМЕНЕНИЕ: Убрана проверка на 'full-width', чтобы разрешить начало перетаскивания
         if (isResizeHandle || isDeleteBtn || isEditable) {
             return;
         }
@@ -48,21 +49,32 @@ export function makeInteractive(block, canvas, onSelectCallback, _onDeselectCall
     };
 
     const mouseMoveHandler = (e) => {
-        const padding = 30; // Ограничитель в 30px
+        // ИЗМЕНЕНИЕ: Возвращаем правильную логику "стен" со всех 4 сторон
+        const canvasStyle = window.getComputedStyle(canvas);
+        const paddingLeft = parseFloat(canvasStyle.paddingLeft);
+        const paddingTop = parseFloat(canvasStyle.paddingTop);
+        const paddingRight = parseFloat(canvasStyle.paddingRight);
+        const paddingBottom = parseFloat(canvasStyle.paddingBottom);
+
         let newLeft = e.clientX - offsetX;
         let newTop = e.clientY - offsetY;
 
-        // Ограничение перемещения с учетом padding
-        newLeft = Math.max(padding, Math.min(newLeft, canvas.clientWidth - block.offsetWidth - padding));
-        newTop = Math.max(padding, Math.min(newTop, canvas.clientHeight - block.offsetHeight - padding));
+        const minX = paddingLeft;
+        const maxX = canvas.clientWidth - block.offsetWidth - paddingRight;
+        const minY = paddingTop;
+        const maxY = canvas.clientHeight - block.offsetHeight - paddingBottom;
+
+        // Применяем ограничения
+        newTop = Math.max(minY, Math.min(newTop, maxY));
         
-        // *** ИЗМЕНЕНИЕ: ***
-        // Не устанавливаем left, если у блока есть класс full-width,
-        // так как его позиция по горизонтали управляется только CSS.
+        // Двигаем по вертикали всегда
+        block.style.top = `${newTop}px`;
+
+        // Двигаем по горизонтали, только если блок НЕ full-width
         if (!block.classList.contains('full-width')) {
+            newLeft = Math.max(minX, Math.min(newLeft, maxX));
             block.style.left = `${newLeft}px`;
         }
-        block.style.top = `${newTop}px`;
     };
 
     const mouseUpHandler = () => {
@@ -82,6 +94,7 @@ export function makeInteractive(block, canvas, onSelectCallback, _onDeselectCall
             e.stopPropagation();
             block.remove();
             deselectAllBlocks();
+            document.dispatchEvent(new CustomEvent('blockCountChanged'));
         });
         block.appendChild(deleteBtn);
     }
@@ -114,23 +127,35 @@ function addResizeListener(handle, block, canvas) {
     });
 
     function onResize(e) {
-        const padding = 30; // Ограничитель в 30px
+        const isFullWidth = block.classList.contains('full-width');
+        
+        // ИЗМЕНЕНИЕ: Возвращаем правильную логику "стен" для ресайза
+        const canvasStyle = window.getComputedStyle(canvas);
+        const paddingLeft = parseFloat(canvasStyle.paddingLeft);
+        const paddingTop = parseFloat(canvasStyle.paddingTop);
+        const paddingRight = parseFloat(canvasStyle.paddingRight);
+        const paddingBottom = parseFloat(canvasStyle.paddingBottom);
+
         const dx = e.clientX - startX;
         const dy = e.clientY - startY;
         let newWidth = startWidth, newHeight = startHeight, newLeft = startLeft, newTop = startTop;
 
-        if (handle.classList.contains('se')) { newWidth = startWidth + dx; newHeight = startHeight + dy; } 
-        else if (handle.classList.contains('sw')) { newWidth = startWidth - dx; newHeight = startHeight + dy; newLeft = startLeft + dx; } 
-        else if (handle.classList.contains('ne')) { newWidth = startWidth + dx; newHeight = startHeight - dy; newTop = startTop + dy; } 
-        else { newWidth = startWidth - dx; newHeight = startHeight - dy; newLeft = startLeft + dx; newTop = startTop + dy; }
+        if (handle.classList.contains('se')) { if (!isFullWidth) newWidth = startWidth + dx; newHeight = startHeight + dy; } 
+        else if (handle.classList.contains('sw')) { if (!isFullWidth) { newWidth = startWidth - dx; newLeft = startLeft + dx; } newHeight = startHeight + dy; } 
+        else if (handle.classList.contains('ne')) { if (!isFullWidth) newWidth = startWidth + dx; newHeight = startHeight - dy; newTop = startTop + dy; } 
+        else { if (!isFullWidth) { newWidth = startWidth - dx; newLeft = startLeft + dx; } newHeight = startHeight - dy; newTop = startTop + dy; }
 
-        // Ограничения с учетом padding
-        newLeft = Math.max(padding, newLeft);
-        newTop = Math.max(padding, newTop);
-        if (newLeft + newWidth > canvas.clientWidth - padding) { newWidth = canvas.clientWidth - newLeft - padding; }
-        if (newTop + newHeight > canvas.clientHeight - padding) { newHeight = canvas.clientHeight - newTop - padding; }
+        const minX = paddingLeft;
+        const minY = paddingTop;
+        const maxX = canvas.clientWidth - paddingRight;
+        const maxY = canvas.clientHeight - paddingBottom;
 
-        if (newWidth > 50) { block.style.width = `${newWidth}px`; block.style.left = `${newLeft}px`; }
+        if (newLeft < minX) { newWidth -= (minX - newLeft); newLeft = minX; }
+        if (newTop < minY) { newHeight -= (minY - newTop); newTop = minY; }
+        if (newLeft + newWidth > maxX) { newWidth = maxX - newLeft; }
+        if (newTop + newHeight > maxY) { newHeight = maxY - newTop; }
+
+        if (newWidth > 50 && !isFullWidth) { block.style.width = `${newWidth}px`; block.style.left = `${newLeft}px`; }
         if (newHeight > 50) { block.style.height = `${newHeight}px`; block.style.top = `${newTop}px`; }
     }
 

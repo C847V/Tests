@@ -3,10 +3,13 @@
 body { margin: 0; font-family: sans-serif; }
 div, h1, h2, p, ul, li, header, article, footer { box-sizing: border-box; margin: 0; padding: 0; }
 img { max-width: 100%; height: auto; display: block; }
-.tpl-article { padding: 40px 30px 30px 30px; }
+.tpl-article { position: relative; } 
 #standard, #standard-filled { display: flex; flex-direction: column; height: 100%; }
-#standard .tpl-article, #standard-filled .tpl-article { flex-grow: 1; }
-.standard-header-01 { background-color: #4db5d8; padding: 20px 30px; flex-shrink: 0; }
+#standard .tpl-article, #standard-filled .tpl-article { flex-grow: 1; padding: 40px 30px 30px 30px; }
+
+/* ИЗМЕНЕНИЕ: Уменьшаем вертикальный отступ (padding) с 20px до 12px */
+.standard-header-01 { background-color: #4db5d8; padding: 12px 30px; flex-shrink: 0; }
+
 .standard-header-01 > * { margin-top: 20px; }
 .standard-header-01 > *:first-child { margin-top: 0; }
 .standard-heading1-01 { color: white; display: block; text-align: center; font-size: 40px; font-weight: bold; white-space: nowrap; }
@@ -24,7 +27,6 @@ img { max-width: 100%; height: auto; display: block; }
     background-position: 15px center; 
     background-size: 24px; 
     white-space: nowrap;
-    /* *** ИЗМЕНЕНИЕ: Добавляем flex для идеального центрирования *** */
     display: flex;
     align-items: center;
 }
@@ -40,4 +42,129 @@ img { max-width: 100%; height: auto; display: block; }
     height: 50px; 
     flex-shrink: 0; 
     margin-top: auto; 
+}
+
+/* =============================================== */
+/*          ФИНАЛЬНЫЕ СТИЛИ ДЛЯ "CUTE"             */
+/* =============================================== */
+
+#cute-filled {
+    background-color: #fff7e1;
+    background-image:
+        radial-gradient(circle 2px at center, #fdebb9 100%, transparent 0),
+        radial-gradient(circle 2px at center, #fdebb9 100%, transparent 0);
+    background-size: 20px 20px;
+    background-position: 0 0, 10px 10px;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+#cute-filled .cute-header {
+    background-color: #FFFFCC;
+    padding: 30px;
+    border-radius: 16px 16px 0 0;
+    flex-shrink: 0;
+    position: relative;
+}
+
+#cute-filled .tpl-article {
+    background: #fff url('../assets/templates_img/examble-cute-bg-01.png') no-repeat center bottom / 100% auto;
+    border-radius: 0 0 16px 16px;
+    padding: 40px 30px 30px 30px;
+    flex-grow: 1;
+}
+
+#cute-filled .cute-footer {
+    display: none;
+}
+
+.cute-binder-clip {
+    width: 102px;
+    height: 68px;
+    position: absolute;
+    top: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+}
+
+.cute-date {
+    display: inline-block;
+    background-color: #fff;
+    color: black;
+    padding: 5px 8px;
+    font-size: 14px;
+    white-space: nowrap;
+    font-weight: bold;
+    border: 2px solid #000;
+}
+
+.cute-title-box {
+    background-color: #fff;
+    border-radius: 16px;
+    color: #323330;
+    text-align: center;
+    padding: 15px 0;
+    margin-top: 15px;
+    position: relative;
+    z-index: 1;
+}
+  
+.cute-title {
+    font-size: 36px;
+    font-weight: bold;
+}
+
+.cute-subtitle {
+    font-size: 14px;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+.cute-section-title {
+    font-size: 18px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+}
+  
+.cute-section-text {
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.cute-list {
+    list-style: none;
+    padding-left: 0;
+    margin: 0;
+}
+  
+.cute-list-item {
+    font-size: 14px;
+    line-height: 1.6;
+    padding-left: 1.2em;
+    position: relative;
+}
+
+.cute-list-item::before {
+    content: '・';
+    position: absolute;
+    left: 0;
+}
+  
+#cute-filled .content-block[data-type="text"] {
+    background-color: transparent;
+}
+
+#cute-filled .content-block[data-type="image"] {
+    border-radius: 8px;
+}
+
+#cute-filled .content-block[data-type="image"][style*="background-image"] {
+    border: 1px solid #ddd;
+    background-clip: padding-box;
+    box-sizing: border-box;
 }

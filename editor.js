@@ -17,22 +17,42 @@ document.addEventListener('DOMContentLoaded', () => {
     const canvas = document.getElementById('canvas');
     const sidebar = document.querySelector('.sidebar');
 
-    // *** ИЗМЕНЕНИЕ: Создаем центральный объект состояния приложения ***
     const appState = {
         selectedBlock: null,
         selectedStudentIds: [],
     };
 
-    // *** ИЗМЕНЕНИЕ: Инициализируем менеджеры, передавая им состояние ***
     initStepManager();
-    initModalManager(appState); // Теперь не возвращает функцию
-    const updateSidebarView = initSidebarManager(appState); // Возвращает функцию для обновления UI
+    initModalManager(appState);
+    const updateSidebarView = initSidebarManager(appState);
     initPageTemplateSelector();
     initExportManager();
     initImageUpload(addBlockToCanvas);
     
     populateTemplateAccordions();
     initializeEventListeners();
+
+    // ИЗМЕНЕНИЕ: Новая функция для обновления счетчиков
+    function updateSidebarCounters() {
+        const counters = document.querySelectorAll('.block-counter');
+        counters.forEach(counter => {
+            const blockType = counter.dataset.type;
+            if (!blockType) return;
+
+            let count;
+            if (blockType === 'text') {
+                count = canvas.querySelectorAll('.content-block[data-type="text"], .content-block[data-type="divider"]').length;
+            } else {
+                count = canvas.querySelectorAll(`.content-block[data-type="${blockType}"]`).length;
+            }
+
+            if (count > 0) {
+                counter.textContent = count;
+            } else {
+                counter.textContent = '';
+            }
+        });
+    }
 
     function addBlockToCanvas(createBlockFunction, data, { position, size } = {}) {
         const blockContainer = canvas.querySelector('.tpl-article') || canvas;
@@ -60,7 +80,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
         blockContainer.appendChild(block);
         
-        // *** ИЗМЕНЕНИЕ: Колбэки теперь обновляют центральное состояние ***
         const onSelect = (selectedBlock) => {
             appState.selectedBlock = selectedBlock;
             updateSidebarView();
@@ -70,6 +89,9 @@ document.addEventListener('DOMContentLoaded', () => {
             updateSidebarView();
         };
         makeInteractive(block, boundaryContainer, onSelect, onDeselect);
+
+        // ИЗМЕНЕНИЕ: Вызываем обновление счетчиков после добавления блока
+        updateSidebarCounters();
     }
 
     function populateTemplateAccordions() {
@@ -101,7 +123,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
             const addStudentBtn = e.target.closest('#add-student-info-btn');
             if (addStudentBtn) {
-                // *** ИЗМЕНЕНИЕ: Читаем ID студентов из appState ***
                 if (appState.selectedStudentIds.length === 0) {
                     alert('まず学習者を選択してください。');
                     return;
@@ -161,7 +182,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             if (e.target.id === 'select-all-student-info') {
-                document.querySelectorAll('.student-info-option').forEach(checkbox => {
+                document.querySelectorAll('.student-info-option:not(:disabled)').forEach(checkbox => {
                     checkbox.checked = e.target.checked;
                 });
                 return;
@@ -188,6 +209,8 @@ document.addEventListener('DOMContentLoaded', () => {
                     e.preventDefault();
                     selectedBlock.remove();
                     deselectAllBlocks();
+                    // ИЗМЕНЕНИЕ: Вызываем обновление счетчиков после удаления блока
+                    updateSidebarCounters();
                 }
             }
         });
@@ -202,6 +225,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
         document.addEventListener('deselectAllBlocks', () => {
             deselectAllBlocks();
+        });
+
+        // ИЗМЕНЕНИЕ: Слушаем событие от кнопки удаления "×"
+        document.addEventListener('blockCountChanged', () => {
+            updateSidebarCounters();
         });
     }
     

@@ -141,6 +141,17 @@ input:checked + span::before {
     background-size: 50%;
 }
 
+/* ИЗМЕНЕНИЕ: Стили для неактивного чекбокса стали темнее */
+.checkbox-group label:has(input:disabled) {
+    color: #555; 
+    cursor: not-allowed;
+}
+.checkbox-group label:has(input:disabled) span::before {
+    background-color:#ccc;
+    border-color: #ccc;
+}
+/* Конец изменений */
+
 .chart-previews {
     display: flex;
     gap: 10px;
@@ -188,7 +199,6 @@ input:checked + span::before {
     align-items: center;
     background-color: #f7f7f7;
     border-style: dashed;
-    /* ИЗМЕНЕНИЕ: Добавляем цвет рамки, соответствующий цвету иконки */
     border-color: #a9a9a9; 
 }
 

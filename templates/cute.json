@@ -1,0 +1,66 @@
+{
+  "cute-filled": {
+    "name": "キュート",
+    "structure": {
+      "root_start": "<div id=\"cute-filled\">",
+      "header": "<header class=\"cute-header\"><div class=\"cute-date\" contenteditable=\"true\">令和7年7月23日</div><img src='assets/templates_img/cute-clip.png' class='cute-binder-clip' alt='Binder Clip'><div class=\"cute-title-box\"><h1 class=\"cute-title\" contenteditable=\"true\">くもん学習だより</h1></div><p class=\"cute-subtitle\" contenteditable=\"true\">学習療法センターは、このような主催団体と契約を結んで、教材やノウハウなどのプログラムを提供しています。</p></header>",
+      "root_end": "</div>"
+    },
+    "blocks": [
+      {
+        "type": "textBlock",
+        "position": { "top": "40px", "left": "60px" },
+        "size": { "width": "calc(50% - 90px)" },
+        "data": { "tag": "div", "content": "<div><h2 class=\"cute-section-title\" contenteditable=\"true\"><img src='assets/templates_img/medal.svg' style='width:24px; height:24px; margin-right: 8px;'>脳の健康教室の理論</h2><p class=\"cute-section-text\" contenteditable=\"true\">「脳の健康教室」は、東北大学の川島隆太教授による最先端の脳科学研究の知見をもとに、東北大学と学習療法センターとの共同研究の結果誕生したプログラムを活用して、シニア世代のための「脳の健康づくり」を行う教室です。</p></div>" }
+      },
+      {
+        "type": "imageBlock",
+        "position": { "top": "40px", "left": "calc(50% + 10px - 20px)" },
+        "size": { "width": "calc(50% - 90px + 40px)", "height": "200px" },
+        "data": { "type": "color", "value": "#fdf7d8" }
+      },
+      {
+        "type": "imageBlock",
+        "position": { "top": "60px", "left": "calc(50% + 10px)" },
+        "size": { "width": "calc(50% - 90px)", "height": "160px" },
+        "data": { "type": "url", "value": "assets/templates_img/examble-cute-01@2x.jpg" }
+      },
+      {
+        "type": "imageBlock",
+        "position": { "top": "280px", "left": "40px" },
+        "size": { "width": "calc(50% - 90px + 40px)", "height": "200px" },
+        "data": { "type": "color", "value": "#e5f4f6" }
+      },
+      {
+        "type": "imageBlock",
+        "position": { "top": "300px", "left": "60px" },
+        "size": { "width": "calc(50% - 90px)", "height": "160px" },
+        "data": { "type": "url", "value": "assets/templates_img/examble-cute-02@2x.jpg" }
+      },
+      {
+        "type": "textBlock",
+        "position": { "top": "280px", "left": "calc(50% + 10px)" },
+        "size": { "width": "calc(50% - 90px)" },
+        "data": { "tag": "div", "content": "<div><h2 class=\"cute-section-title\" contenteditable=\"true\"><img src='assets/templates_img/medal.svg' style='width:24px; height:24px; margin-right: 8px;'>受講者にとっての効果</h2><ul class=\"cute-list\"><li class=\"cute-list-item\" contenteditable=\"true\">教室に通うことでお友達ができ、楽しくおしゃべりもできて脳が活性化できました。</li><li class=\"cute-list-item\" contenteditable=\"true\">この教室に参加させていただいて毎日の生活にメリハリがつくようになりました。</li><li class=\"cute-list-item\" contenteditable=\"true\">お仲間の方やサポーターの皆様にお会いするのがとても楽しみでした。</li></ul></div>" }
+      },
+      {
+        "type": "imageBlock",
+        "position": { "top": "540px", "left": "40px" },
+        "size": { "width": "calc(100% - 80px)", "height": "180px" },
+        "data": { "type": "color", "value": "#fdf2f7" }
+      },
+      {
+        "type": "textBlock",
+        "position": { "top": "560px", "left": "60px" },
+        "size": { "width": "calc(50% - 90px)" },
+        "data": { "tag": "div", "content": "<div><h2 class=\"cute-section-title\" contenteditable=\"true\">お電話でのお問い合わせ</h2><p class=\"cute-section-text\" contenteditable=\"true\">【学習療法センター】<br>03-6836-0050<br>（土日祝日・夏期休業・冬期休業等を除く9:30～17:30）</p></div>" }
+      },
+      {
+        "type": "imageBlock",
+        "position": { "top": "560px", "left": "calc(50% + 10px)" },
+        "size": { "width": "calc(50% - 90px)", "height": "140px" },
+        "data": { "type": "url", "value": "assets/templates_img/examble-cute-03@2x.png" }
+      }
+    ]
+  }
+}
