@@ -34,28 +34,51 @@ async function applyPageTemplate(templateInfo, canvas) {
         canvas.innerHTML = '';
         canvas.classList.add('template-mode');
 
-        const templateRoot = document.createElement('div');
-        templateRoot.id = templateInfo.id;
-        
-        const parser = new DOMParser();
+        // --- НАЧАЛО ИЗМЕНЕНИЙ: ГИБКАЯ ЛОГИКА СБОРКИ ---
 
-        if (templateData.structure.header) {
-            const headerDoc = parser.parseFromString(templateData.structure.header, 'text/html');
-            templateRoot.appendChild(headerDoc.body.firstChild);
+        // Проверяем, есть ли у шаблона кастомная структура с root_start
+        if (templateData.structure.root_start) {
+            // --- ПУТЬ ДЛЯ СЛОЖНЫХ ШАБЛОНОВ (как "positive") ---
+            // Собираем HTML из частей, включая декорации из root_start
+            const templateHTML = `
+                ${templateData.structure.root_start}
+                    ${templateData.structure.header || ''}
+                    <article class="tpl-article" style="position: relative;"></article>
+                    ${templateData.structure.footer || ''}
+                ${templateData.structure.root_end || ''}
+            `;
+            const templateFragment = document.createRange().createContextualFragment(templateHTML);
+            canvas.appendChild(templateFragment);
+
+        } else {
+            // --- ПУТЬ ДЛЯ ПРОСТЫХ ШАБЛОНОВ (как "standard" и "cute") ---
+            // Программно создаем корневой div, чтобы Flexbox всегда работал
+            const templateRoot = document.createElement('div');
+            templateRoot.id = templateInfo.id;
+
+            const parser = new DOMParser();
+
+            if (templateData.structure.header) {
+                const headerDoc = parser.parseFromString(templateData.structure.header, 'text/html');
+                templateRoot.appendChild(headerDoc.body.firstChild);
+            }
+
+            const article = document.createElement('article');
+            article.className = 'tpl-article';
+            article.style.position = 'relative';
+            templateRoot.appendChild(article);
+
+            if (templateData.structure.footer) {
+                const footerDoc = parser.parseFromString(templateData.structure.footer, 'text/html');
+                templateRoot.appendChild(footerDoc.body.firstChild);
+            }
+            
+            canvas.appendChild(templateRoot);
         }
 
-        const article = document.createElement('article');
-        article.className = 'tpl-article';
-        article.style.position = 'relative';
-        templateRoot.appendChild(article);
-
-        if (templateData.structure.footer) {
-            const footerDoc = parser.parseFromString(templateData.structure.footer, 'text/html');
-            templateRoot.appendChild(footerDoc.body.firstChild);
-        }
+        // --- КОНЕЦ ИЗМЕНЕНИЙ ---
         
-        canvas.appendChild(templateRoot);
-
+        // Добавляем редактируемые блоки (этот код остается без изменений)
         if (templateData.blocks) {
             templateData.blocks.forEach(blockInfo => {
                 const createFn = blockCreationMap[blockInfo.type];
