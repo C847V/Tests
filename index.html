@@ -83,18 +83,20 @@
                                 <span>学習者情報を追加する <span class="block-counter" data-type="student-info"></span></span>
                             </div>
                             <div class="template-list">
-                                <div id="student-info-options" class="form-group checkbox-group">
-                                    <label><input type="checkbox" id="select-all-student-info"><span>すべて選択</span></label>
-                                    <hr class="sidebar-divider">
-                                    <label><input type="checkbox" class="student-info-option" value="name" checked disabled><span>名前</span></label>
-                                    <label><input type="checkbox" class="student-info-option" value="affiliation"><span>所属</span></label>
-                                    <label><input type="checkbox" class="student-info-option" value="dob"><span>生年月日</span></label>
-                                    <label><input type="checkbox" class="student-info-option" value="age"><span>年齢</span></label>
-                                    <label><input type="checkbox" class="student-info-option" value="startDate"><span>学習開始日</span></label>
-                                    <label><input type="checkbox" class="student-info-option" value="careLevel"><span>介護度</span></label>
-                                    <label><input type="checkbox" class="student-info-option" value="diagnosis"><span>学習診断の情報</span></label>
+                                <div class="template-list-inner">
+                                    <div id="student-info-options" class="form-group checkbox-group">
+                                        <label><input type="checkbox" id="select-all-student-info"><span>すべて選択</span></label>
+                                        <hr class="sidebar-divider">
+                                        <label><input type="checkbox" class="student-info-option" value="name" checked disabled><span>名前</span></label>
+                                        <label><input type="checkbox" class="student-info-option" value="affiliation"><span>所属</span></label>
+                                        <label><input type="checkbox" class="student-info-option" value="dob"><span>生年月日</span></label>
+                                        <label><input type="checkbox" class="student-info-option" value="age"><span>年齢</span></label>
+                                        <label><input type="checkbox" class="student-info-option" value="startDate"><span>学習開始日</span></label>
+                                        <label><input type="checkbox" class="student-info-option" value="careLevel"><span>介護度</span></label>
+                                        <label><input type="checkbox" class="student-info-option" value="diagnosis"><span>学習診断の情報</span></label>
+                                    </div>
+                                    <button class="sidebar-btn" id="add-student-info-btn">追加</button>
                                 </div>
-                                <button class="sidebar-btn" id="add-student-info-btn">追加</button>
                             </div>
                         </div>
                     </div>
@@ -105,20 +107,22 @@
                                 <span>定量情報 <span class="block-counter" data-type="qualitative-info"></span></span>
                             </div>
                             <div class="template-list">
-                                <div class="form-group">
-                                    <input type="month" class="sidebar-input" id="qualitative-month-input">
-                                </div>
-                                <div class="form-group">
-                                    <p class="form-sub-label">抽出項目</p>
-                                    <div id="qualitative-info-options" class="checkbox-group">
-                                        <label><input type="checkbox" id="select-all-qualitative"><span>すべて選択</span></label>
-                                        <hr class="sidebar-divider">
-                                        <label><input type="checkbox" class="qualitative-option" value="target"><span>目標</span></label>
-                                        <label><input type="checkbox" class="qualitative-option" value="review"><span>振返り</span></label>
-                                        <label><input type="checkbox" class="qualitative-option" value="freeText"><span>自由記入欄</span></label>
+                                <div class="template-list-inner">
+                                    <div class="form-group">
+                                        <input type="month" class="sidebar-input" id="qualitative-month-input">
                                     </div>
+                                    <div class="form-group">
+                                        <p class="form-sub-label">抽出項目</p>
+                                        <div id="qualitative-info-options" class="checkbox-group">
+                                            <label><input type="checkbox" id="select-all-qualitative"><span>すべて選択</span></label>
+                                            <hr class="sidebar-divider">
+                                            <label><input type="checkbox" class="qualitative-option" value="target"><span>目標</span></label>
+                                            <label><input type="checkbox" class="qualitative-option" value="review"><span>振返り</span></label>
+                                            <label><input type="checkbox" class="qualitative-option" value="freeText"><span>自由記入欄</span></label>
+                                        </div>
+                                    </div>
+                                    <button class="sidebar-btn" id="add-qualitative-info-btn">追加</button>
                                 </div>
-                                <button class="sidebar-btn" id="add-qualitative-info-btn">追加</button>
                             </div>
                         </div>
                     </div>
@@ -128,27 +132,29 @@
                                 <img src="assets/icons/octicon_graph-16.svg" class="icon" alt="Quantitative Info Icon">
                                 <span>定量情報を追加する <span class="block-counter" data-type="chart"></span></span>
                             </div>
-                            <div class="template-list" id="charts-container">
-                                <div class="form-group">
-                                    <label class="form-label">抽出項目</label>
-                                    <input type="month" class="sidebar-input" id="chart-month-input">
+                            <div class="template-list">
+                                <div class="template-list-inner" id="charts-container">
+                                    <div class="form-group">
+                                        <label class="form-label">抽出項目</label>
+                                        <input type="month" class="sidebar-input" id="chart-month-input">
+                                    </div>
+                                    <div class="form-group checkbox-group">
+                                        <label><input type="checkbox" value="reading"><span>学習教材【読み書き】</span></label>
+                                        <label><input type="checkbox" value="calculation"><span>学習教材【計算】</span></label>
+                                        <label><input type="checkbox" value="sessions"><span>学習回数</span></label>
+                                    </div>
+                                    <div class="form-group number-group">
+                                        <input type="number" class="sidebar-input small" id="chart-number-input" value="5">
+                                        <span>回前まで抽出</span>
+                                    </div>
+                                    <div class="form-group checkbox-group">
+                                        <label><input type="checkbox" value="fab-table"><span>FAB(表)</span></label>
+                                        <label><input type="checkbox" value="mmse-table"><span>MMSE(表)</span></label>
+                                        <label><input type="checkbox" value="fab-graph" checked><span>FAB(グラフ)</span></label>
+                                        <label><input type="checkbox" value="mmse-graph" checked><span>MMSE(グラフ)</span></label>
+                                    </div>
+                                    <button class="sidebar-btn" id="add-chart-btn">保存</button>
                                 </div>
-                                <div class="form-group checkbox-group">
-                                    <label><input type="checkbox" value="reading"><span>学習教材【読み書き】</span></label>
-                                    <label><input type="checkbox" value="calculation"><span>学習教材【計算】</span></label>
-                                    <label><input type="checkbox" value="sessions"><span>学習回数</span></label>
-                                </div>
-                                <div class="form-group number-group">
-                                    <input type="number" class="sidebar-input small" id="chart-number-input" value="5">
-                                    <span>回前まで抽出</span>
-                                </div>
-                                <div class="form-group checkbox-group">
-                                    <label><input type="checkbox" value="fab-table"><span>FAB(表)</span></label>
-                                    <label><input type="checkbox" value="mmse-table"><span>MMSE(表)</span></label>
-                                    <label><input type="checkbox" value="fab-graph" checked><span>FAB(グラフ)</span></label>
-                                    <label><input type="checkbox" value="mmse-graph" checked><span>MMSE(グラフ)</span></label>
-                                </div>
-                                <button class="sidebar-btn" id="add-chart-btn">保存</button>
                             </div>
                         </div>
                     </div>
@@ -158,7 +164,9 @@
                                 <img src="assets/icons/text.svg" class="icon" alt="Text Icon">
                                 <span>テキスト <span class="block-counter" data-type="text"></span></span>
                             </div>
-                            <div class="template-list" id="text-templates-container"></div>
+                            <div class="template-list">
+                                <div class="template-list-inner" id="text-templates-container"></div>
+                            </div>
                         </div>
                     </div>
                     <div class="sidebar-section">
@@ -167,7 +175,9 @@
                                 <img src="assets/icons/ic_outline-photo.svg" class="icon" alt="Image Icon">
                                 <span>画像 <span class="block-counter" data-type="image"></span></span>
                             </div>
-                            <div class="template-list" id="image-templates-container"></div>
+                            <div class="template-list">
+                                <div class="template-list-inner" id="image-templates-container"></div>
+                            </div>
                         </div>
                     </div>
                 </div>

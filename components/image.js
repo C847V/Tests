@@ -1,40 +1,64 @@
 // /components/image.js
 
 /**
- * Returns an array of image templates with preview data.
+ * Returns an array of image and color templates.
  * @returns {Array<object>}
  */
 export function getImageTemplates() {
-    // ИЗМЕНЕНИЕ: Добавлены 3 скопированных шаблона для теста (всего 6)
     return [
+        // Цветные блоки
+        {
+            name: '背景色 (黄)',
+            dataType: 'color-background',
+            data: { type: 'color', value: '#fdf7d8' },
+            preview: { type: 'color', value: '#fdf7d8' }
+        },
+        {
+            name: '背景色 (青)',
+            dataType: 'color-background',
+            data: { type: 'color', value: '#e5f4f6' },
+            preview: { type: 'color', value: '#e5f4f6' }
+        },
+        {
+            name: '背景色 (ピンク)',
+            dataType: 'color-background',
+            data: { type: 'color', value: '#fdf2f7' },
+            preview: { type: 'color', value: '#fdf2f7' }
+        },
+        // Шаблоны изображений
         {
             name: '高齢の男性',
+            dataType: 'image',
             data: { type: 'url', value: 'assets/image/old-man.png' },
             preview: { type: 'url', value: 'assets/image/old-man.png' }
         },
         {
             name: '高齢の女性',
+            dataType: 'image',
             data: { type: 'url', value: 'assets/image/old-women.png' },
             preview: { type: 'url', value: 'assets/image/old-women.png' }
         },
         {
             name: '若い女性',
+            dataType: 'image',
             data: { type: 'url', value: 'assets/image/student-girl.jpg' },
             preview: { type: 'url', value: 'assets/image/student-girl.jpg' }
         },
-        // --- Копии для теста ---
         {
             name: '高齢の男性 (コピー)',
+            dataType: 'image',
             data: { type: 'url', value: 'assets/image/old-man.png' },
             preview: { type: 'url', value: 'assets/image/old-man.png' }
         },
         {
             name: '高齢の女性 (コピー)',
+            dataType: 'image',
             data: { type: 'url', value: 'assets/image/old-women.png' },
             preview: { type: 'url', value: 'assets/image/old-women.png' }
         },
         {
             name: '若い女性 (コピー)',
+            dataType: 'image',
             data: { type: 'url', value: 'assets/image/student-girl.jpg' },
             preview: { type: 'url', value: 'assets/image/student-girl.jpg' }
         }
@@ -42,14 +66,16 @@ export function getImageTemplates() {
 }
 
 /**
- * Populates the given container with a grid of image templates.
+ * Populates the given container with a grid of image and color templates.
  * @param {HTMLElement} container - The container element to populate.
  */
 export function populateImageTemplates(container) {
     container.innerHTML = '';
-    container.className = 'template-list template-grid';
+    container.className = 'template-list-inner'; 
+    
+    const gridContainer = document.createElement('div');
+    gridContainer.className = 'template-grid';
 
-    // Создаем кнопку "Добавить фото"
     const addBtn = document.createElement('div');
     addBtn.className = 'template-grid-item';
     addBtn.id = 'add-photo-btn';
@@ -58,46 +84,54 @@ export function populateImageTemplates(container) {
         <img src="assets/icons/plus.svg" class="icon" alt="Add">
         <span class="add-photo-text">写真を追加</span>
     `;
-    container.appendChild(addBtn);
+    gridContainer.appendChild(addBtn);
 
-    // Создаем элементы для шаблонов
     const templates = getImageTemplates();
-    templates.forEach((template, index) => {
-        const item = document.createElement('div');
-        item.className = 'template-grid-item';
-        item.title = template.name;
-        item.dataset.templateIndex = index; // Добавляем data-атрибут
+    
+    const colorTemplates = templates.filter(t => t.dataType === 'color-background');
+    const imageTemplates = templates.filter(t => t.dataType === 'image');
 
-        if (template.preview.type === 'color') {
-            item.style.backgroundColor = template.preview.value;
-        } else if (template.preview.type === 'url') {
-            item.style.backgroundImage = `url(${template.preview.value})`;
-        }
-        
-        // *** УДАЛЕНО: item.addEventListener('dblclick', ...) ***
-        container.appendChild(item);
+    // Сначала картинки
+    imageTemplates.forEach(template => {
+        // ИЗМЕНЕНИЕ: Находим правильный индекс в оригинальном массиве
+        const originalIndex = templates.findIndex(t => t === template);
+        const item = createTemplateItem(template, originalIndex);
+        gridContainer.appendChild(item);
     });
 
-    // *** ИЗМЕНЕНИЕ: Добавляем один делегированный обработчик на контейнер ***
+    // Затем разделитель
+    const divider = document.createElement('div');
+    divider.className = 'grid-divider';
+    divider.innerHTML = `<span>背景色</span>`;
+    gridContainer.appendChild(divider);
+
+    // В конце цветные блоки
+    colorTemplates.forEach(template => {
+        // ИЗМЕНЕНИЕ: Находим правильный индекс в оригинальном массиве
+        const originalIndex = templates.findIndex(t => t === template);
+        const item = createTemplateItem(template, originalIndex);
+        gridContainer.appendChild(item);
+    });
+
+    container.appendChild(gridContainer);
+
     container.addEventListener('dblclick', (e) => {
         const targetItem = e.target.closest('.template-grid-item');
         if (!targetItem) return;
 
-        // Если кликнули по кнопке "Добавить фото"
         if (targetItem.id === 'add-photo-btn') {
             addImageBlock({ type: 'upload' });
             return;
         }
 
-        // Если кликнули по шаблону
         const templateIndex = targetItem.dataset.templateIndex;
         if (templateIndex) {
-            const template = templates[templateIndex];
+            const template = templates[templateIndex]; // Теперь индекс всегда правильный
             if (template) {
                 document.dispatchEvent(new CustomEvent('addBlock', { 
                     detail: { 
                         createFn: addImageBlock, 
-                        data: template.data 
+                        data: { ...template.data, dataType: template.dataType }
                     } 
                 }));
             }
@@ -105,10 +139,23 @@ export function populateImageTemplates(container) {
     });
 }
 
+function createTemplateItem(template, index) {
+    const item = document.createElement('div');
+    item.className = 'template-grid-item';
+    item.title = template.name;
+    item.dataset.templateIndex = index;
+
+    if (template.preview.type === 'color') {
+        item.style.backgroundColor = template.preview.value;
+    } else if (template.preview.type === 'url') {
+        item.style.backgroundImage = `url(${template.preview.value})`;
+    }
+    return item;
+}
 
 /**
  * Creates and returns an image block element.
- * @param {object} data - Image data {type, value}.
+ * @param {object} data - Image data {type, value, dataType}.
  * @returns {HTMLElement|null} The created block element or null for async operations.
  */
 export function addImageBlock(data) {
@@ -123,7 +170,7 @@ export function addImageBlock(data) {
             if (file) {
                 const reader = new FileReader();
                 reader.onload = (event) => {
-                    const newImageData = { type: 'url', value: event.target.result };
+                    const newImageData = { type: 'url', value: event.target.result, dataType: 'image' };
                     document.dispatchEvent(new CustomEvent('addBlock', { 
                         detail: { 
                             createFn: addImageBlock, 
@@ -151,9 +198,9 @@ export function addImageBlock(data) {
     contentWrapper.className = 'content-wrapper';
     contentWrapper.style.padding = '0';
 
-    if (data.type === 'color') {
+    if (data.dataType === 'color-background') {
         contentWrapper.style.backgroundColor = data.value;
-    } else if (data.type === 'url') {
+    } else {
         const imageDiv = document.createElement('div');
         imageDiv.className = 'image-container';
         imageDiv.style.backgroundImage = `url(${data.value})`;

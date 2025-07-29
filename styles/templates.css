@@ -6,10 +6,7 @@ img { max-width: 100%; height: auto; display: block; }
 .tpl-article { position: relative; } 
 #standard, #standard-filled { display: flex; flex-direction: column; height: 100%; }
 #standard .tpl-article, #standard-filled .tpl-article { flex-grow: 1; padding: 40px 30px 30px 30px; }
-
-/* ИЗМЕНЕНИЕ: Уменьшаем вертикальный отступ (padding) с 20px до 12px */
 .standard-header-01 { background-color: #4db5d8; padding: 12px 30px; flex-shrink: 0; }
-
 .standard-header-01 > * { margin-top: 20px; }
 .standard-header-01 > *:first-child { margin-top: 0; }
 .standard-heading1-01 { color: white; display: block; text-align: center; font-size: 40px; font-weight: bold; white-space: nowrap; }
@@ -33,7 +30,16 @@ img { max-width: 100%; height: auto; display: block; }
 .standard-text { font-size: 14px; line-height: 1.5; }
 .standard-unordered-list-01 { list-style: none; padding-left: 0; margin-top: 20px; margin-bottom: 0; }
 .standard-unordered-list-item-01 { position: relative; padding-left: 1.2em; font-size: 14px; line-height: 1.5; margin-bottom: 8px; }
-.standard-unordered-list-item-01::before { content: '・'; position: absolute; left: 0; color: #7DCDF4; font-weight: bold; }
+
+/* ИЗМЕНЕНИЕ: Заменяем символ на его код */
+.standard-unordered-list-item-01::before { 
+    content: '\30FB'; /* Был '・' */
+    position: absolute; 
+    left: 0; 
+    color: #7DCDF4; 
+    font-weight: bold; 
+}
+
 .standard-footer-01 { 
     background-color: #4db5d8; 
     color: #fff; 
@@ -149,8 +155,9 @@ img { max-width: 100%; height: auto; display: block; }
     position: relative;
 }
 
+/* ИЗМЕНЕНИЕ: Заменяем символ на его код */
 .cute-list-item::before {
-    content: '・';
+    content: '\30FB'; /* Был '・' */
     position: absolute;
     left: 0;
 }

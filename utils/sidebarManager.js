@@ -24,7 +24,6 @@ function createStudentInfoPropertiesMenu(block, appState) {
         <div class="form-group checkbox-group">
             <label><input type="checkbox" id="select-all-student-info-prop"><span>すべて選択</span></label>
             <hr class="sidebar-divider">
-            <!-- ИЗМЕНЕНИЕ: Добавлен чекбокс "Имя" с атрибутами checked и disabled -->
             <label><input type="checkbox" class="student-info-option-prop" value="name" checked disabled><span>名前</span></label>
             <label><input type="checkbox" class="student-info-option-prop" value="affiliation"><span>所属</span></label>
             <label><input type="checkbox" class="student-info-option-prop" value="dob"><span>生年月日</span></label>
@@ -53,7 +52,6 @@ function createStudentInfoPropertiesMenu(block, appState) {
         addStudentInfoBlock(options, selectedStudents, block);
     });
 
-    // ИЗМЕНЕНИЕ: Исправлен баг с "Выбрать все"
     container.querySelector('#select-all-student-info-prop').addEventListener('change', (e) => {
         container.querySelectorAll('.student-info-option-prop:not(:disabled)').forEach(checkbox => {
             checkbox.checked = e.target.checked;
@@ -141,8 +139,10 @@ function createQualitativePropertiesMenu(block) {
 
 function createImagePropertiesMenu(block) {
     const container = document.createElement('div');
-    const imageDiv = block.querySelector('.image-container');
+    const contentWrapper = block.querySelector('.content-wrapper');
+    let imageDiv = block.querySelector('.image-container');
 
+    // --- Секция "Замена изображения" ---
     const replaceSection = document.createElement('div');
     replaceSection.className = 'form-group';
     replaceSection.innerHTML = `<h3>画像の差し替え</h3>`;
@@ -163,7 +163,12 @@ function createImagePropertiesMenu(block) {
             if (file) {
                 const reader = new FileReader();
                 reader.onload = event => {
-                    if (imageDiv) imageDiv.style.backgroundImage = `url(${event.target.result})`;
+                    if (!imageDiv) {
+                        imageDiv = document.createElement('div');
+                        imageDiv.className = 'image-container';
+                        contentWrapper.appendChild(imageDiv);
+                    }
+                    imageDiv.style.backgroundImage = `url(${event.target.result})`;
                 };
                 reader.readAsDataURL(file);
             }
@@ -172,12 +177,17 @@ function createImagePropertiesMenu(block) {
     });
     gridContainer.appendChild(uploadBtn);
 
-    getImageTemplates().forEach(template => {
+    getImageTemplates().filter(t => t.dataType === 'image').forEach(template => {
         const item = document.createElement('div');
         item.className = 'template-grid-item';
         item.style.backgroundImage = `url(${template.preview.value})`;
         item.addEventListener('click', () => {
-            if (imageDiv) imageDiv.style.backgroundImage = `url(${template.data.value})`;
+            if (!imageDiv) {
+                imageDiv = document.createElement('div');
+                imageDiv.className = 'image-container';
+                contentWrapper.appendChild(imageDiv);
+            }
+            imageDiv.style.backgroundImage = `url(${template.data.value})`;
         });
         gridContainer.appendChild(item);
     });
@@ -185,9 +195,46 @@ function createImagePropertiesMenu(block) {
     container.appendChild(replaceSection);
     container.appendChild(document.createElement('hr'));
 
+    // --- Секция для выбора цвета фона ---
+    const colorSection = document.createElement('div');
+    colorSection.className = 'form-group';
+    colorSection.innerHTML = `<h3>背景色</h3>`;
+    
+    const colorPalette = document.createElement('div');
+    colorPalette.className = 'template-selector';
+    
+    const colors = {
+        'none': 'transparent',
+        'yellow': '#fdf7d8',
+        'blue': '#e5f4f6',
+        'pink': '#fdf2f7'
+    };
+
+    for (const colorName in colors) {
+        const colorOption = document.createElement('div');
+        colorOption.className = 'theme-option';
+        colorOption.style.backgroundColor = colors[colorName];
+        if (colorName === 'none') {
+            colorOption.style.border = '1px dashed #ccc';
+            colorOption.title = '背景色なし';
+        } else {
+            colorOption.title = colorName;
+        }
+
+        colorOption.addEventListener('click', () => {
+            contentWrapper.style.backgroundColor = colors[colorName];
+        });
+        colorPalette.appendChild(colorOption);
+    }
+    
+    colorSection.appendChild(colorPalette);
+    container.appendChild(colorSection);
+    container.appendChild(document.createElement('hr'));
+
+    // --- Секция "Рамка" ---
     const borderSection = document.createElement('div');
     borderSection.className = 'form-group';
-    borderSection.innerHTML = `<h3>枠線</h3>`;
+    borderSection.innerHTML = `<h3>フォトフレーム</h3>`;
     const borderSelect = document.createElement('select');
     borderSelect.className = 'sidebar-input';
     const borders = {
@@ -208,21 +255,22 @@ function createImagePropertiesMenu(block) {
     container.appendChild(borderSection);
     container.appendChild(document.createElement('hr'));
 
+    // --- Секция "Описание" ---
     const descButton = document.createElement('button');
     descButton.className = 'sidebar-btn secondary';
-    descButton.textContent = block.querySelector('.image-description') ? 'Remove Description' : 'Add Description';
+    descButton.textContent = block.querySelector('.image-description') ? '説明を削除する' : '写真の説明する';
     descButton.addEventListener('click', () => {
         const existingDesc = block.querySelector('.image-description');
         if (existingDesc) {
             existingDesc.remove();
-            descButton.textContent = 'Add Description';
+            descButton.textContent = '写真の説明する';
         } else {
             const description = document.createElement('div');
             description.className = 'image-description';
             description.contentEditable = true;
-            description.textContent = 'Enter description...';
+            description.textContent = '説明を入力してください...';
             block.appendChild(description);
-            descButton.textContent = 'Remove Description';
+            descButton.textContent = '説明を削除する';
         }
     });
     container.appendChild(descButton);
@@ -314,35 +362,30 @@ export function initSidebarManager(appState) {
         }
     }
 
-   // НОВЫЙ, ИСПРАВЛЕННЫЙ КОД
-fullWidthBtn.addEventListener('click', () => {
-    if (appState.selectedBlock) {
-        const block = appState.selectedBlock;
-        // Сбрасываем инлайновые стили ширины и левой позиции
-        block.style.width = '';
-        block.style.left = ''; 
-        
-        block.classList.remove('half-width');
-        block.classList.add('full-width');
-        fullWidthBtn.classList.add('active');
-        halfWidthBtn.classList.remove('active');
-    }
-});
+    fullWidthBtn.addEventListener('click', () => {
+        if (appState.selectedBlock) {
+            const block = appState.selectedBlock;
+            block.style.width = '';
+            block.style.left = ''; 
+            
+            block.classList.remove('half-width');
+            block.classList.add('full-width');
+            fullWidthBtn.classList.add('active');
+            halfWidthBtn.classList.remove('active');
+        }
+    });
 
-halfWidthBtn.addEventListener('click', () => {
-    if (appState.selectedBlock) {
-        const block = appState.selectedBlock;
-        // Сбрасываем инлайновый стиль ширины, чтобы класс .half-width мог работать
-        block.style.width = '';
-        
-        // Важно: НЕ сбрасываем left, так как блок половинной ширины должен быть перетаскиваемым
-        
-        block.classList.remove('full-width');
-        block.classList.add('half-width');
-        halfWidthBtn.classList.add('active');
-        fullWidthBtn.classList.remove('active');
-    }
-});
+    halfWidthBtn.addEventListener('click', () => {
+        if (appState.selectedBlock) {
+            const block = appState.selectedBlock;
+            block.style.width = '';
+            
+            block.classList.remove('full-width');
+            block.classList.add('half-width');
+            halfWidthBtn.classList.add('active');
+            fullWidthBtn.classList.remove('active');
+        }
+    });
 
     backToMainMenuBtn.addEventListener('click', () => {
         document.dispatchEvent(new CustomEvent('deselectAllBlocks'));
