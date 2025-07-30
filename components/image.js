@@ -19,6 +19,14 @@ export function getImageTemplates() {
             data: { type: 'color', value: '#e5f4f6' },
             preview: { type: 'color', value: '#e5f4f6' }
         },
+        // --- ИЗМЕНЕНИЕ ЗДЕСЬ: Добавлен новый синий цвет ---
+        {
+            name: '背景色 (水色)',
+            dataType: 'color-background',
+            data: { type: 'color', value: '#dff1fa' },
+            preview: { type: 'color', value: '#dff1fa' }
+        },
+        // ----------------------------------------------------
         {
             name: '背景色 (ピンク)',
             dataType: 'color-background',
@@ -93,7 +101,6 @@ export function populateImageTemplates(container) {
 
     // Сначала картинки
     imageTemplates.forEach(template => {
-        // ИЗМЕНЕНИЕ: Находим правильный индекс в оригинальном массиве
         const originalIndex = templates.findIndex(t => t === template);
         const item = createTemplateItem(template, originalIndex);
         gridContainer.appendChild(item);
@@ -107,7 +114,6 @@ export function populateImageTemplates(container) {
 
     // В конце цветные блоки
     colorTemplates.forEach(template => {
-        // ИЗМЕНЕНИЕ: Находим правильный индекс в оригинальном массиве
         const originalIndex = templates.findIndex(t => t === template);
         const item = createTemplateItem(template, originalIndex);
         gridContainer.appendChild(item);
@@ -120,13 +126,13 @@ export function populateImageTemplates(container) {
         if (!targetItem) return;
 
         if (targetItem.id === 'add-photo-btn') {
-            addImageBlock({ type: 'upload' });
+            // This logic is now handled by the main editor event listener
             return;
         }
 
         const templateIndex = targetItem.dataset.templateIndex;
         if (templateIndex) {
-            const template = templates[templateIndex]; // Теперь индекс всегда правильный
+            const template = templates[templateIndex];
             if (template) {
                 document.dispatchEvent(new CustomEvent('addBlock', { 
                     detail: { 
@@ -160,32 +166,7 @@ function createTemplateItem(template, index) {
  */
 export function addImageBlock(data) {
     if (data.type === 'upload') {
-        const fileInput = document.createElement('input');
-        fileInput.type = 'file';
-        fileInput.accept = 'image/*';
-        fileInput.style.display = 'none';
-        
-        fileInput.addEventListener('change', (e) => {
-            const file = e.target.files[0];
-            if (file) {
-                const reader = new FileReader();
-                reader.onload = (event) => {
-                    const newImageData = { type: 'url', value: event.target.result, dataType: 'image' };
-                    document.dispatchEvent(new CustomEvent('addBlock', { 
-                        detail: { 
-                            createFn: addImageBlock, 
-                            data: newImageData 
-                        } 
-                    }));
-                };
-                reader.readAsDataURL(file);
-            }
-            fileInput.remove();
-        });
-        
-        document.body.appendChild(fileInput);
-        fileInput.click();
-        
+        // This case is handled by initImageUpload in editor.js
         return null;
     }
 
@@ -211,6 +192,33 @@ export function addImageBlock(data) {
     return block;
 }
 
-export function initImageUpload() {
-    // Logic is now handled within addImageBlock and populateImageTemplates.
+export function initImageUpload(addBlockCallback) {
+    const container = document.getElementById('image-templates-container');
+    if (container) {
+        container.addEventListener('dblclick', (e) => {
+            const targetItem = e.target.closest('#add-photo-btn');
+            if (!targetItem) return;
+
+            const fileInput = document.createElement('input');
+            fileInput.type = 'file';
+            fileInput.accept = 'image/*';
+            fileInput.style.display = 'none';
+            
+            fileInput.addEventListener('change', (event) => {
+                const file = event.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = (loadEvent) => {
+                        const newImageData = { type: 'url', value: loadEvent.target.result, dataType: 'image' };
+                        addBlockCallback(addImageBlock, newImageData);
+                    };
+                    reader.readAsDataURL(file);
+                }
+                fileInput.remove();
+            });
+            
+            document.body.appendChild(fileInput);
+            fileInput.click();
+        });
+    }
 }

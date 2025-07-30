@@ -32,7 +32,6 @@ document.addEventListener('DOMContentLoaded', () => {
     populateTemplateAccordions();
     initializeEventListeners();
 
-    // ИЗМЕНЕНИЕ: Новая функция для обновления счетчиков
     function updateSidebarCounters() {
         const counters = document.querySelectorAll('.block-counter');
         counters.forEach(counter => {
@@ -55,8 +54,16 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function addBlockToCanvas(createBlockFunction, data, { position, size } = {}) {
+        // --- НАЧАЛО ИЗМЕНЕНИЙ: Указываем правильные границы ---
+
+        // Эта строка находит правильный контейнер для размещения блока:
+        // <article> для шаблонов, или <canvas> для пустого листа.
         const blockContainer = canvas.querySelector('.tpl-article') || canvas;
-        const boundaryContainer = canvas;
+        
+        // ИСПРАВЛЕНИЕ: Контейнер для границ должен быть ТЕМ ЖЕ САМЫМ контейнером.
+        const boundaryContainer = blockContainer; // Раньше здесь было `canvas`
+
+        // --- КОНЕЦ ИЗМЕНЕНИЙ ---
 
         const students = data.selectedStudents || null;
         const blockData = data.options || data;
@@ -90,7 +97,6 @@ document.addEventListener('DOMContentLoaded', () => {
         };
         makeInteractive(block, boundaryContainer, onSelect, onDeselect);
 
-        // ИЗМЕНЕНИЕ: Вызываем обновление счетчиков после добавления блока
         updateSidebarCounters();
     }
 
@@ -209,7 +215,6 @@ document.addEventListener('DOMContentLoaded', () => {
                     e.preventDefault();
                     selectedBlock.remove();
                     deselectAllBlocks();
-                    // ИЗМЕНЕНИЕ: Вызываем обновление счетчиков после удаления блока
                     updateSidebarCounters();
                 }
             }
@@ -227,7 +232,6 @@ document.addEventListener('DOMContentLoaded', () => {
             deselectAllBlocks();
         });
 
-        // ИЗМЕНЕНИЕ: Слушаем событие от кнопки удаления "×"
         document.addEventListener('blockCountChanged', () => {
             updateSidebarCounters();
         });

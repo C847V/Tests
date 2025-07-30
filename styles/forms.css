@@ -254,7 +254,7 @@ input:checked + span::before {
     background-color: #eaf6ff;
 }
 
-/* Стили для нового блока выбора шаблонов */
+/* --- ИЗМЕНЕНИЕ: ОБНОВЛЕННЫЕ СТИЛИ ДЛЯ ВЫБОРА ШАБЛОНОВ --- */
 .template-choice-wrapper {
     display: flex;
     align-items: center;
@@ -267,23 +267,35 @@ input:checked + span::before {
 }
 
 .page-template-btn {
-    padding: 8px 16px;
+    width: 80px;
+    height: 80px;
+    /* Задаем рамку одинаковой толщины, но разного цвета, чтобы избежать "прыжка" */
     border: 2px solid #ccc;
-    border-radius: 6px;
+    border-radius: 8px;
     background-color: #fff;
     cursor: pointer;
     font-weight: 500;
     font-size: 14px;
-    transition: all 0.2s;
+    color: #333;
+    /* Добавляем плавный переход для всех анимируемых свойств */
+    transition: all 0.2s ease;
+    
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    line-height: 1.2;
+    padding: 5px;
 }
 
 .page-template-btn:hover {
-    border-color: #aaa;
+    border-color: #888;
     background-color: #f7f7f7;
 }
 
 .page-template-btn.active {
     border-color: var(--primary-color);
-    box-shadow: 0 0 0 2px var(--primary-color);
     color: var(--primary-color);
+    /* padding больше не нужно менять */
 }

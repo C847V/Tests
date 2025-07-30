@@ -3,7 +3,7 @@
     "name": "キュート",
     "structure": {
       "root_start": "<div id=\"cute-filled\">",
-      "header": "<header class=\"cute-header\"><div class=\"cute-date\">令和7年7月23日</div><img src='assets/templates_img/cute-clip.png' class='cute-binder-clip' alt='Binder Clip'><div class=\"cute-title-box\"><h1 class=\"cute-title\" contenteditable=\"true\">くもん学習だより</h1></div><p class=\"cute-subtitle\" contenteditable=\"true\">学習療法センターは、このような主催団体と契約を結んで、教材やノウハウなどのプログラムを提供しています。</p></header>",
+      "header": "<header class=\"cute-header\"><div class=\"cute-header-top\"><div class=\"cute-date\" contenteditable=\"true\">令和7年7月23日</div><div class=\"cute-learner-name-01\" contenteditable=\"true\">山田 太郎さん</div></div><img src='assets/templates_img/cute-clip.png' class='cute-binder-clip' alt='Binder Clip'><div class=\"cute-title-box\"><h1 class=\"cute-title\" contenteditable=\"true\">くもん学習だより</h1></div><p class=\"cute-subtitle\" contenteditable=\"true\">学習療法センターは、このような主催団体と契約を結んで、教材やノウハウなどのプログラムを提供しています。</p></header>",
       "root_end": "</div>"
     },
     "blocks": [

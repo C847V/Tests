@@ -34,12 +34,8 @@ async function applyPageTemplate(templateInfo, canvas) {
         canvas.innerHTML = '';
         canvas.classList.add('template-mode');
 
-        // --- НАЧАЛО ИЗМЕНЕНИЙ: ГИБКАЯ ЛОГИКА СБОРКИ ---
-
-        // Проверяем, есть ли у шаблона кастомная структура с root_start
+        // Гибкая логика сборки шаблона
         if (templateData.structure.root_start) {
-            // --- ПУТЬ ДЛЯ СЛОЖНЫХ ШАБЛОНОВ (как "positive") ---
-            // Собираем HTML из частей, включая декорации из root_start
             const templateHTML = `
                 ${templateData.structure.root_start}
                     ${templateData.structure.header || ''}
@@ -49,13 +45,9 @@ async function applyPageTemplate(templateInfo, canvas) {
             `;
             const templateFragment = document.createRange().createContextualFragment(templateHTML);
             canvas.appendChild(templateFragment);
-
         } else {
-            // --- ПУТЬ ДЛЯ ПРОСТЫХ ШАБЛОНОВ (как "standard" и "cute") ---
-            // Программно создаем корневой div, чтобы Flexbox всегда работал
             const templateRoot = document.createElement('div');
             templateRoot.id = templateInfo.id;
-
             const parser = new DOMParser();
 
             if (templateData.structure.header) {
@@ -75,10 +67,8 @@ async function applyPageTemplate(templateInfo, canvas) {
             
             canvas.appendChild(templateRoot);
         }
-
-        // --- КОНЕЦ ИЗМЕНЕНИЙ ---
         
-        // Добавляем редактируемые блоки (этот код остается без изменений)
+        // Добавляем редактируемые блоки
         if (templateData.blocks) {
             templateData.blocks.forEach(blockInfo => {
                 const createFn = blockCreationMap[blockInfo.type];
@@ -107,7 +97,27 @@ export async function initPageTemplateSelector() {
     const canvas = document.getElementById('canvas');
     
     try {
-        // Загружаем "индексный" файл
+        // --- НАЧАЛО ИЗМЕНЕНИЙ: ЛОГИКА ВЫБОРА ШАБЛОНА ---
+
+        // 1. Создаем кнопку для пустого листа
+        const blankButton = document.createElement('button');
+        blankButton.className = 'page-template-btn active'; // Активна по умолчанию
+        blankButton.textContent = '白紙';
+        
+        blankButton.addEventListener('click', () => {
+            // Убираем .active со всех кнопок
+            pageTemplatesContainer.querySelectorAll('.page-template-btn').forEach(btn => btn.classList.remove('active'));
+            // Делаем активной текущую кнопку
+            blankButton.classList.add('active');
+            
+            // Очищаем холст и возвращаем его в исходное состояние
+            canvas.innerHTML = '';
+            canvas.classList.remove('template-mode');
+        });
+        
+        pageTemplatesContainer.appendChild(blankButton);
+
+        // 2. Загружаем и создаем кнопки для остальных шаблонов
         const response = await fetch('templates.json');
         if (!response.ok) throw new Error('Failed to load template index.');
         const templateIndex = await response.json();
@@ -117,12 +127,22 @@ export async function initPageTemplateSelector() {
                 const button = document.createElement('button');
                 button.className = 'page-template-btn';
                 button.textContent = templateInfo.name;
+                
                 button.addEventListener('click', () => {
+                    // Убираем .active со всех кнопок
+                    pageTemplatesContainer.querySelectorAll('.page-template-btn').forEach(btn => btn.classList.remove('active'));
+                    // Делаем активной текущую кнопку
+                    button.classList.add('active');
+                    
+                    // Применяем выбранный шаблон
                     applyPageTemplate(templateInfo, canvas);
                 });
                 pageTemplatesContainer.appendChild(button);
             });
         }
+
+        // --- КОНЕЦ ИЗМЕНЕНИЙ ---
+
     } catch (error) {
         console.error("Could not initialize page template selector:", error);
     }

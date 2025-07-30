@@ -2,7 +2,7 @@
   "standard-filled": {
     "name": "標準",
     "structure": {
-      "header": "<header class=\"standard-header-01\"><div class=\"standard-date-badge-01\" contenteditable=\"true\">令和7年7月23日</div><div class=\"standard-heading1-wrap-01\"><h1 class=\"standard-heading1-01\" contenteditable=\"true\">くもんの学習通信だより</h1></div><p class=\"standard-subtitle-01\" contenteditable=\"true\">学習療法とは、音読と計算を中心とする教材を用いた学習を、学習者と支援者が、コミュニケーションを取りながら行うことにより、学習者の認知機能やコミュニケーション機能、身辺自立機能などの前頭前野機能の維持・改善を図るものである。</p></header>",
+      "header": "<header class=\"standard-header-01\"><div class=\"standard-header-top\"><div class=\"standard-date-badge-01\" contenteditable=\"true\">令和7年7月23日</div><div class=\"standard-learner-name-01\" contenteditable=\"true\">山田 太郎さん</div></div><div class=\"standard-heading1-wrap-01\"><h1 class=\"standard-heading1-01\" contenteditable=\"true\">くもんの学習通信だより</h1></div><p class=\"standard-subtitle-01\" contenteditable=\"true\">学習療法とは、音読と計算を中心とする教材を用いた学習を、学習者と支援者が、コミュニケーションを取りながら行うことにより、学習者の認知機能やコミュニケーション機能、身辺自立機能などの前頭前野機能の維持・改善を図るものである。</p></header>",
       "footer": "<footer class=\"standard-footer-01\"></footer>"
     },
     "blocks": [
