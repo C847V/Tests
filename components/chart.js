@@ -1,39 +1,49 @@
 // /components/chart.js
 
 /**
- * Creates or updates a chart block element based on selected options.
- * @param {string[]} options - An array of selected option names from the sidebar form.
+ * Creates or updates a block with chart information.
+ * This function is designed to preserve the block's interactive elements (delete, resize).
+ * @param {Array<string>} options - An array of selected chart/table names.
  * @param {HTMLElement|null} existingBlock - Optional. The block to update.
  * @returns {HTMLElement} The created or updated block element.
  */
 export function addChartBlock(options, existingBlock = null) {
     const block = existingBlock || document.createElement('div');
+    
+    // 1. Настраиваем ОСНОВНОЙ блок, только если он новый
     if (!existingBlock) {
         block.className = 'content-block';
         block.dataset.type = 'chart';
-        block.style.height = '300px';
-        block.style.width = '400px';
+        // КЛЮЧЕВОЕ ИЗМЕНЕНИЕ: Высота блока будет автоматической
+        block.style.height = 'auto';
     }
 
-    block.innerHTML = ''; // Очищаем старое содержимое
+    // 2. Находим или создаем .content-wrapper. Мы будем работать ТОЛЬКО с ним.
+    let contentWrapper = block.querySelector('.content-wrapper');
+    if (!contentWrapper) {
+        contentWrapper = document.createElement('div');
+        contentWrapper.className = 'content-wrapper';
+        block.appendChild(contentWrapper);
+    }
 
-    const contentWrapper = document.createElement('div');
-    contentWrapper.className = 'content-wrapper';
-    contentWrapper.style.padding = '0';
+    // 3. Очищаем ТОЛЬКО внутреннее содержимое, сохраняя кнопки и маркеры
+    contentWrapper.innerHTML = '';
+    contentWrapper.style.padding = '10px'; // Возвращаем стандартный отступ
 
-    const imageDiv = document.createElement('div');
-    imageDiv.className = 'image-container';
-    
-    if (options.includes('FAB(グラフ)')) {
-        imageDiv.style.backgroundImage = `url(https://i.imgur.com/2k9v3Sg.png)`;
-    } else if (options.includes('MMSE(グラフ)')) {
-        imageDiv.style.backgroundImage = `url(https://i.imgur.com/B4J4d2H.png)`;
+    // 4. Генерируем новое содержимое на основе опций
+    if (options && options.length > 0) {
+        options.forEach(optionText => {
+            const chartElement = document.createElement('div');
+            chartElement.style.padding = '10px';
+            chartElement.style.border = '1px solid #eee';
+            chartElement.style.marginBottom = '10px';
+            chartElement.textContent = `Здесь будет отображаться: ${optionText}`;
+            contentWrapper.appendChild(chartElement);
+        });
     } else {
-        imageDiv.style.backgroundImage = `url(https://via.placeholder.com/400x300/cccccc/969696.png?text=Generated+Chart)`;
+        contentWrapper.innerHTML = '<p>Графики не выбраны. Выберите опции на панели.</p>';
     }
     
-    contentWrapper.appendChild(imageDiv);
-    block.appendChild(contentWrapper);
-    
+    // 5. Возвращаем блок
     return block;
 }

@@ -37,7 +37,79 @@
     font-weight: 600;
     color: #333;
 }
+/* --- НАЧАЛО ОБНОВЛЕННЫХ СТИЛЕЙ ДЛЯ СПИСКА СТУДЕНТОВ --- */
+.selected-students-container {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-color);
+}
 
+.selected-students-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.empty-student-list-message {
+    font-size: 14px;
+    color: #777;
+    text-align: center;
+    padding: 20px 0;
+    background-color: #f9f9f9;
+    border-radius: 4px;
+}
+
+.selected-students-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.selected-student-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #fff;
+    padding: 10px 12px;
+    border-radius: 6px;
+    border: 1px solid #eee;
+    font-size: 14px;
+    color: #333;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    animation: fadeIn 0.3s ease forwards;
+}
+
+.selected-student-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+}
+
+.remove-student-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 22px;
+    color: #b0b0b0;
+    padding: 0 5px;
+    line-height: 1;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.remove-student-btn:hover {
+    color: #e74c3c;
+    transform: scale(1.2);
+}
+/* --- КОНЕЦ ОБНОВЛЕННЫХ СТИЛЕЙ --- */
 .selected-students-info {
     margin-top: 15px;
     font-size: 14px;

@@ -2,9 +2,7 @@
 
 import { studentsDB } from '../database/students.js';
 
-// *** УДАЛЕНО: Локальное состояние `let selectedStudentIds = [];` ***
-
-// Получаем ссылки на все элементы модального окна
+// Получаем ссылки на все элементы
 const openModalBtn = document.getElementById('open-student-modal-btn');
 const studentModal = document.getElementById('student-modal');
 const studentTableBody = document.querySelector('#student-table tbody');
@@ -15,6 +13,7 @@ const selectedCountSpan = document.getElementById('selected-count');
 const selectAllStudentsModalCheckbox = document.getElementById('select-all-students-modal');
 const studentSelectionWarning = document.getElementById('student-selection-warning');
 const nextToStep2Btn = document.getElementById('next-to-step2-btn');
+const selectedStudentsContainer = document.getElementById('selected-students-container');
 
 function syncSelectAllModalCheckbox() {
     const allCheckboxes = [...studentTableBody.querySelectorAll('input[type="checkbox"]')];
@@ -22,12 +21,10 @@ function syncSelectAllModalCheckbox() {
     selectAllStudentsModalCheckbox.checked = allCheckboxes.length > 0 && allChecked;
 }
 
-// *** ИЗМЕНЕНИЕ: Функция теперь принимает appState для чтения текущего выбора ***
 function populateStudentTable(students, appState) {
     studentTableBody.innerHTML = '';
     students.forEach(student => {
         const row = document.createElement('tr');
-        // *** ИЗМЕНЕНИЕ: Проверяем наличие ID в appState.selectedStudentIds ***
         const isChecked = appState.selectedStudentIds.includes(student.id) ? 'checked' : '';
         row.innerHTML = `
             <td>
@@ -50,12 +47,51 @@ function checkStudentSelectionCount() {
     studentSelectionWarning.style.display = selectedCount > 1 ? 'block' : 'none';
 }
 
-/**
- * Инициализирует всю логику модального окна выбора студентов.
- * @param {object} appState - Центральный объект состояния приложения.
- */
-// *** ИЗМЕНЕНИЕ: Функция принимает appState и больше ничего не возвращает ***
+// --- НАЧАЛО ОБНОВЛЕННОЙ ФУНКЦИИ: Улучшенное отображение списка ---
+function updateSelectedStudentsDisplay(appState) {
+    selectedStudentsContainer.innerHTML = ''; // Очищаем контейнер
+    
+    if (appState.selectedStudentIds.length === 0) {
+        // Если никто не выбран, показываем сообщение
+        selectedStudentsContainer.innerHTML = `
+            <p class="empty-student-list-message">まだ学習者が選択されていません</p>
+        `;
+    } else {
+        // Если кто-то выбран, создаем заголовок и список
+        const title = document.createElement('h4');
+        title.className = 'selected-students-title';
+        title.textContent = '選択中の学習者';
+        
+        const list = document.createElement('ul');
+        list.className = 'selected-students-list';
+
+        appState.selectedStudentIds.forEach(studentId => {
+            const student = studentsDB.find(s => s.id === studentId);
+            if (student) {
+                const studentItem = document.createElement('li');
+                studentItem.className = 'selected-student-item';
+                studentItem.innerHTML = `
+                    <span>${student.name}</span>
+                    <button class="remove-student-btn" data-id="${student.id}" title="${student.name}さんを削除">×</button>
+                `;
+                list.appendChild(studentItem);
+            }
+        });
+        
+        selectedStudentsContainer.appendChild(title);
+        selectedStudentsContainer.appendChild(list);
+    }
+
+    // Обновляем счетчик и состояние кнопки "Далее"
+    selectedCountSpan.textContent = appState.selectedStudentIds.length;
+    nextToStep2Btn.disabled = appState.selectedStudentIds.length === 0;
+}
+// --- КОНЕЦ ОБНОВЛЕННОЙ ФУНКЦИИ ---
+
 export function initModalManager(appState) {
+    // Инициализируем отображение при первой загрузке
+    updateSelectedStudentsDisplay(appState);
+
     openModalBtn.addEventListener('click', () => {
         populateStudentTable(studentsDB, appState);
         studentModal.classList.add('visible');
@@ -68,11 +104,9 @@ export function initModalManager(appState) {
 
     saveBtn.addEventListener('click', () => {
         const checkedBoxes = studentTableBody.querySelectorAll('input[type="checkbox"]:checked');
-        // *** ИЗМЕНЕНИЕ: Обновляем ID студентов напрямую в appState ***
         appState.selectedStudentIds = Array.from(checkedBoxes).map(box => parseInt(box.dataset.id));
         
-        selectedCountSpan.textContent = appState.selectedStudentIds.length;
-        nextToStep2Btn.disabled = appState.selectedStudentIds.length === 0;
+        updateSelectedStudentsDisplay(appState);
         
         studentModal.classList.remove('visible');
     });
@@ -100,5 +134,11 @@ export function initModalManager(appState) {
         }
     });
 
-    // *** УДАЛЕНО: `return () => selectedStudentIds;` ***
+    selectedStudentsContainer.addEventListener('click', (e) => {
+        if (e.target.classList.contains('remove-student-btn')) {
+            const studentIdToRemove = parseInt(e.target.dataset.id);
+            appState.selectedStudentIds = appState.selectedStudentIds.filter(id => id !== studentIdToRemove);
+            updateSelectedStudentsDisplay(appState);
+        }
+    });
 }

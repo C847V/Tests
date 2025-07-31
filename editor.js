@@ -8,6 +8,9 @@ import { addQualitativeInfoBlock } from './components/qualitativeInfo.js';
 import { addChartBlock } from './components/chart.js';
 import { initPageTemplateSelector } from './components/template.js'; 
 import { initExportManager } from './utils/export.js';
+// --- ИЗМЕНЕНИЕ ЗДЕСЬ: Импортируем новую функцию ---
+import { initJsonExport } from './utils/jsonExport.js';
+// -------------------------------------------------
 import { makeInteractive, deselectAllBlocks } from './utils/interactions.js';
 import { initStepManager } from './utils/stepManager.js';
 import { initModalManager } from './utils/modalManager.js';
@@ -27,6 +30,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const updateSidebarView = initSidebarManager(appState);
     initPageTemplateSelector();
     initExportManager();
+    // --- ИЗМЕНЕНИЕ ЗДЕСЬ: Инициализируем экспорт в JSON ---
+    initJsonExport();
+    // ----------------------------------------------------
     initImageUpload(addBlockToCanvas);
     
     populateTemplateAccordions();
@@ -54,16 +60,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function addBlockToCanvas(createBlockFunction, data, { position, size } = {}) {
-        // --- НАЧАЛО ИЗМЕНЕНИЙ: Указываем правильные границы ---
-
-        // Эта строка находит правильный контейнер для размещения блока:
-        // <article> для шаблонов, или <canvas> для пустого листа.
         const blockContainer = canvas.querySelector('.tpl-article') || canvas;
-        
-        // ИСПРАВЛЕНИЕ: Контейнер для границ должен быть ТЕМ ЖЕ САМЫМ контейнером.
-        const boundaryContainer = blockContainer; // Раньше здесь было `canvas`
-
-        // --- КОНЕЦ ИЗМЕНЕНИЙ ---
+        const boundaryContainer = blockContainer;
 
         const students = data.selectedStudents || null;
         const blockData = data.options || data;

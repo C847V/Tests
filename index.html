@@ -48,6 +48,9 @@
                         <p>選択中の学習者: <span id="selected-count">0</span>名</p>
                     </div>
                 </div>
+                <div id="selected-students-container" class="selected-students-container">
+                    <!-- Сюда JavaScript будет добавлять имена -->
+                </div>
                 <div class="sidebar-section navigation-section single-right">
                     <button class="sidebar-btn" id="next-to-step2-btn" disabled>次へ</button>
                 </div>
@@ -102,7 +105,7 @@
                         <div class="content-group">
                             <div class="sidebar-item group-header">
                                 <img src="assets/icons/ri_numbers-line.svg" class="icon" alt="Qualitative Info Icon">
-                                <span>定性情報を追加 <span class="block-counter" data-type="qualitative-info"></span></span>
+                                <span>定性情報を追加する <span class="block-counter" data-type="qualitative-info"></span></span>
                             </div>
                             <div class="template-list">
                                 <div class="template-list-inner">
@@ -160,7 +163,7 @@
                         <div class="content-group">
                             <div class="sidebar-item group-header">
                                 <img src="assets/icons/text.svg" class="icon" alt="Text Icon">
-                                <span>テキスト <span class="block-counter" data-type="text"></span></span>
+                                <span>テキストを追加する <span class="block-counter" data-type="text"></span></span>
                             </div>
                             <div class="template-list">
                                 <div class="template-list-inner" id="text-templates-container"></div>
@@ -171,7 +174,7 @@
                         <div class="content-group">
                             <div class="sidebar-item group-header">
                                 <img src="assets/icons/ic_outline-photo.svg" class="icon" alt="Image Icon">
-                                <span>画像 <span class="block-counter" data-type="image"></span></span>
+                                <span>画像を追加する <span class="block-counter" data-type="image"></span></span>
                             </div>
                             <div class="template-list">
                                 <div class="template-list-inner" id="image-templates-container"></div>
@@ -203,16 +206,16 @@
 
             <div id="step4-panel" class="sidebar-panel">
                 <div class="sidebar-section">
-                    <h3>ステップ 4: エクスポート</h3>
+                    <h3>ステップ 4: 保存 </h3>
                     <p>希望の形式でドキュメントを保存します。</p>
-                    <button class="sidebar-btn" id="export-png">PNGとしてエクスポート</button>
-                    <button class="sidebar-btn" id="export-pdf">PDFとしてエクスポート</button>
-                    <button class="sidebar-btn" id="export-excel">Excelとしてエクスポート (CSV)</button>
-                    <button class="sidebar-btn" id="export-word">Wordとしてエクスポート</button>
+                    <button class="sidebar-btn" id="export-png">PNGとして保存する</button>
+                    <button class="sidebar-btn" id="export-pdf">PDFとして保存する</button>
+                    <button class="sidebar-btn" id="export-word">Wordとして保存する</button>
+        <button class="sidebar-btn" id="export-json">テンプレート (JSON)として保存する</button>
                 </div>
                 <div class="sidebar-section navigation-section single-left">
                    <button class="sidebar-btn secondary" id="back-to-step3-btn">戻る
-                  <br> <small>(コンテンツ編集)</small></button>
+                  <!-- <br> <small>(コンテンツ編集)</small></button> -->
                 </div>
             </div>
         </aside>

@@ -2,7 +2,9 @@
 
 import { getTextTemplates } from '../components/text.js';
 import { getImageTemplates } from '../components/image.js';
+// --- ИЗМЕНЕНИЕ ЗДЕСЬ: Импортируем новую функцию ---
 import { addChartBlock } from '../components/chart.js';
+// -------------------------------------------------
 import { addQualitativeInfoBlock } from '../components/qualitativeInfo.js';
 import { addStudentInfoBlock } from '../components/studentInfo.js';
 import { studentsDB } from '../database/students.js';
@@ -92,6 +94,7 @@ function createChartPropertiesMenu(block) {
         container.querySelectorAll('input[type="checkbox"]:checked').forEach(checkbox => {
             selectedOptions.push(checkbox.parentElement.textContent.trim());
         });
+        // Вызываем нашу новую, "умную" функцию обновления
         addChartBlock(selectedOptions, block);
     });
 

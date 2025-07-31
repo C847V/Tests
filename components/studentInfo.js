@@ -3,55 +3,62 @@
 /**
  * Creates or updates a block with student information.
  * @param {object} options - Contains which fields to display.
- * @param {Array} selectedStudents - Array of student objects from the database.
+ * @param {Array<object>} selectedStudents - The student data to display.
  * @param {HTMLElement|null} existingBlock - Optional. The block to update.
- * @returns {HTMLElement} The created block element.
+ * @returns {HTMLElement} The created or updated block element.
  */
 export function addStudentInfoBlock(options, selectedStudents, existingBlock = null) {
     const block = existingBlock || document.createElement('div');
+
     if (!existingBlock) {
         block.className = 'content-block';
         block.dataset.type = 'student-info';
+        block.style.height = 'auto'; // Высота будет автоматической
     }
 
-    // Очищаем старое содержимое
-    block.innerHTML = '';
+    let contentWrapper = block.querySelector('.content-wrapper');
+    if (!contentWrapper) {
+        contentWrapper = document.createElement('div');
+        contentWrapper.className = 'content-wrapper';
+        block.appendChild(contentWrapper);
+    }
 
-    const contentWrapper = document.createElement('div');
-    contentWrapper.className = 'content-wrapper';
+    // Очищаем только внутреннее содержимое
+    contentWrapper.innerHTML = '';
+    contentWrapper.style.padding = '0'; // Убираем стандартный padding
 
-    const studentList = document.createElement('ul');
-    studentList.className = 'student-info-list';
+    if (!selectedStudents || selectedStudents.length === 0) {
+        contentWrapper.innerHTML = '<p class="student-info-empty">学習者が選択されていません。</p>';
+        return block;
+    }
+
+    // Создаем контейнер для всех студентов
+    const allStudentsContainer = document.createElement('div');
+    allStudentsContainer.className = 'student-info-list';
 
     selectedStudents.forEach(student => {
-        const studentCard = document.createElement('li');
-        studentCard.className = 'student-info-card';
+        const studentContainer = document.createElement('div');
+        studentContainer.className = 'student-info-item';
 
-        // Имя студента всегда отображается здесь
-        let cardHtml = `<strong>${student.name} (${student.name_en || ''})</strong>`;
-        
-        const detailsContainer = document.createElement('div');
-        detailsContainer.className = 'student-details';
+        let detailsHtml = '';
+        if (options.showAffiliation) detailsHtml += `<div><strong>所属:</strong> ${student.affiliation || ''}</div>`;
+        if (options.showDob) detailsHtml += `<div><strong>生年月日:</strong> ${student.dob || ''}</div>`;
+        if (options.showAge) detailsHtml += `<div><strong>年齢:</strong> ${student.age || ''}</div>`;
+        if (options.showStartDate) detailsHtml += `<div><strong>学習開始日:</strong> ${student.startDate || ''}</div>`;
+        if (options.showCareLevel) detailsHtml += `<div><strong>介護度:</strong> ${student.careLevel || ''}</div>`;
+        if (options.showDiagnosis) detailsHtml += `<div><strong>学習診断の情報:</strong> ${student.diagnosis || ''}</div>`;
 
-        const info = [];
-        // ИЗМЕНЕНИЕ: Эта строка удалена, так как имя теперь всегда включено и отображается выше.
-        // if (options.showName) info.push(`<span><strong>名前:</strong> ${student.name}</span>`);
-        if (options.showAffiliation) info.push(`<span><strong>所属:</strong> ${student.affiliation}</span>`);
-        if (options.showDob) info.push(`<span><strong>生年月日:</strong> ${student.dob}</span>`);
-        if (options.showAge) info.push(`<span><strong>年齢:</strong> ${student.age}</span>`);
-        if (options.showStartDate) info.push(`<span><strong>学習開始日:</strong> ${student.startDate || 'N/A'}</span>`);
-        if (options.showCareLevel) info.push(`<span><strong>介護度:</strong> ${student.careLevel || 'N/A'}</span>`);
-        if (options.showDiagnosis) info.push(`<span><strong>学習診断:</strong> ${student.diagnosis || 'N/A'}</span>`);
-        
-        detailsContainer.innerHTML = info.join('');
-        
-        studentCard.innerHTML = cardHtml;
-        studentCard.appendChild(detailsContainer);
-        studentList.appendChild(studentCard);
+        studentContainer.innerHTML = `
+            <div class="student-info-header">
+                <div class="student-info-name">${student.name}</div>
+            </div>
+            <div class="student-info-body">
+                ${detailsHtml}
+            </div>
+        `;
+        allStudentsContainer.appendChild(studentContainer);
     });
 
-    contentWrapper.appendChild(studentList);
-    block.appendChild(contentWrapper);
-    
+    contentWrapper.appendChild(allStudentsContainer);
     return block;
 }

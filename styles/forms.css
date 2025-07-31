@@ -264,12 +264,13 @@ input:checked + span::before {
 .page-template-selector {
     display: flex;
     gap: 10px;
+    /* ИЗМЕНЕНИЕ ЗДЕСЬ: Разрешаем перенос на новую строку */
+    flex-wrap: wrap;
 }
 
 .page-template-btn {
     width: 80px;
     height: 80px;
-    /* Задаем рамку одинаковой толщины, но разного цвета, чтобы избежать "прыжка" */
     border: 2px solid #ccc;
     border-radius: 8px;
     background-color: #fff;
@@ -277,7 +278,6 @@ input:checked + span::before {
     font-weight: 500;
     font-size: 14px;
     color: #333;
-    /* Добавляем плавный переход для всех анимируемых свойств */
     transition: all 0.2s ease;
     
     display: flex;
@@ -297,5 +297,4 @@ input:checked + span::before {
 .page-template-btn.active {
     border-color: var(--primary-color);
     color: var(--primary-color);
-    /* padding больше не нужно менять */
 }

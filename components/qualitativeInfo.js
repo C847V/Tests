@@ -8,43 +8,55 @@
  */
 export function addQualitativeInfoBlock(options, existingBlock = null) {
     const block = existingBlock || document.createElement('div');
+    
     if (!existingBlock) {
         block.className = 'content-block';
         block.dataset.type = 'qualitative-info';
+        block.style.height = 'auto';
     }
 
-    block.innerHTML = '';
+    let contentWrapper = block.querySelector('.content-wrapper');
+    if (!contentWrapper) {
+        contentWrapper = document.createElement('div');
+        contentWrapper.className = 'content-wrapper';
+        block.appendChild(contentWrapper);
+    }
 
-    const contentWrapper = document.createElement('div');
-    contentWrapper.className = 'content-wrapper qualitative-info-vertical';
+    contentWrapper.innerHTML = '';
+    contentWrapper.style.padding = '0';
 
-    const header = document.createElement('h4');
-    header.className = 'qualitative-info-main-header';
-    header.textContent = `${options.month || 'YYYY-MM'} の定性情報`;
+    const tableContainer = document.createElement('div');
+    tableContainer.className = 'qualitative-info-table';
 
-    const fieldsContainer = document.createElement('div');
-    fieldsContainer.className = 'qualitative-info-fields-container';
+    const header = document.createElement('div');
+    header.className = 'qualitative-info-header';
+    const monthString = options.month || new Date().toISOString().slice(0, 7);
+    const [year, month] = monthString.split('-');
+    header.textContent = `${year}年${parseInt(month, 10)}月 の定性情報`;
+    tableContainer.appendChild(header);
+
+    const tableBody = document.createElement('div');
+    tableBody.className = 'qualitative-info-body';
 
     let fieldsHtml = '';
-    
     if (options.showTarget) {
-        fieldsHtml += `<div class="qualitative-field"><label>目標</label><div contenteditable="true">[ここに目標を記入]</div></div>`;
+        fieldsHtml += `<div class="qualitative-info-row"><div class="qualitative-info-label">目標</div><div class="qualitative-info-value" contenteditable="true"></div></div>`;
     }
     if (options.showReview) {
-        fieldsHtml += `<div class="qualitative-field"><label>振返り</label><div contenteditable="true">[ここに振返りを記入]</div></div>`;
+        fieldsHtml += `<div class="qualitative-info-row"><div class="qualitative-info-label">振返り</div><div class="qualitative-info-value" contenteditable="true"></div></div>`;
     }
     if (options.showFreeText) {
-        fieldsHtml += `<div class="qualitative-field"><label>自由記入欄</label><div contenteditable="true">[自由記述]</div></div>`;
+        fieldsHtml += `<div class="qualitative-info-row"><div class="qualitative-info-label">自由記入欄</div><div class="qualitative-info-value" contenteditable="true"></div></div>`;
     }
     
-    fieldsContainer.innerHTML = fieldsHtml;
+    tableBody.innerHTML = fieldsHtml;
 
     if (!options.showTarget && !options.showReview && !options.showFreeText) {
-        fieldsContainer.innerHTML = '<p>項目が選択されていません。</p>';
+        tableBody.innerHTML = '<p class="qualitative-info-empty">項目が選択されていません。サイドバーで表示する項目を選択してください。</p>';
     }
 
-    contentWrapper.appendChild(header);
-    contentWrapper.appendChild(fieldsContainer);
+    tableContainer.appendChild(tableBody);
+    contentWrapper.appendChild(tableContainer);
 
     contentWrapper.querySelectorAll('[contenteditable="true"]').forEach(el => {
         el.addEventListener('mousedown', e => e.stopPropagation());

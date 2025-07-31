@@ -13,5 +13,7 @@
     "id": "positive-filled",
     "name": "前向き",
     "file": "templates/positive.json"
-  }
+  },
+  { "id": "custom-1753928166818", "name": "私のテンプレート", "file": "templates/my-template.json" }
 ]
+
