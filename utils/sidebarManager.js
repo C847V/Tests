@@ -2,9 +2,7 @@
 
 import { getTextTemplates } from '../components/text.js';
 import { getImageTemplates } from '../components/image.js';
-// --- ИЗМЕНЕНИЕ ЗДЕСЬ: Импортируем новую функцию ---
 import { addChartBlock } from '../components/chart.js';
-// -------------------------------------------------
 import { addQualitativeInfoBlock } from '../components/qualitativeInfo.js';
 import { addStudentInfoBlock } from '../components/studentInfo.js';
 import { studentsDB } from '../database/students.js';
@@ -17,8 +15,6 @@ const backToMainMenuBtn = document.getElementById('back-to-main-menu-btn');
 const step3Navigation = document.getElementById('step3-navigation');
 const fullWidthBtn = document.getElementById('set-full-width');
 const halfWidthBtn = document.getElementById('set-half-width');
-
-// --- Generators for Properties Panel ---
 
 function createStudentInfoPropertiesMenu(block, appState) {
     const container = document.createElement('div');
@@ -51,7 +47,7 @@ function createStudentInfoPropertiesMenu(block, appState) {
         });
         
         const selectedStudents = studentsDB.filter(s => selectedStudentIds.includes(s.id));
-        addStudentInfoBlock(options, selectedStudents, block);
+        addStudentInfoBlock({ options, selectedStudents }, block);
     });
 
     container.querySelector('#select-all-student-info-prop').addEventListener('change', (e) => {
@@ -80,10 +76,38 @@ function createChartPropertiesMenu(block) {
             <span>回前まで抽出</span>
         </div>
         <div class="form-group checkbox-group">
-            <label><input type="checkbox" value="fab-table"><span>FAB(表)</span></label>
-            <label><input type="checkbox" value="mmse-table"><span>MMSE(表)</span></label>
-            <label><input type="checkbox" value="fab-graph" checked><span>FAB(グラフ)</span></label>
-            <label><input type="checkbox" value="mmse-graph" checked><span>MMSE(グラフ)</span></label>
+            <label>
+                <input type="checkbox" value="fab-table">
+                FAB(表)
+                <span class="tooltip-trigger">
+                    <img src="assets/icons/tooltip.svg" alt="Info">
+                    <span class="tooltip-text">FAB（前頭葉機能検査）は、思考の流暢性や柔軟性など、前頭葉の機能を評価するための神経心理学的検査です。</span>
+                </span>
+            </label>
+            <label>
+                <input type="checkbox" value="mmse-table">
+                MMSE(表)
+                <span class="tooltip-trigger">
+                    <img src="assets/icons/tooltip.svg" alt="Info">
+                    <span class="tooltip-text">MMSE（ミニメンタルステート検査）は、認知機能の障害を検出するために広く使用される30点満点の質問紙形式の検査です。</span>
+                </span>
+            </label>
+            <label>
+                <input type="checkbox" value="fab-graph" checked>
+                FAB(グラフ)
+                <span class="tooltip-trigger">
+                    <img src="assets/icons/tooltip.svg" alt="Info">
+                    <span class="tooltip-text">FAB（前頭葉機能検査）は、思考の流暢性や柔軟性など、前頭葉の機能を評価するための神経心理学的検査です。</span>
+                </span>
+            </label>
+            <label>
+                <input type="checkbox" value="mmse-graph" checked>
+                MMSE(グラフ)
+                <span class="tooltip-trigger">
+                    <img src="assets/icons/tooltip.svg" alt="Info">
+                    <span class="tooltip-text">MMSE（ミニメンタルステート検査）は、認知機能の障害を検出するために広く使用される30点満点の質問紙形式の検査です。</span>
+                </span>
+            </label>
         </div>
         <button class="sidebar-btn" id="update-chart-btn">更新</button>
     `;
@@ -92,9 +116,13 @@ function createChartPropertiesMenu(block) {
     updateBtn.addEventListener('click', () => {
         const selectedOptions = [];
         container.querySelectorAll('input[type="checkbox"]:checked').forEach(checkbox => {
-            selectedOptions.push(checkbox.parentElement.textContent.trim());
+            // Ищем текст, игнорируя дочерние элементы (тултип)
+            const labelText = Array.from(checkbox.parentNode.childNodes)
+                .find(node => node.nodeType === Node.TEXT_NODE)?.textContent.trim();
+            if (labelText) {
+                selectedOptions.push(labelText);
+            }
         });
-        // Вызываем нашу новую, "умную" функцию обновления
         addChartBlock(selectedOptions, block);
     });
 
@@ -145,7 +173,6 @@ function createImagePropertiesMenu(block) {
     const contentWrapper = block.querySelector('.content-wrapper');
     let imageDiv = block.querySelector('.image-container');
 
-    // --- Секция "Замена изображения" ---
     const replaceSection = document.createElement('div');
     replaceSection.className = 'form-group';
     replaceSection.innerHTML = `<h3>画像の差し替え</h3>`;
@@ -198,7 +225,6 @@ function createImagePropertiesMenu(block) {
     container.appendChild(replaceSection);
     container.appendChild(document.createElement('hr'));
 
-    // --- Секция для выбора цвета фона ---
     const colorSection = document.createElement('div');
     colorSection.className = 'form-group';
     colorSection.innerHTML = `<h3>背景色</h3>`;
@@ -234,7 +260,6 @@ function createImagePropertiesMenu(block) {
     container.appendChild(colorSection);
     container.appendChild(document.createElement('hr'));
 
-    // --- Секция "Рамка" ---
     const borderSection = document.createElement('div');
     borderSection.className = 'form-group';
     borderSection.innerHTML = `<h3>フォトフレーム</h3>`;
@@ -258,7 +283,6 @@ function createImagePropertiesMenu(block) {
     container.appendChild(borderSection);
     container.appendChild(document.createElement('hr'));
 
-    // --- Секция "Описание" ---
     const descButton = document.createElement('button');
     descButton.className = 'sidebar-btn secondary';
     descButton.textContent = block.querySelector('.image-description') ? '説明を削除する' : '写真の説明する';

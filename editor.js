@@ -8,9 +8,8 @@ import { addQualitativeInfoBlock } from './components/qualitativeInfo.js';
 import { addChartBlock } from './components/chart.js';
 import { initPageTemplateSelector } from './components/template.js'; 
 import { initExportManager } from './utils/export.js';
-// --- ИЗМЕНЕНИЕ ЗДЕСЬ: Импортируем новую функцию ---
 import { initJsonExport } from './utils/jsonExport.js';
-// -------------------------------------------------
+import { initTooltips } from './utils/tooltip.js';
 import { makeInteractive, deselectAllBlocks } from './utils/interactions.js';
 import { initStepManager } from './utils/stepManager.js';
 import { initModalManager } from './utils/modalManager.js';
@@ -25,19 +24,20 @@ document.addEventListener('DOMContentLoaded', () => {
         selectedStudentIds: [],
     };
 
+    // Инициализация всех модулей
     initStepManager();
     initModalManager(appState);
-    const updateSidebarView = initSidebarManager(appState);
+    initSidebarManager(appState);
     initPageTemplateSelector();
     initExportManager();
-    // --- ИЗМЕНЕНИЕ ЗДЕСЬ: Инициализируем экспорт в JSON ---
     initJsonExport();
-    // ----------------------------------------------------
     initImageUpload(addBlockToCanvas);
+    initTooltips();
     
     populateTemplateAccordions();
     initializeEventListeners();
 
+    // Функция для обновления счетчиков блоков на сайдбаре
     function updateSidebarCounters() {
         const counters = document.querySelectorAll('.block-counter');
         counters.forEach(counter => {
@@ -59,15 +59,16 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // Главная функция для добавления любого блока на холст
     function addBlockToCanvas(createBlockFunction, data, { position, size } = {}) {
         const blockContainer = canvas.querySelector('.tpl-article') || canvas;
-        const boundaryContainer = blockContainer;
+        const boundaryContainer = blockContainer; // Границы = контейнер
 
-        const students = data.selectedStudents || null;
-        const blockData = data.options || data;
-        const block = createBlockFunction(blockData, students);
+        // Передаем данные в функцию создания блока
+        const block = createBlockFunction(data);
         if (!block) return;
 
+        // Устанавливаем позицию и размер
         if (position) {
             block.style.top = position.top || 'auto';
             block.style.left = position.left || 'auto';
@@ -85,19 +86,21 @@ document.addEventListener('DOMContentLoaded', () => {
 
         blockContainer.appendChild(block);
         
+        // Делаем блок интерактивным
         const onSelect = (selectedBlock) => {
             appState.selectedBlock = selectedBlock;
-            updateSidebarView();
+            document.dispatchEvent(new CustomEvent('updateSidebarView'));
         };
         const onDeselect = () => {
             appState.selectedBlock = null;
-            updateSidebarView();
+            document.dispatchEvent(new CustomEvent('updateSidebarView'));
         };
         makeInteractive(block, boundaryContainer, onSelect, onDeselect);
 
         updateSidebarCounters();
     }
 
+    // Заполняем аккордеоны шаблонами текста и изображений
     function populateTemplateAccordions() {
         const textContainer = document.getElementById('text-templates-container');
         const imageContainer = document.getElementById('image-templates-container');
@@ -117,6 +120,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
+    // Инициализация всех обработчиков событий
     function initializeEventListeners() {
         sidebar.addEventListener('click', (e) => {
             const groupHeader = e.target.closest('.group-header');
@@ -154,7 +158,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (addChartBtn) {
                 const selectedOptions = [];
                 document.querySelectorAll('#charts-container input[type="checkbox"]:checked').forEach(checkbox => {
-                    selectedOptions.push(checkbox.parentElement.textContent.trim());
+                    selectedOptions.push(checkbox.nextElementSibling.textContent.trim());
                 });
                 if (selectedOptions.length === 0) {
                     alert('Please select at least one chart option.');

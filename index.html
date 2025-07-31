@@ -148,11 +148,40 @@
                                         <input type="number" class="sidebar-input small" id="chart-number-input" value="5">
                                         <span>回前まで抽出</span>
                                     </div>
+                                    <!-- ИЗМЕНЕНИЕ ЗДЕСЬ: Добавлен HTML для тултипов -->
                                     <div class="form-group checkbox-group">
-                                        <label><input type="checkbox" value="fab-table"><span>FAB(表)</span></label>
-                                        <label><input type="checkbox" value="mmse-table"><span>MMSE(表)</span></label>
-                                        <label><input type="checkbox" value="fab-graph" checked><span>FAB(グラフ)</span></label>
-                                        <label><input type="checkbox" value="mmse-graph" checked><span>MMSE(グラフ)</span></label>
+                                        <label>
+                                            <input type="checkbox" value="fab-table">
+                                            <span>FAB(表)</span>
+                                            <span class="tooltip-trigger">
+                                                <img src="assets/icons/tooltip.svg" alt="Info">
+                                                <span class="tooltip-text">FAB（前頭葉機能検査）は、思考の流暢性や柔軟性など、前頭葉の機能を評価するための神経心理学的検査です。</span>
+                                            </span>
+                                        </label>
+                                        <label>
+                                            <input type="checkbox" value="mmse-table">
+                                            <span>MMSE(表)</span>
+                                            <span class="tooltip-trigger">
+                                                <img src="assets/icons/tooltip.svg" alt="Info">
+                                                <span class="tooltip-text">MMSE（ミニメンタルステート検査）は、認知機能の障害を検出するために広く使用される30点満点の質問紙形式の検査です。</span>
+                                            </span>
+                                        </label>
+                                        <label>
+                                            <input type="checkbox" value="fab-graph" checked>
+                                            <span>FAB(グラフ)</span>
+                                            <span class="tooltip-trigger">
+                                                <img src="assets/icons/tooltip.svg" alt="Info">
+                                                <span class="tooltip-text">FAB（前頭葉機能検査）は、思考の流暢性や柔軟性など、前頭葉の機能を評価するための神経心理学的検査です。</span>
+                                            </span>
+                                        </label>
+                                        <label>
+                                            <input type="checkbox" value="mmse-graph" checked>
+                                            <span>MMSE(グラフ)</span>
+                                            <span class="tooltip-trigger">
+                                                <img src="assets/icons/tooltip.svg" alt="Info">
+                                                <span class="tooltip-text">MMSE（ミニメンタルステート検査）は、認知機能の障害を検出するために広く使用される30点満点の質問紙形式の検査です。</span>
+                                            </span>
+                                        </label>
                                     </div>
                                     <button class="sidebar-btn" id="add-chart-btn">追加</button>
                                 </div>

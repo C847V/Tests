@@ -117,11 +117,15 @@
     align-items: center;
     cursor: pointer;
     font-size: 14px;
+    width: 100%;
 }
+
 .checkbox-group input, .table-checkbox-label input {
     display: none;
 }
-.checkbox-group span::before, .table-checkbox-label span::before {
+
+/* --- ИЗМЕНЕНИЕ ЗДЕСЬ: Селектор стал более точным --- */
+.checkbox-group input + span::before, .table-checkbox-label input + span::before {
     content: '';
     display: inline-block;
     width: 24px;
@@ -131,7 +135,10 @@
     margin-right: 12px;
     vertical-align: middle;
     transition: all 0.2s;
+    flex-shrink: 0;
 }
+/* ---------------------------------------------------- */
+
 input:checked + span::before {
     background-color: var(--primary-color);
     border-color: var(--primary-color);
@@ -141,7 +148,6 @@ input:checked + span::before {
     background-size: 50%;
 }
 
-/* ИЗМЕНЕНИЕ: Стили для неактивного чекбокса стали темнее */
 .checkbox-group label:has(input:disabled) {
     color: #555; 
     cursor: not-allowed;
@@ -150,7 +156,6 @@ input:checked + span::before {
     background-color:#ccc;
     border-color: #ccc;
 }
-/* Конец изменений */
 
 .chart-previews {
     display: flex;
@@ -254,7 +259,6 @@ input:checked + span::before {
     background-color: #eaf6ff;
 }
 
-/* --- ИЗМЕНЕНИЕ: ОБНОВЛЕННЫЕ СТИЛИ ДЛЯ ВЫБОРА ШАБЛОНОВ --- */
 .template-choice-wrapper {
     display: flex;
     align-items: center;
@@ -264,7 +268,6 @@ input:checked + span::before {
 .page-template-selector {
     display: flex;
     gap: 10px;
-    /* ИЗМЕНЕНИЕ ЗДЕСЬ: Разрешаем перенос на новую строку */
     flex-wrap: wrap;
 }
 
