@@ -1,6 +1,5 @@
-/* /styles/sidebar.css */
+/* /styles/sidebar.css (Отрефакторенная версия) */
 
-/* Sidebar and Step Panels */
 .sidebar {
     width: 392px;
     min-width: 300px;
@@ -12,6 +11,8 @@
     overflow-y: auto;
     box-sizing: border-box;
     user-select: none;
+    position: relative;
+    z-index: 10;
 }
 
 .sidebar-panel {
@@ -23,7 +24,6 @@
 
 .sidebar-section {
     padding-bottom: 16px;
-   
 }
 .sidebar-section:last-child {
     border-bottom: none;
@@ -128,6 +128,12 @@
 .navigation-section .sidebar-btn {
     width: auto;
     flex-grow: 1;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    font-size: 14px;
 }
 
 .navigation-section.single-right {
@@ -151,20 +157,24 @@
 .nav-button-wrapper small {
     display: block;
     margin-top: 5px;
-    font-size: 12px;
+    font-size: 16px;
     color: #777;
 }
 
-/* Accordion Styles */
 .content-group {
     background-color: #fff;
     border-radius: 8px;
     box-shadow: 0 1px 3px rgba(0,0,0,0.05);
     margin-bottom: 10px; 
-    transition: box-shadow 0.2s;
+    transition: box-shadow 0.2s, z-index 0s 0.2s;
+    position: relative;
+    z-index: 1;
 }
-.content-group:hover {
+.content-group:hover,
+.content-group.active {
     box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    z-index: 2;
+    transition: box-shadow 0.2s, z-index 0s;
 }
 
 
@@ -217,7 +227,6 @@
 
 .template-list-inner {
     min-height: 0;
-   
 }
 
 .content-group.active .template-list-inner {
@@ -249,7 +258,6 @@
     display: none;
 }
 
-/* Стили для панели свойств */
 .properties-menu-header {
     display: flex;
     align-items: center;
@@ -294,7 +302,6 @@
     background-color: #2980b9;
 }
 
-/* *** НОВЫЕ СТИЛИ: ПРОГРЕСС-БАР *** */
 .progress-bar-container {
     margin-bottom: 30px;
     padding-bottom: 20px;
@@ -338,11 +345,10 @@
     font-size: 12px;
 }
 
-/* Соединительная линия */
 .progress-step:not(:last-child)::after {
     content: '';
     position: absolute;
-    top: 15px; /* Половина высоты маркера */
+    top: 15px;
     left: 50%;
     width: 100%;
     height: 2px;
@@ -351,7 +357,6 @@
     transition: background-color 0.3s;
 }
 
-/* Стили для активного шага */
 .progress-step.active .progress-marker {
     border-color: var(--primary-color);
     background-color: #fff;
@@ -361,7 +366,6 @@
     color: var(--primary-color);
 }
 
-/* Стили для завершенного шага */
 .progress-step.completed .progress-marker {
     border-color: var(--primary-color);
     background-color: var(--primary-color);
@@ -375,7 +379,6 @@
     background-color: var(--primary-color);
 }
 
-/* Стили для счетчиков блоков */
 .block-counter {
     display: none;
     background-color: var(--primary-color);
@@ -396,3 +399,30 @@
 .block-counter:not(:empty) {
     display: inline-block;
 }
+
+.text-preview-tooltip {
+    position: fixed;
+    display: none;
+    width: 250px;
+    background-color: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    padding: 15px;
+    z-index: var(--z-tooltip);
+    pointer-events: none;
+    line-height: 1.5;
+}
+
+.text-preview-tooltip .text-template-title {
+    font-size: 18px;
+    font-weight: bold;
+    color: #333;
+}
+
+.text-preview-tooltip .text-template-body {
+    font-size: 14px;
+    color: #555;
+}
+
+/* ИЗМЕНЕНИЕ: Этот блок был полностью удален, так как он дублировал forms.css */

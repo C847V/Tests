@@ -1,0 +1,44 @@
+[
+    {
+        "name": "タイトル",
+        "creator": "addTextBlock",
+        "data": {
+            "tag": "div",
+            "content": "<h2 class='text-template-title' contenteditable='true'>ここに見出しを入力</h2>"
+        },
+        "preview": "<h2 class='text-template-title'>ここに見出しを入力</h2>"
+    },
+    {
+        "name": "本文",
+        "creator": "addTextBlock",
+        "data": {
+            "tag": "div",
+            "content": "<p class='text-template-body' contenteditable='true'>ここに本文を入力してください。</p>"
+        },
+        "preview": "<p class='text-template-body'>ここに本文を入力してください。</p>"
+    },
+    {
+        "name": "タイトル＋本文",
+        "creator": "addTextBlock",
+        "data": {
+            "tag": "div",
+            "content": "\n                    <h2 class='text-template-title' contenteditable='true'>ここに見出しを入力</h2>\n                    <p class='text-template-body' contenteditable='true'>ここに本文を入力してください。</p>\n                "
+        },
+        "preview": "\n                <h2 class='text-template-title'>ここに見出しを入力</h2>\n                <p class='text-template-body' style='margin-top: 8px;'>ここに本文を入力してください。</p>\n            "
+    },
+    {
+        "name": "例文",
+        "creator": "addTextBlock",
+        "data": {
+            "tag": "div",
+            "content": "<p class='text-template-body' contenteditable='true'>日々の学習の積み重ねが、コミュニケーションの活性化につながります。このスペースを活用して、学習者様の素晴らしい変化や日々の様子を記録しましょう。</p>"
+        },
+        "preview": "<p class='text-template-body'>日々の学習の積み重ねが、コミュニケーションの活性化につながります。このスペースを活用して、学習者様の素晴らしい変化や日々の様子を記録しましょう。</p>"
+    },
+    {
+        "name": "区切り線",
+        "creator": "addDividerBlock",
+        "data": {},
+        "preview": "<hr style='border: none; border-top: 2px solid #e0e0e0; margin: 10px 0;'>"
+    }
+]

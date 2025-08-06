@@ -33,7 +33,9 @@
     border-radius: 4px;
     width: 100%;
     margin-bottom: 8px;
-    transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+    
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s, box-shadow 0.2s, transform 0.1s ease-out;
 }
 .sidebar-btn:hover:not(:disabled) {
     background-color: #2980b9;
@@ -53,7 +55,15 @@
 .sidebar-btn.secondary:hover:not(:disabled) {
     background-color: #eaf6ff;
 }
-
+.sidebar-btn:active:not(:disabled) {
+    transform: translateY(1px); /* Сдвиг вниз на 1 пиксель */
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15); /* Тень становится меньше */
+}
+.sidebar-btn:focus-visible {
+    outline: 3px solid var(--primary-color);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 4px rgba(52, 152, 219, 0.3);
+}
 
 /* Form Elements */
 .form-group {
@@ -300,4 +310,67 @@ input:checked + span::before {
 .page-template-btn.active {
     border-color: var(--primary-color);
     color: var(--primary-color);
+}
+
+.btn-export {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.btn-icon {
+    width: 20px;
+    height: 20px;
+    filter: brightness(0) invert(1);
+}
+
+/* PNG (глубокий сине-бирюзовый) */
+.btn-png {
+    background-color: #008CBA;
+    border-color: #007B9A;
+}
+.btn-png:hover:not(:disabled) {
+    background-color: #006077;
+    border-color: #005266;
+}
+
+/* PDF (насыщенный бордовый) */
+.btn-pdf {
+    background-color: #C9302C;
+    border-color: #B82B28;
+}
+.btn-pdf:hover:not(:disabled) {
+    background-color: #A32422;
+    border-color: #8E1F1D;
+}
+
+/* Word (классический темный "офисный" синий) */
+.btn-word {
+    background-color: #2A579A;
+    border-color: #244A83;
+}
+.btn-word:hover:not(:disabled) {
+    background-color: #1E3C6A;
+    border-color: #183156;
+}
+
+/* PowerPoint (глубокий "терракотовый" оранжевый) */
+.btn-pptx {
+    background-color: #D24726;
+    border-color: #BE4022;
+}
+.btn-pptx:hover:not(:disabled) {
+    background-color: #A8351C;
+    border-color: #8E2C17;
+}
+
+/* Сохранить проект (насыщенный лесной зеленый) */
+.btn-save {
+    background-color: #449D44;
+    border-color: #3C8A3C;
+}
+.btn-save:hover:not(:disabled) {
+    background-color: #337433;
+    border-color: #2A602A;
 }

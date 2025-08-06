@@ -9,6 +9,16 @@
     --border-color: #e0e0e0;
     --text-color: #333;
     --resizer-color: #d1d5db;
+    
+    /* Z-Index Management */
+    --z-content-block: 1;
+    --z-frame: 2;
+    --z-description: 3;
+    --z-selected-block: 100;
+    --z-resize-handles: 101;
+    --z-modal-overlay: 1000;
+    --z-tooltip: 2000;
+
 }
 
 body {

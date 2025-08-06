@@ -1,0 +1,30 @@
+[
+    {
+        "name": "背景色 (黄)",
+        "data": { "backgroundColor": "#fdf7d8" }
+    },
+    {
+        "name": "背景色 (青)",
+        "data": { "backgroundColor": "#e5f4f6" }
+    },
+    {
+        "name": "背景色 (水色)",
+        "data": { "backgroundColor": "#dff1fa" }
+    },
+    {
+        "name": "背景色 (ピンク)",
+        "data": { "backgroundColor": "#fdf2f7" }
+    },
+    {
+        "name": "高齢の男性",
+        "data": { "imageSrc": "assets/image/old-man.png" }
+    },
+    {
+        "name": "高齢の女性",
+        "data": { "imageSrc": "assets/image/old-women.png" }
+    },
+    {
+        "name": "若い女性",
+        "data": { "imageSrc": "assets/image/student-girl.jpg" }
+    }
+]

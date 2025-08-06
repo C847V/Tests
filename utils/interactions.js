@@ -34,7 +34,6 @@ export function makeInteractive(block, canvas, onSelectCallback, _onDeselectCall
         const isDeleteBtn = e.target.closest('.delete-btn');
         const isEditable = e.target.isContentEditable;
 
-        // ИЗМЕНЕНИЕ: Убрана проверка на 'full-width', чтобы разрешить начало перетаскивания
         if (isResizeHandle || isDeleteBtn || isEditable) {
             return;
         }
@@ -49,7 +48,6 @@ export function makeInteractive(block, canvas, onSelectCallback, _onDeselectCall
     };
 
     const mouseMoveHandler = (e) => {
-        // ИЗМЕНЕНИЕ: Возвращаем правильную логику "стен" со всех 4 сторон
         const canvasStyle = window.getComputedStyle(canvas);
         const paddingLeft = parseFloat(canvasStyle.paddingLeft);
         const paddingTop = parseFloat(canvasStyle.paddingTop);
@@ -64,13 +62,10 @@ export function makeInteractive(block, canvas, onSelectCallback, _onDeselectCall
         const minY = paddingTop;
         const maxY = canvas.clientHeight - block.offsetHeight - paddingBottom;
 
-        // Применяем ограничения
         newTop = Math.max(minY, Math.min(newTop, maxY));
         
-        // Двигаем по вертикали всегда
         block.style.top = `${newTop}px`;
 
-        // Двигаем по горизонтали, только если блок НЕ full-width
         if (!block.classList.contains('full-width')) {
             newLeft = Math.max(minX, Math.min(newLeft, maxX));
             block.style.left = `${newLeft}px`;
@@ -113,6 +108,9 @@ export function makeInteractive(block, canvas, onSelectCallback, _onDeselectCall
 function addResizeListener(handle, block, canvas) {
     let startX, startY, startWidth, startHeight, startLeft, startTop;
     
+    // ИЗМЕНЕНИЕ: Задаем стандартное соотношение сторон
+    const aspectRatio = 4 / 3;
+
     handle.addEventListener('mousedown', (e) => {
         e.preventDefault();
         e.stopPropagation();
@@ -128,8 +126,9 @@ function addResizeListener(handle, block, canvas) {
 
     function onResize(e) {
         const isFullWidth = block.classList.contains('full-width');
+        // ИЗМЕНЕНИЕ: Проверяем, является ли блок изображением
+        const isImageBlock = block.dataset.type === 'image';
         
-        // ИЗМЕНЕНИЕ: Возвращаем правильную логику "стен" для ресайза
         const canvasStyle = window.getComputedStyle(canvas);
         const paddingLeft = parseFloat(canvasStyle.paddingLeft);
         const paddingTop = parseFloat(canvasStyle.paddingTop);
@@ -140,10 +139,30 @@ function addResizeListener(handle, block, canvas) {
         const dy = e.clientY - startY;
         let newWidth = startWidth, newHeight = startHeight, newLeft = startLeft, newTop = startTop;
 
-        if (handle.classList.contains('se')) { if (!isFullWidth) newWidth = startWidth + dx; newHeight = startHeight + dy; } 
-        else if (handle.classList.contains('sw')) { if (!isFullWidth) { newWidth = startWidth - dx; newLeft = startLeft + dx; } newHeight = startHeight + dy; } 
-        else if (handle.classList.contains('ne')) { if (!isFullWidth) newWidth = startWidth + dx; newHeight = startHeight - dy; newTop = startTop + dy; } 
-        else { if (!isFullWidth) { newWidth = startWidth - dx; newLeft = startLeft + dx; } newHeight = startHeight - dy; newTop = startTop + dy; }
+        if (handle.classList.contains('se')) {
+            if (!isFullWidth) newWidth = startWidth + dx;
+            newHeight = startHeight + dy;
+            // ИЗМЕНЕНИЕ: Корректируем высоту, если это блок изображения
+            if (isImageBlock && !isFullWidth) newHeight = newWidth / aspectRatio;
+        } 
+        else if (handle.classList.contains('sw')) {
+            if (!isFullWidth) { newWidth = startWidth - dx; newLeft = startLeft + dx; }
+            newHeight = startHeight + dy;
+            // ИЗМЕНЕНИЕ: Корректируем высоту, если это блок изображения
+            if (isImageBlock && !isFullWidth) newHeight = newWidth / aspectRatio;
+        } 
+        else if (handle.classList.contains('ne')) {
+            if (!isFullWidth) newWidth = startWidth + dx;
+            newHeight = startHeight - dy; newTop = startTop + dy;
+            // ИЗМЕНЕНИЕ: Корректируем высоту, если это блок изображения
+            if (isImageBlock && !isFullWidth) newHeight = newWidth / aspectRatio;
+        } 
+        else { // nw
+            if (!isFullWidth) { newWidth = startWidth - dx; newLeft = startLeft + dx; }
+            newHeight = startHeight - dy; newTop = startTop + dy;
+            // ИЗМЕНЕНИЕ: Корректируем высоту, если это блок изображения
+            if (isImageBlock && !isFullWidth) newHeight = newWidth / aspectRatio;
+        }
 
         const minX = paddingLeft;
         const minY = paddingTop;

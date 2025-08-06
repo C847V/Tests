@@ -58,9 +58,7 @@ export function addQualitativeInfoBlock(options, existingBlock = null) {
     tableContainer.appendChild(tableBody);
     contentWrapper.appendChild(tableContainer);
 
-    contentWrapper.querySelectorAll('[contenteditable="true"]').forEach(el => {
-        el.addEventListener('mousedown', e => e.stopPropagation());
-    });
+  
 
     block.appendChild(contentWrapper);
     

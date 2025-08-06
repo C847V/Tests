@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="_レイヤー_2" data-name="レイヤー 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 214.5 154.56">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #a88350;
+      }
+
+      .cls-2 {
+        fill: #b99f69;
+      }
+
+      .cls-3 {
+        fill: #b19770;
+      }
+
+      .cls-4 {
+        fill: #ab8e5c;
+      }
+    </style>
+  </defs>
+  <g id="_レイヤー_1-2" data-name="レイヤー 1">
+    <g>
+      <g>
+        <polygon class="cls-2" points="0 .01 8.08 8.08 206.42 8.08 214.5 .01 214.5 0 0 0 0 .01"/>
+        <polygon class="cls-3" points="0 154.54 0 154.56 214.5 154.56 214.5 154.54 206.42 146.47 8.08 146.47 0 154.54"/>
+        <polygon class="cls-4" points="0 154.56 .01 154.56 8.08 146.47 8.08 8.08 .01 0 0 0 0 154.56"/>
+        <polygon class="cls-4" points="206.42 146.47 214.49 154.56 214.5 154.56 214.5 0 214.49 0 206.42 8.08 206.42 146.47"/>
+      </g>
+      <path class="cls-1" d="M5.19,149.37h204.12V5.19H5.19v144.18ZM10.98,10.98h192.54v132.6H10.98V10.98Z"/>
+    </g>
+  </g>
+</svg>

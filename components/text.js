@@ -1,6 +1,6 @@
 // /components/text.js
 
-import { makeInteractive } from '../utils/interactions.js';
+import { loadJsonTemplates } from '../utils/templateLoader.js';
 
 /**
  * Creates and returns a simple divider block.
@@ -9,7 +9,6 @@ import { makeInteractive } from '../utils/interactions.js';
 export function addDividerBlock() {
     const block = document.createElement('div');
     block.className = 'content-block';
-    // ИЗМЕНЕНИЕ: Присваиваем правильный тип "divider"
     block.dataset.type = 'divider'; 
     block.style.height = 'auto';
 
@@ -21,47 +20,6 @@ export function addDividerBlock() {
     block.appendChild(contentWrapper);
     
     return block;
-}
-
-/**
- * Returns an array of text templates for the accordion.
- * @returns {Array<object>}
- */
-export function getTextTemplates() {
-    return [
-        {
-            name: 'タイトル',
-            createFn: addTextBlock,
-            data: { 
-                tag: 'div',
-                content: '<h2 class="text-template-title" contenteditable="true">ここに見出しを入力</h2>' 
-            }
-        },
-        {
-            name: '本文',
-            createFn: addTextBlock,
-            data: { 
-                tag: 'div',
-                content: '<p class="text-template-body" contenteditable="true">ここに本文を入力してください。</p>' 
-            }
-        },
-        {
-            name: 'タイトル＋本文',
-            createFn: addTextBlock,
-            data: { 
-                tag: 'div',
-                content: `
-                    <h2 class="text-template-title" contenteditable="true">ここに見出しを入力</h2>
-                    <p class="text-template-body" contenteditable="true">ここに本文を入力してください。</p>
-                `
-            }
-        },
-        {
-            name: '区切り線',
-            createFn: addDividerBlock,
-            data: {}
-        }
-    ];
 }
 
 /**
@@ -88,4 +46,24 @@ export function addTextBlock(data) {
     block.appendChild(contentWrapper);
     
     return block;
+}
+
+// Карта, которая связывает строковые имена из JSON с реальными функциями
+const creatorMap = {
+    addTextBlock: addTextBlock,
+    addDividerBlock: addDividerBlock
+};
+
+/**
+ * Асинхронно загружает текстовые шаблоны и обогащает их ссылками на функции-создатели.
+ * @returns {Promise<Array<object>>}
+ */
+export async function getTextTemplates() {
+    const templatesData = await loadJsonTemplates('templates/elements/text-templates.json');
+    
+    // Преобразуем строковые имена создателей в реальные функции
+    return templatesData.map(template => ({
+        ...template,
+        createFn: creatorMap[template.creator]
+    }));
 }

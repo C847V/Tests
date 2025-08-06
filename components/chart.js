@@ -10,15 +10,12 @@
 export function addChartBlock(options, existingBlock = null) {
     const block = existingBlock || document.createElement('div');
     
-    // 1. Настраиваем ОСНОВНОЙ блок, только если он новый
     if (!existingBlock) {
         block.className = 'content-block';
         block.dataset.type = 'chart';
-        // КЛЮЧЕВОЕ ИЗМЕНЕНИЕ: Высота блока будет автоматической
         block.style.height = 'auto';
     }
 
-    // 2. Находим или создаем .content-wrapper. Мы будем работать ТОЛЬКО с ним.
     let contentWrapper = block.querySelector('.content-wrapper');
     if (!contentWrapper) {
         contentWrapper = document.createElement('div');
@@ -26,24 +23,23 @@ export function addChartBlock(options, existingBlock = null) {
         block.appendChild(contentWrapper);
     }
 
-    // 3. Очищаем ТОЛЬКО внутреннее содержимое, сохраняя кнопки и маркеры
     contentWrapper.innerHTML = '';
-    contentWrapper.style.padding = '10px'; // Возвращаем стандартный отступ
+    contentWrapper.style.padding = '10px';
 
-    // 4. Генерируем новое содержимое на основе опций
     if (options && options.length > 0) {
         options.forEach(optionText => {
             const chartElement = document.createElement('div');
             chartElement.style.padding = '10px';
             chartElement.style.border = '1px solid #eee';
             chartElement.style.marginBottom = '10px';
-            chartElement.textContent = `Здесь будет отображаться: ${optionText}`;
+            // --- ИЗМЕНЕНИЕ ЗДЕСЬ: Текст переведен на японский ---
+            chartElement.textContent = `表示内容: ${optionText}`;
             contentWrapper.appendChild(chartElement);
         });
     } else {
-        contentWrapper.innerHTML = '<p>Графики не выбраны. Выберите опции на панели.</p>';
+        // --- ИЗМЕНЕНИЕ ЗДЕСЬ: Текст переведен на японский ---
+        contentWrapper.innerHTML = '<p>グラフは選択されていません。パネルでオプションを選択してください。</p>';
     }
     
-    // 5. Возвращаем блок
     return block;
 }

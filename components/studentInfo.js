@@ -2,12 +2,15 @@
 
 /**
  * Creates or updates a block with student information.
- * @param {object} options - Contains which fields to display.
- * @param {Array<object>} selectedStudents - The student data to display.
+ * @param {object} data - An object containing { options, selectedStudents }.
  * @param {HTMLElement|null} existingBlock - Optional. The block to update.
  * @returns {HTMLElement} The created or updated block element.
  */
-export function addStudentInfoBlock(options, selectedStudents, existingBlock = null) {
+export function addStudentInfoBlock(data, existingBlock = null) {
+    // --- ИЗМЕНЕНИЕ ЗДЕСЬ: Деструктурируем полученный объект data ---
+    const { options, selectedStudents } = data;
+    // -------------------------------------------------------------
+
     const block = existingBlock || document.createElement('div');
 
     if (!existingBlock) {
@@ -27,8 +30,9 @@ export function addStudentInfoBlock(options, selectedStudents, existingBlock = n
     contentWrapper.innerHTML = '';
     contentWrapper.style.padding = '0'; // Убираем стандартный padding
 
+    // Теперь эта проверка будет работать корректно
     if (!selectedStudents || selectedStudents.length === 0) {
-        contentWrapper.innerHTML = '<p class="student-info-empty">学習者が選択されていません。</p>';
+        contentWrapper.innerHTML = '<p class="student-info-empty">学習者が選択されません。</p>';
         return block;
     }
 

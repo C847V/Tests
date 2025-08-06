@@ -2,6 +2,7 @@
 
 import { addTextBlock, addDividerBlock } from './text.js';
 import { addImageBlock } from './image.js';
+// ИЗМЕНЕНИЕ: Мы больше не импортируем 'makeInteractive' здесь.
 
 const blockCreationMap = {
     textBlock: addTextBlock,
@@ -67,25 +68,68 @@ async function applyPageTemplate(templateInfo, canvas) {
             
             canvas.appendChild(templateRoot);
         }
+
+        // Получаем контейнер для блоков
+        const articleContainer = canvas.querySelector('.tpl-article');
+        if (!articleContainer) {
+            console.error('Article container not found in template');
+            return;
+        }
         
         // Добавляем редактируемые блоки
         if (templateData.blocks) {
             templateData.blocks.forEach(blockInfo => {
                 const createFn = blockCreationMap[blockInfo.type];
                 if (createFn) {
-                    document.dispatchEvent(new CustomEvent('addBlockFromTemplate', {
+                    const block = createFn(blockInfo.data);
+                    
+                    if (blockInfo.position) {
+                        block.style.position = 'absolute';
+                        if (blockInfo.position.top) block.style.top = blockInfo.position.top;
+                        if (blockInfo.position.left) block.style.left = blockInfo.position.left;
+                    }
+                    
+                    if (blockInfo.size) {
+                        if (blockInfo.size.width) block.style.width = blockInfo.size.width;
+                        if (blockInfo.size.height) block.style.height = blockInfo.size.height;
+                    }
+
+                    if (blockInfo.data && blockInfo.data.className) {
+                        block.classList.add(blockInfo.data.className);
+                    }
+                    
+                    articleContainer.appendChild(block);
+
+                    // ИЗМЕНЕНИЕ: Отправляем событие, чтобы editor.js мог сделать блок интерактивным.
+                    document.dispatchEvent(new CustomEvent('templateBlockReady', {
                         detail: {
-                            createFn: createFn,
-                            data: blockInfo.data,
-                            options: {
-                                position: blockInfo.position,
-                                size: blockInfo.size
-                            }
+                            block: block,
+                            container: articleContainer
                         }
                     }));
                 }
             });
         }
+
+        // Этот код нужен для корректной перерисовки изображений, оставляем его.
+        setTimeout(() => {
+            const imageBlocks = articleContainer.querySelectorAll('[data-type="image"]');
+            imageBlocks.forEach(imageBlock => {
+                const imageContainer = imageBlock.querySelector('.image-container');
+                if (imageContainer && imageContainer.style.backgroundImage) {
+                    const bgImage = imageContainer.style.backgroundImage;
+                    imageContainer.style.backgroundImage = '';
+                    setTimeout(() => { imageContainer.style.backgroundImage = bgImage; }, 10);
+                }
+                
+                const contentWrapper = imageBlock.querySelector('.content-wrapper');
+                if (contentWrapper && contentWrapper.style.backgroundColor) {
+                    const bgColor = contentWrapper.style.backgroundColor;
+                    contentWrapper.style.backgroundColor = '';
+                    setTimeout(() => { contentWrapper.style.backgroundColor = bgColor; }, 10);
+                }
+            });
+        }, 100);
 
     } catch (error) {
         console.error('Error applying page template:', error);
@@ -97,27 +141,23 @@ export async function initPageTemplateSelector() {
     const canvas = document.getElementById('canvas');
     
     try {
-        // --- НАЧАЛО ИЗМЕНЕНИЙ: ЛОГИКА ВЫБОРА ШАБЛОНА ---
-
-        // 1. Создаем кнопку для пустого листа
         const blankButton = document.createElement('button');
-        blankButton.className = 'page-template-btn active'; // Активна по умолчанию
+        blankButton.className = 'page-template-btn active';
         blankButton.textContent = '白紙';
+        blankButton.dataset.templateId = 'blank';
         
         blankButton.addEventListener('click', () => {
-            // Убираем .active со всех кнопок
             pageTemplatesContainer.querySelectorAll('.page-template-btn').forEach(btn => btn.classList.remove('active'));
-            // Делаем активной текущую кнопку
             blankButton.classList.add('active');
             
-            // Очищаем холст и возвращаем его в исходное состояние
             canvas.innerHTML = '';
             canvas.classList.remove('template-mode');
+            
+            document.dispatchEvent(new CustomEvent('blockCountChanged'));
         });
         
         pageTemplatesContainer.appendChild(blankButton);
 
-        // 2. Загружаем и создаем кнопки для остальных шаблонов
         const response = await fetch('templates.json');
         if (!response.ok) throw new Error('Failed to load template index.');
         const templateIndex = await response.json();
@@ -127,21 +167,19 @@ export async function initPageTemplateSelector() {
                 const button = document.createElement('button');
                 button.className = 'page-template-btn';
                 button.textContent = templateInfo.name;
+                button.dataset.templateId = templateInfo.id;
                 
-                button.addEventListener('click', () => {
-                    // Убираем .active со всех кнопок
+                button.addEventListener('click', async () => {
                     pageTemplatesContainer.querySelectorAll('.page-template-btn').forEach(btn => btn.classList.remove('active'));
-                    // Делаем активной текущую кнопку
                     button.classList.add('active');
                     
-                    // Применяем выбранный шаблон
-                    applyPageTemplate(templateInfo, canvas);
+                    await applyPageTemplate(templateInfo, canvas);
+                    
+                    document.dispatchEvent(new CustomEvent('blockCountChanged'));
                 });
                 pageTemplatesContainer.appendChild(button);
             });
         }
-
-        // --- КОНЕЦ ИЗМЕНЕНИЙ ---
 
     } catch (error) {
         console.error("Could not initialize page template selector:", error);

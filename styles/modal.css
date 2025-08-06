@@ -1,6 +1,5 @@
 /* /styles/modal.css */
 
-/* Student Selection Modal */
 .modal-overlay {
     position: fixed;
     top: 0;
@@ -11,7 +10,7 @@
     display: none;
     justify-content: center;
     align-items: center;
-    z-index: 1000;
+    z-index: var(--z-modal-overlay); /* ИЗМЕНЕНИЕ */
     opacity: 0;
     transition: opacity 0.3s;
 }
@@ -75,15 +74,14 @@
     background-color: #f5f5f5;
 }
 
-/* НОВЫЕ СТИЛИ: Для предупреждения */
 .modal-warning {
     margin-top: 15px;
     padding: 10px;
-    background-color: #fffbe6; /* Светло-желтый фон */
-    border: 1px solid #ffe58f; /* Желтая рамка */
+    background-color: #fffbe6;
+    border: 1px solid #ffe58f;
     border-radius: 4px;
     font-size: 13px;
-    color: #8a6d3b; /* Темно-желтый текст */
+    color: #8a6d3b;
 }
 
 .modal-actions {
