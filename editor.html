@@ -1,4 +1,4 @@
-<!-- /index.html -->
+<!-- /editor.html -->
 
 <!DOCTYPE html>
 <html lang="ja">
@@ -90,15 +90,20 @@
                             <div class="template-list">
                                 <div class="template-list-inner">
                                     <div id="student-info-options" class="form-group checkbox-group">
-                                        <label><input type="checkbox" id="select-all-student-info"><span>すべて選択</span></label>
-                                        <hr class="sidebar-divider">
                                         <label><input type="checkbox" class="student-info-option" value="name" checked disabled><span>名前</span></label>
-                                        <label><input type="checkbox" class="student-info-option" value="affiliation"><span>所属</span></label>
-                                        <label><input type="checkbox" class="student-info-option" value="dob"><span>生年月日</span></label>
-                                        <label><input type="checkbox" class="student-info-option" value="age"><span>年齢</span></label>
-                                        <label><input type="checkbox" class="student-info-option" value="startDate"><span>学習開始日</span></label>
-                                        <label><input type="checkbox" class="student-info-option" value="careLevel"><span>介護度</span></label>
-                                        <label><input type="checkbox" class="student-info-option" value="diagnosis"><span>学習診断の情報</span></label>
+                                        
+                                        <p class="form-sub-label">学習診断の情報</p>
+                                        
+                                        <div class="radio-group-nested">
+                                            <label>
+                                                <input type="radio" name="diagnosis-date-type" value="startDate" checked>
+                                                <span>学習開始日</span>
+                                            </label>
+                                            <label>
+                                                <input type="radio" name="diagnosis-date-type" value="testDate">
+                                                <span>学習開始時の検査日</span>
+                                            </label>
+                                        </div>
                                     </div>
                                     <button class="sidebar-btn" id="add-student-info-btn">追加</button>
                                 </div>
@@ -144,7 +149,7 @@
                                         <input type="month" class="sidebar-input" id="chart-month-input">
                                     </div>
                                     <div class="form-group checkbox-group">
-                                        <label><input type="checkbox" value="reading"><span>学習教材【読み書き】</span></label>
+                                        <label><input type="checkbox" value="readingWriting"><span>学習教材【読み書き】</span></label>
                                         <label><input type="checkbox" value="calculation"><span>学習教材【計算】</span></label>
                                         <label><input type="checkbox" value="sessions"><span>学習回数</span></label>
                                     </div>
@@ -152,7 +157,6 @@
                                         <input type="number" class="sidebar-input small" id="chart-number-input" min="1" max="3" step="1" value="2">
                                         <span>回前まで抽出</span>
                                     </div>
-                                    <!-- ИЗМЕНЕНИЕ ЗДЕСЬ: Добавлен HTML для тултипов -->
                                     <div class="form-group checkbox-group">
                                         <label>
                                             <input type="checkbox" value="fab-table">
@@ -240,7 +244,6 @@
             <div id="step4-panel" class="sidebar-panel">
                 <div class="sidebar-section">
                     <h3>ステップ 4: 保存 </h3>
-                    <!-- <p>希望の形式でドキュメントを保存します。</p> -->
                     <button class="sidebar-btn btn-export btn-png" id="export-png">
                         <img src="assets/icons/teenyicons_png-outline.svg" class="btn-icon" alt="PNG">
                         <span>PNGとして保存する</span>
@@ -250,18 +253,22 @@
                         <span>PDFとして保存する</span>
                     </button>
                     <button class="sidebar-btn btn-export btn-word" id="export-word">
-                        <!-- Иконки для Word нет, как и просили -->
                         <span>Wordとして保存する</span>
                     </button>
                     <button class="sidebar-btn btn-export btn-pptx" id="export-pptx">
                         <img src="assets/icons/tdesign_file-powerpoint-filled.svg" class="btn-icon" alt="PowerPoint">
                         <span>PowerPointとして保存する</span>
                     </button>
-                    <button class="sidebar-btn btn-export btn-save" id="save-project-btn">
+                     <!-- --- НАЧАЛО ИЗМЕНЕНИЙ: Оставляем только одну кнопку --- -->
+                     <button class="sidebar-btn btn-export btn-save" id="save-project-btn">
                         <img src="assets/icons/material-symbols_file-save-outline.svg" class="btn-icon" alt="Save">
                         <span>プロジェクトを保存する</span>
                     </button>
+                    <!-- --- КОНЕЦ ИЗМЕНЕНИЙ --- -->
+                
+                    
                 </div>
+                
                 <div class="sidebar-section navigation-section">
                     <button class="sidebar-btn secondary" id="back-to-step3-btn">戻る</button>
                     <a href="index.html" class="sidebar-btn secondary">ホームへ戻る</a>
@@ -271,7 +278,16 @@
 
         <div class="resizer"></div>
         <main class="canvas-area">
+           
             <div id="canvas" class="canvas"></div>
+            <div id="student-switcher-panel" class="student-switcher" style="display: none;">
+                <button id="prev-student-btn" class="switcher-btn">&lt;</button>
+                <div id="current-student-info" class="switcher-info">
+                    <span id="current-student-name"></span>
+                    (<span id="current-student-index">1</span>/<span id="total-students-count">1</span>)
+                </div>
+                <button id="next-student-btn" class="switcher-btn">&gt;</button>
+            </div>
         </main>
     </div>
 

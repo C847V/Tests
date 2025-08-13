@@ -22,6 +22,27 @@
     box-shadow: 0 0 0 2px var(--primary-color);
 }
 
+/* Chip-like selectable options with labels */
+.chip-option {
+    padding: 6px 10px;
+    border: 1px solid #ddd;
+    border-radius: 16px;
+    cursor: pointer;
+    background-color: #fff;
+    color: #333;
+    user-select: none;
+    transition: background-color 0.2s, border-color 0.2s, color 0.2s, box-shadow 0.2s;
+}
+.chip-option:hover {
+    background-color: #f7fbff;
+    border-color: var(--primary-color);
+}
+.chip-option.active {
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+    box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+}
+
 .sidebar-btn {
     background-color: var(--primary-color);
     color: white;
@@ -373,4 +394,51 @@ input:checked + span::before {
 .btn-save:hover:not(:disabled) {
     background-color: #337433;
     border-color: #2A602A;
+}
+
+/* --- ИЗМЕНЕНИЕ: Стили для вложенных радиокнопок --- */
+.radio-group-nested {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-left: 38px;
+    margin-top: -5px;
+    margin-bottom: 5px;
+}
+
+/* Внешнее кольцо для радиокнопки */
+.radio-group-nested input[type="radio"] + span::before {
+    border-radius: 50%; /* Делаем кружком */
+}
+
+/* --- НАЧАЛО ИЗМЕНЕНИЙ: Новый, правильный стиль для выбранной радиокнопки --- */
+
+/* Стиль для ВНЕШНЕГО КОЛЬЦА, когда кнопка выбрана */
+.radio-group-nested input[type="radio"]:checked + span::before {
+    border-color: var(--primary-color); /* Кольцо становится синим */
+    background-color: #fff; /* Фон остается белым */
+    background-image: none; /* Убираем старую галочку */
+}
+
+/* Создаем ВНУТРЕННИЙ КРУЖОК с помощью ::after */
+.radio-group-nested input[type="radio"] + span {
+    position: relative; /* Необходимо для позиционирования ::after */
+}
+
+.radio-group-nested input[type="radio"] + span::after {
+    content: '';
+    position: absolute;
+    left: 6px;  /* (24px - 10px) / 2 + border */
+    top: 6px;   /* (24px - 10px) / 2 + border */
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background-color: var(--primary-color);
+    transform: scale(0); /* По умолчанию он "сжат" до нуля */
+    transition: transform 0.2s ease;
+}
+
+/* Когда радиокнопка выбрана, "увеличиваем" внутренний кружок до полного размера */
+.radio-group-nested input[type="radio"]:checked + span::after {
+    transform: scale(1);
 }

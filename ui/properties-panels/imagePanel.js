@@ -6,7 +6,7 @@ import { getFrameTemplates } from '../../components/frames.js';
 // ИЗМЕНЕНИЕ: Мы полностью удалили функции getImageDimensions, syncFrameToImage, и setupFrameSync.
 
 // ИЗМЕНЕНИЕ: Упрощенная функция для обновления или добавления изображения
-function updateOrShowImage(block, src) {
+function updateOrShowImage(block, src, blockId) {
     const contentWrapper = block.querySelector('.content-wrapper');
     let imageElement = contentWrapper.querySelector('.photo-image');
 
@@ -14,17 +14,27 @@ function updateOrShowImage(block, src) {
     if (!imageElement) {
         imageElement = document.createElement('img');
         imageElement.className = 'photo-image';
-        // Если в блоке был только цвет, очищаем его перед добавлением фото
-        contentWrapper.innerHTML = ''; 
-        contentWrapper.appendChild(imageElement);
+        // Не очищаем весь контент, чтобы не потерять рамку/описание
+        const frame = contentWrapper.querySelector('.photo-frame-overlay');
+        if (frame) {
+            contentWrapper.insertBefore(imageElement, frame);
+        } else {
+            contentWrapper.appendChild(imageElement);
+        }
     }
     
     // Просто меняем атрибут src
     imageElement.src = src;
+    // Persist in state so re-renders keep the new image
+    if (blockId) {
+        document.dispatchEvent(new CustomEvent('updateBlockData', {
+            detail: { blockId, newData: { imageSrc: src, backgroundColor: null } }
+        }));
+    }
 }
 
 
-export function createImagePanel(block) {
+export function createImagePanel(block, blockId) {
     const container = document.createElement('div');
     const contentWrapper = block.querySelector('.content-wrapper');
 
@@ -49,7 +59,7 @@ export function createImagePanel(block) {
                 const reader = new FileReader();
                 reader.onload = event => {
                     contentWrapper.style.backgroundColor = 'transparent';
-                    updateOrShowImage(block, event.target.result);
+                    updateOrShowImage(block, event.target.result, block.dataset.id || blockId);
                 };
                 reader.readAsDataURL(file);
             }
@@ -66,7 +76,7 @@ export function createImagePanel(block) {
             item.style.backgroundImage = `url(${template.data.imageSrc})`;
             item.addEventListener('click', () => {
                 contentWrapper.style.backgroundColor = 'transparent';
-                updateOrShowImage(block, template.data.imageSrc);
+                updateOrShowImage(block, template.data.imageSrc, blockId);
             });
             gridContainer.appendChild(item);
         });
@@ -127,10 +137,6 @@ export function createImagePanel(block) {
         item.title = frame.name;
         item.style.cssText = `background-image: url(${frame.previewUrl}); background-size: contain; background-repeat: no-repeat; background-position: center;`;
         item.addEventListener('click', () => {
-            if (!contentWrapper.querySelector('.photo-image')) {
-                alert("Please add an image before applying a frame.");
-                return;
-            }
             let frameImg = contentWrapper.querySelector('.photo-frame-overlay');
             if (!frameImg) {
                 frameImg = document.createElement('img');
@@ -138,6 +144,15 @@ export function createImagePanel(block) {
                 contentWrapper.appendChild(frameImg);
             }
             frameImg.src = frame.url;
+            // Persist frame in state so it survives re-renders
+            if (blockId) {
+                document.dispatchEvent(new CustomEvent('updateBlockData', {
+                    detail: { blockId, newData: { frameSrc: frame.url } }
+                }));
+            }
+            // Ensure the wrapper clips and maintains ratio
+            contentWrapper.style.overflow = 'hidden';
+            contentWrapper.style.aspectRatio = '4 / 3';
         });
         frameGrid.appendChild(item);
     });

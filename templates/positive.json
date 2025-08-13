@@ -48,7 +48,7 @@
                 "type": "textBlock",
                 "position": { "top": "560px", "left": "30px" },
                 "size": { "width": "calc(100% - 60px)", "height": "auto" },
-                "data": { "tag": "div", "content": "<div class='positive-textarea-wrap'><div class='positive-textarea' contenteditable='true'></div></div>" }
+                "data": { "tag": "div", "content": "<div class='positive-textarea-wrap' data-label='自由記入欄'><div class='positive-textarea' contenteditable='true' data-placeholder='ここにテキストを入力してください'></div></div>" }
             }
         ]
     }

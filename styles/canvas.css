@@ -1,5 +1,4 @@
 /* /styles/canvas.css */
-
 .resizer { 
     width: 5px; 
     cursor: col-resize; 
@@ -12,8 +11,9 @@
 .canvas-area { 
     flex-grow: 1; 
     display: flex; 
-    justify-content: center; 
-    align-items: flex-start; 
+    flex-direction: column; 
+    justify-content: flex-start;
+    align-items: center; 
     padding: 30px; 
     overflow: auto; 
     background-color: #e9ebee; 
@@ -29,6 +29,7 @@
     transition: background-color 0.3s, border-color 0.3s; 
     box-sizing: border-box;
     padding: 40px;
+    flex-shrink: 0;
 }
 
 .canvas.template-mode {
@@ -47,7 +48,7 @@
     background-color: transparent; 
     display: flex; 
     flex-direction: column; 
-    z-index: var(--z-content-block); /* ИЗМЕНЕНИЕ */
+    z-index: var(--z-content-block);
 }
 
 .content-block:hover { 
@@ -56,7 +57,14 @@
 
 .content-block.selected { 
     border: 2px solid var(--primary-color); 
-    z-index: var(--z-selected-block); /* ИЗМЕНЕНИЕ */
+    z-index: var(--z-selected-block);
+}
+
+body.exporting .content-block,
+body.exporting .content-block:hover,
+body.exporting .content-block.selected {
+    border-color: transparent !important;
+    border-width: 0 !important;
 }
 
 .content-block.full-width { 
@@ -71,13 +79,13 @@
     width: calc(50% - 40px); 
 }
 
-.content-wrapper { 
+.content-wrapper {
     width: 100%; 
     height: 100%; 
     outline: none; 
     overflow: hidden;
-    padding: 10px; 
-    background-color: rgba(236, 240, 241, 0.7); 
+    padding: 10px;
+    background-color: transparent;
     box-sizing: border-box; 
     word-break: break-all; 
     flex-grow: 1; 
@@ -97,6 +105,9 @@
     display: flex;
     justify-content: center;
     align-items: center;
+    overflow: hidden;
+    width: 100%;
+    aspect-ratio: 4 / 3;
 }
 
 .photo-image {
@@ -104,7 +115,7 @@
     width: 100%;
     height: 100%;
     object-fit: contain;
-    z-index: 1; /* Этот z-index относительный, его можно оставить */
+    z-index: 1;
 }
 
 .photo-frame-overlay {
@@ -114,7 +125,7 @@
     width: 100%;
     height: 100%;
     pointer-events: none;
-    z-index: var(--z-frame); /* ИЗМЕНЕНИЕ */
+    z-index: 2;
     object-fit: fill;
 }
 
@@ -129,7 +140,7 @@
     background-color: rgba(249, 249, 249, 0.9);
     text-align: center;
     outline: none;
-    z-index: var(--z-description); /* ИЗМЕНЕНИЕ */
+    z-index: var(--z-description);
     box-sizing: border-box;
     word-break: break-word;
 }
@@ -137,12 +148,7 @@
 .delete-btn, .resize-handle {
     display: none;
     position: absolute;
-    z-index: var(--z-resize-handles); /* ИЗМЕНЕНИЕ */
-}
-
-.content-block.selected .delete-btn,
-.content-block.selected .resize-handle {
-    display: block;
+    z-index: var(--z-resize-handles);
 }
 
 .content-block.selected .delete-btn {
@@ -178,10 +184,37 @@
     border: 1px solid white; 
     border-radius: 50%; 
 }
+
+/* --- НАЧАЛО ИЗМЕНЕНИЙ: Стили и логика видимости для маркеров --- */
+
+/* Позиционирование всех 8 маркеров */
 .resize-handle.se { bottom: -5px; right: -5px; cursor: se-resize; }
 .resize-handle.sw { bottom: -5px; left: -5px; cursor: sw-resize; }
 .resize-handle.ne { top: -5px; right: -5px; cursor: ne-resize; }
 .resize-handle.nw { top: -5px; left: -5px; cursor: nw-resize; }
+.resize-handle.n { top: -5px; left: 50%; cursor: n-resize; transform: translateX(-50%); }
+.resize-handle.s { bottom: -5px; left: 50%; cursor: s-resize; transform: translateX(-50%); }
+.resize-handle.e { top: 50%; right: -5px; cursor: e-resize; transform: translateY(-50%); }
+.resize-handle.w { top: 50%; left: -5px; cursor: w-resize; transform: translateY(-50%); }
+
+/* По умолчанию (не full-width) показываем только угловые маркеры */
+.content-block.selected .resize-handle.nw,
+.content-block.selected .resize-handle.ne,
+.content-block.selected .resize-handle.sw,
+.content-block.selected .resize-handle.se {
+    display: block;
+}
+
+/* В режиме full-width скрываем все, кроме верхнего и нижнего */
+.content-block.full-width.selected .resize-handle {
+    display: none; /* Сначала скрываем все */
+}
+.content-block.full-width.selected .resize-handle.n,
+.content-block.full-width.selected .resize-handle.s {
+    display: block; /* Затем показываем только нужные */
+}
+/* --- КОНЕЦ ИЗМЕНЕНИЙ --- */
+
 
 [contenteditable="true"]:focus { 
     outline: 2px solid var(--primary-color); 

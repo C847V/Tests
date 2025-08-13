@@ -1,6 +1,7 @@
 // /components/image.js
 
 import { loadJsonTemplates } from '../utils/templateLoader.js';
+import { BaseBlock } from './BaseBlock.js';
 
 /**
  * Асинхронно загружает и возвращает шаблоны изображений, используя универсальный загрузчик.
@@ -19,8 +20,9 @@ export function addImageBlock(data) {
     const block = document.createElement('div');
     block.className = 'content-block';
     block.dataset.type = 'image';
+    // Enforce a unified visual size. Block size can scale via widthClass (full/half) while keeping ratio inside.
     block.style.width = '320px';
-    block.style.height = '240px';
+    block.style.height = 'auto';
 
     const contentWrapper = document.createElement('div');
     contentWrapper.className = 'content-wrapper';
@@ -111,7 +113,7 @@ export async function initImageHandling(addBlockCallback) {
             background-position: center;
             background-repeat: no-repeat;
         `;
-        item.addEventListener('dblclick', () => addBlockCallback(addImageBlock, template.data));
+        item.addEventListener('dblclick', () => addBlockCallback('image', template.data));
         gridContainer.appendChild(item);
     });
 
@@ -125,7 +127,7 @@ export async function initImageHandling(addBlockCallback) {
         item.className = 'template-grid-item';
         item.title = template.name;
         item.style.backgroundColor = template.data.backgroundColor;
-        item.addEventListener('dblclick', () => addBlockCallback(addImageBlock, template.data));
+        item.addEventListener('dblclick', () => addBlockCallback('image', template.data));
         gridContainer.appendChild(item);
     });
 
@@ -140,11 +142,61 @@ export async function initImageHandling(addBlockCallback) {
             if (file) {
                 const reader = new FileReader();
                 reader.onload = (loadEvent) => {
-                    addBlockCallback(addImageBlock, { imageSrc: loadEvent.target.result });
+                    addBlockCallback('image', { imageSrc: loadEvent.target.result });
                 };
                 reader.readAsDataURL(file);
             }
         };
         fileInput.click();
     });
+}
+
+export class ImageBlock extends BaseBlock {
+    renderContent(dataForBlock) {
+        const contentWrapper = document.createElement('div');
+        contentWrapper.className = 'content-wrapper';
+
+        const { backgroundColor, imageSrc, frameSrc, descriptionHTML, className } = (dataForBlock || {});
+
+        if (backgroundColor) {
+            contentWrapper.style.backgroundColor = backgroundColor;
+        }
+
+        if (imageSrc) {
+            const imageElement = document.createElement('img');
+            imageElement.className = 'photo-image';
+            imageElement.src = imageSrc;
+            // Fit entire image inside the fixed-ratio wrapper
+            imageElement.style.width = '100%';
+            imageElement.style.height = '100%';
+            imageElement.style.objectFit = 'contain';
+            contentWrapper.appendChild(imageElement);
+        }
+
+        // Always keep a frame element present; hide it if src is not set
+        const frameImg = document.createElement('img');
+        frameImg.className = 'photo-frame-overlay';
+        if (frameSrc) frameImg.src = frameSrc; else frameImg.style.display = 'none';
+        frameImg.style.position = 'absolute';
+        frameImg.style.top = '0';
+        frameImg.style.left = '0';
+        frameImg.style.width = '100%';
+        frameImg.style.height = '100%';
+        frameImg.style.pointerEvents = 'none';
+        contentWrapper.appendChild(frameImg);
+
+        if (descriptionHTML) {
+            const description = document.createElement('div');
+            description.className = 'image-description';
+            description.contentEditable = true;
+            description.innerHTML = descriptionHTML;
+            contentWrapper.appendChild(description);
+        }
+
+        if (className) {
+            contentWrapper.classList.add(className);
+        }
+
+        return contentWrapper;
+    }
 }

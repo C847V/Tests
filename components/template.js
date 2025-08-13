@@ -1,14 +1,8 @@
 // /components/template.js
 
-import { addTextBlock, addDividerBlock } from './text.js';
-import { addImageBlock } from './image.js';
-// ИЗМЕНЕНИЕ: Мы больше не импортируем 'makeInteractive' здесь.
-
-const blockCreationMap = {
-    textBlock: addTextBlock,
-    dividerBlock: addDividerBlock,
-    imageBlock: addImageBlock
-};
+import { state } from '../logic/stateManager.js';
+// В шаблонном модуле мы больше не создаём DOM-блоки напрямую —
+// вместо этого добавляем блоки в состояние для корректной интерактивности.
 
 // Кэш для загруженных файлов шаблонов, чтобы не загружать их повторно
 let loadedTemplateFiles = new Map();
@@ -35,7 +29,7 @@ async function applyPageTemplate(templateInfo, canvas) {
         canvas.innerHTML = '';
         canvas.classList.add('template-mode');
 
-        // Гибкая логика сборки шаблона
+        // 1. Собираем статическую структуру (шапка, подвал)
         if (templateData.structure.root_start) {
             const templateHTML = `
                 ${templateData.structure.root_start}
@@ -69,67 +63,38 @@ async function applyPageTemplate(templateInfo, canvas) {
             canvas.appendChild(templateRoot);
         }
 
-        // Получаем контейнер для блоков
-        const articleContainer = canvas.querySelector('.tpl-article');
-        if (!articleContainer) {
-            console.error('Article container not found in template');
-            return;
-        }
-        
-        // Добавляем редактируемые блоки
-        if (templateData.blocks) {
-            templateData.blocks.forEach(blockInfo => {
-                const createFn = blockCreationMap[blockInfo.type];
-                if (createFn) {
-                    const block = createFn(blockInfo.data);
-                    
-                    if (blockInfo.position) {
-                        block.style.position = 'absolute';
-                        if (blockInfo.position.top) block.style.top = blockInfo.position.top;
-                        if (blockInfo.position.left) block.style.left = blockInfo.position.left;
-                    }
-                    
-                    if (blockInfo.size) {
-                        if (blockInfo.size.width) block.style.width = blockInfo.size.width;
-                        if (blockInfo.size.height) block.style.height = blockInfo.size.height;
-                    }
+        // 2. Готовим массив блоков из шаблона
+        const newBlocks = (templateData.blocks || []).map(blockInfo => {
+            let type = null;
+            if (blockInfo.type === 'textBlock') type = 'text';
+            else if (blockInfo.type === 'dividerBlock') type = 'divider';
+            else if (blockInfo.type === 'imageBlock') type = 'image';
+            else if (blockInfo.type === 'studentInfoBlock') type = 'student-info';
+            else if (blockInfo.type === 'qualitativeInfoBlock') type = 'qualitative-info';
+            else if (blockInfo.type === 'chartBlock') type = 'chart';
 
-                    if (blockInfo.data && blockInfo.data.className) {
-                        block.classList.add(blockInfo.data.className);
-                    }
-                    
-                    articleContainer.appendChild(block);
+            if (!type) return null;
 
-                    // ИЗМЕНЕНИЕ: Отправляем событие, чтобы editor.js мог сделать блок интерактивным.
-                    document.dispatchEvent(new CustomEvent('templateBlockReady', {
-                        detail: {
-                            block: block,
-                            container: articleContainer
-                        }
-                    }));
+            const data = { ...(blockInfo.data || {}) };
+            if (type === 'image') {
+                if (data.type && data.value && data.dataType) {
+                    if (data.dataType === 'color-background' || data.type === 'color') data.backgroundColor = data.value;
+                    else if (data.dataType === 'image' || data.type === 'url') data.imageSrc = data.value;
                 }
-            });
-        }
+            }
 
-        // Этот код нужен для корректной перерисовки изображений, оставляем его.
-        setTimeout(() => {
-            const imageBlocks = articleContainer.querySelectorAll('[data-type="image"]');
-            imageBlocks.forEach(imageBlock => {
-                const imageContainer = imageBlock.querySelector('.image-container');
-                if (imageContainer && imageContainer.style.backgroundImage) {
-                    const bgImage = imageContainer.style.backgroundImage;
-                    imageContainer.style.backgroundImage = '';
-                    setTimeout(() => { imageContainer.style.backgroundImage = bgImage; }, 10);
-                }
-                
-                const contentWrapper = imageBlock.querySelector('.content-wrapper');
-                if (contentWrapper && contentWrapper.style.backgroundColor) {
-                    const bgColor = contentWrapper.style.backgroundColor;
-                    contentWrapper.style.backgroundColor = '';
-                    setTimeout(() => { contentWrapper.style.backgroundColor = bgColor; }, 10);
-                }
-            });
-        }, 100);
+            return {
+                // ID будет присвоен в stateManager для каждого студента
+                type,
+                position: blockInfo.position || { top: '50px', left: '50px' },
+                size: blockInfo.size || { width: '300px', height: 'auto' },
+                data,
+                widthClass: null
+            };
+        }).filter(Boolean); // Убираем null, если тип не распознан
+
+        // 3. Передаем массив блоков в stateManager для применения ко всем студентам
+        state.applyTemplateToSelectedStudents(newBlocks);
 
     } catch (error) {
         console.error('Error applying page template:', error);
@@ -149,11 +114,13 @@ export async function initPageTemplateSelector() {
         blankButton.addEventListener('click', () => {
             pageTemplatesContainer.querySelectorAll('.page-template-btn').forEach(btn => btn.classList.remove('active'));
             blankButton.classList.add('active');
-            
+
+            // Очищаем фон шаблона
             canvas.innerHTML = '';
             canvas.classList.remove('template-mode');
             
-            document.dispatchEvent(new CustomEvent('blockCountChanged'));
+            // Очищаем блоки для всех выбранных студентов, передавая пустой массив
+            state.applyTemplateToSelectedStudents([]);
         });
         
         pageTemplatesContainer.appendChild(blankButton);
@@ -174,8 +141,6 @@ export async function initPageTemplateSelector() {
                     button.classList.add('active');
                     
                     await applyPageTemplate(templateInfo, canvas);
-                    
-                    document.dispatchEvent(new CustomEvent('blockCountChanged'));
                 });
                 pageTemplatesContainer.appendChild(button);
             });

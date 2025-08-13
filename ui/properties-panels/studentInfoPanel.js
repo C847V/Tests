@@ -1,47 +1,56 @@
 // /ui/properties-panels/studentInfoPanel.js
+import { state } from '../../logic/stateManager.js';
 
-import { addStudentInfoBlock } from '../../components/studentInfo.js';
-import { studentsDB } from '../../database/students.js';
-
-export function createStudentInfoPanel(block, appState) {
+export function createStudentInfoPanel(block, blockId) {
     const container = document.createElement('div');
+    
     container.innerHTML = `
         <div class="form-group checkbox-group">
-            <label><input type="checkbox" id="select-all-student-info-prop"><span>すべて選択</span></label>
-            <hr class="sidebar-divider">
-            <label><input type="checkbox" class="student-info-option-prop" value="name" checked disabled><span>名前</span></label>
-            <label><input type="checkbox" class="student-info-option-prop" value="affiliation"><span>所属</span></label>
-            <label><input type="checkbox" class="student-info-option-prop" value="dob"><span>生年月日</span></label>
-            <label><input type="checkbox" class="student-info-option-prop" value="age"><span>年齢</span></label>
-            <label><input type="checkbox" class="student-info-option-prop" value="startDate"><span>学習開始日</span></label>
-            <label><input type="checkbox" class="student-info-option-prop" value="careLevel"><span>介護度</span></label>
-            <label><input type="checkbox" class="student-info-option-prop" value="diagnosis"><span>学習診断の情報</span></label>
+            <label><input type="checkbox" value="name" checked disabled><span>名前</span></label>
+            
+            <p class="form-sub-label">学習診断の情報</p>
+
+            <div class="radio-group-nested">
+                <label><input type="radio" name="diagnosis-date-type-prop" value="startDate" checked><span>学習開始日</span></label>
+                <label><input type="radio" name="diagnosis-date-type-prop" value="testDate"><span>学習開始時の検査日</span></label>
+            </div>
         </div>
         <button class="sidebar-btn" id="update-student-info-btn">更新</button>
     `;
 
+    const pageBlocks = state.getBlocksForCurrentStudent();
+    const blockData = pageBlocks.find(b => b.id === blockId);
+    const opts = blockData?.data?.options || {};
+
+    // --- НАЧАЛО ИЗМЕНЕНИЙ: Безопасная установка состояния радио-кнопок ---
+    // Эта проверка предотвращает ошибку, если блок был создан со старой структурой данных
+    if (opts.showTestDate) {
+        const testDateRadio = container.querySelector('input[value="testDate"]');
+        if (testDateRadio) testDateRadio.checked = true;
+    } else {
+        const startDateRadio = container.querySelector('input[value="startDate"]');
+        if (startDateRadio) startDateRadio.checked = true;
+    }
+    // --- КОНЕЦ ИЗМЕНЕНИЙ ---
+
     const updateBtn = container.querySelector('#update-student-info-btn');
     updateBtn.addEventListener('click', () => {
-        const selectedStudentIds = appState.selectedStudentIds;
-        if (selectedStudentIds.length === 0) {
-            alert('更新する学習者が選択されていません。ステップ1に戻って学習者を選択してください。');
-            return;
+        const options = { showName: true };
+        
+        const dateType = container.querySelector('input[name="diagnosis-date-type-prop"]:checked')?.value;
+        
+        if (dateType) {
+            options.showDiagnosis = true;
+            if (dateType === 'startDate') options.showStartDate = true;
+            if (dateType === 'testDate') options.showTestDate = true;
         }
 
-        const options = {};
-        container.querySelectorAll('.student-info-option-prop:checked').forEach(el => {
-            options[`show${el.value.charAt(0).toUpperCase() + el.value.slice(1)}`] = true;
-        });
-        
-        const selectedStudents = studentsDB.filter(s => selectedStudentIds.includes(s.id));
-        // ВАЖНО: Передаем один объект, как мы исправили в прошлый раз
-        addStudentInfoBlock({ options, selectedStudents }, block);
-    });
-
-    container.querySelector('#select-all-student-info-prop').addEventListener('change', (e) => {
-        container.querySelectorAll('.student-info-option-prop:not(:disabled)').forEach(checkbox => {
-            checkbox.checked = e.target.checked;
-        });
+        document.dispatchEvent(new CustomEvent('updateBlockData', {
+            detail: {
+                blockId: blockId,
+                newData: { options }
+            }
+        }));
     });
 
     return container;

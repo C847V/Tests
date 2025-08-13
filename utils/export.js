@@ -36,14 +36,25 @@ async function imageToDataURL(url) {
             resolve(''); // Возвращаем пустую строку при ошибке
         };
         
-        // Пробуем разные варианты путей
+        // Пробуем разные варианты путей, включая кодирование URI для не-ASCII
         const basePath = window.location.origin + window.location.pathname.replace(/\/[^\/]*$/, '/');
+        const enc = (u) => {
+            // Разбиваем путь и кодируем только сегменты (для японских символов)
+            const [path, query] = u.split('?');
+            const parts = path.split('/').map(p => encodeURIComponent(decodeURIComponent(p)));
+            return parts.join('/') + (query ? '?' + query : '');
+        };
         const possibleUrls = [
             url,
+            enc(url),
             basePath + url,
+            basePath + enc(url),
             basePath + url.replace('../', ''),
+            basePath + enc(url.replace('../', '')),
             window.location.origin + '/' + url.replace('../', ''),
-            window.location.origin + url.replace('..', '')
+            window.location.origin + '/' + enc(url.replace('../', '')),
+            window.location.origin + url.replace('..', ''),
+            window.location.origin + enc(url.replace('..', ''))
         ];
         
         let currentUrlIndex = 0;
@@ -66,54 +77,75 @@ async function imageToDataURL(url) {
  * Заменяет CSS background-image на Data URLs
  */
 async function createDataURLStyles() {
-    const bird1DataUrl = await imageToDataURL('assets/templates_img/bird-01@2x.png');
-    const bird2DataUrl = await imageToDataURL('assets/templates_img/bird-02@2x.png');
-    
-    console.log('Bird 1 loaded:', bird1DataUrl ? 'Success' : 'Failed');
-    console.log('Bird 2 loaded:', bird2DataUrl ? 'Success' : 'Failed');
-    
-    const styleId = 'data-url-birds-style';
+    // Preload all assets that are used as CSS backgrounds in templates
+    const [
+        bird1DataUrl,
+        bird2DataUrl,
+        enpitsuUrl,
+        cuteBgUrl,
+        balloon1Url,
+        balloon2Url,
+        waveUrl,
+        flowersUrl
+    ] = await Promise.all([
+        imageToDataURL('assets/templates_img/bird-01@2x.png'),
+        imageToDataURL('assets/templates_img/bird-02@2x.png'),
+        imageToDataURL('assets/templates_img/enpitsu.jpg'),
+        imageToDataURL('assets/templates_img/examble-cute-bg-01.png'),
+        imageToDataURL('assets/templates_img/balloon-01@2x.png'),
+        imageToDataURL('assets/templates_img/balloon-02@2x.png'),
+        imageToDataURL('assets/templates_img/examble-positive-bg-01.png'),
+        imageToDataURL('assets/templates_img/examble-positive-bg-02.png')
+    ]);
+
+    const styleId = 'data-url-template-assets';
     const existingStyle = document.getElementById(styleId);
-    if (existingStyle) {
-        existingStyle.remove();
-    }
+    if (existingStyle) existingStyle.remove();
 
     const style = document.createElement('style');
     style.id = styleId;
-    
+
     let cssContent = `
-        #canvas * {
+        #canvas, #canvas * {
             text-rendering: optimizeLegibility !important;
             -webkit-font-smoothing: antialiased !important;
             -moz-osx-font-smoothing: grayscale !important;
         }
     `;
-    
-    // Добавляем стили с Data URLs, если изображения загрузились
+
     if (bird1DataUrl) {
-        cssContent += `
-            #positive-filled .positive-heading1-01::before {
-                background-image: url('${bird1DataUrl}') !important;
-            }
-        `;
+        cssContent += `#positive-filled .positive-heading1-01::before { background-image: url('${bird1DataUrl}') !important; }`;
     }
-    
     if (bird2DataUrl) {
-        cssContent += `
-            #positive-filled .positive-heading1-01::after {
-                background-image: url('${bird2DataUrl}') !important;
-            }
-        `;
+        cssContent += `#positive-filled .positive-heading1-01::after { background-image: url('${bird2DataUrl}') !important; }`;
     }
-    
+    if (enpitsuUrl) {
+        cssContent += `.standard-heading2-01 { background-image: url('${enpitsuUrl}') !important; }`;
+    }
+    if (cuteBgUrl) {
+        cssContent += `#cute-filled .tpl-article { background-image: url('${cuteBgUrl}') !important; }`;
+    }
+    if (balloon1Url || balloon2Url) {
+        const parts = [];
+        if (balloon1Url) parts.push(`url('${balloon1Url}')`);
+        if (balloon2Url) parts.push(`url('${balloon2Url}')`);
+        if (parts.length) {
+            cssContent += `.decoration-balloons { background-image: ${parts.join(', ')} !important; }`;
+        }
+    }
+    if (waveUrl) {
+        cssContent += `.decoration-wave { background-image: url('${waveUrl}') !important; }`;
+    }
+    if (flowersUrl) {
+        cssContent += `.decoration-flowers { background-image: url('${flowersUrl}') !important; }`;
+    }
+
     style.textContent = cssContent;
     document.head.appendChild(style);
-    
+
     return function cleanup() {
         const styleToRemove = document.getElementById(styleId);
-        if (styleToRemove) {
-            styleToRemove.remove();
-        }
+        if (styleToRemove) styleToRemove.remove();
     };
 }
 
@@ -236,6 +268,60 @@ async function replacePseudoElementsWithImages() {
 }
 
 /**
+ * Inline external SVG photo frames into <img src="data:"> to avoid CORS/encoding errors
+ */
+async function inlinePhotoFrames() {
+    const imgs = Array.from(document.querySelectorAll('img.photo-frame-overlay'));
+    if (imgs.length === 0) return () => {};
+
+    const original = new Map();
+    await Promise.all(imgs.map(async (img) => {
+        original.set(img, { src: img.src, display: img.style.display });
+        if (!img.src || img.src === window.location.href) {
+            // No frame selected; ensure it stays hidden and skip
+            img.style.display = 'none';
+            return;
+        }
+        try {
+            // Try to fetch as text to handle SVG and non-ASCII filenames
+            const urlCandidates = [img.src];
+            const decoded = decodeURIComponent(img.src);
+            if (decoded !== img.src) urlCandidates.push(decoded);
+            let svgText = null;
+            for (const u of urlCandidates) {
+                try {
+                    const res = await fetch(u, { mode: 'cors' });
+                    if (res.ok) { svgText = await res.text(); break; }
+                } catch (e) { /* try next */ }
+            }
+            if (svgText) {
+                const base64 = btoa(unescape(encodeURIComponent(svgText)));
+                img.src = `data:image/svg+xml;base64,${base64}`;
+            } else {
+                // Fallback via canvas draw if image element can load
+                await new Promise((resolve) => {
+                    const tmp = new Image();
+                    tmp.crossOrigin = 'anonymous';
+                    tmp.onload = () => {
+                        const c = document.createElement('canvas');
+                        c.width = tmp.naturalWidth || tmp.width; c.height = tmp.naturalHeight || tmp.height;
+                        c.getContext('2d').drawImage(tmp, 0, 0);
+                        try { img.src = c.toDataURL('image/png'); } catch (_) {}
+                        resolve();
+                    };
+                    tmp.onerror = resolve; // ignore
+                    tmp.src = img.src;
+                });
+            }
+        } catch (e) { /* ignore single frame errors */ }
+    }));
+
+    return function cleanup() {
+        original.forEach((orig, node) => { node.src = orig.src; node.style.display = orig.display || ''; });
+    };
+}
+
+/**
  * Главная функция экспорта с несколькими попытками
  */
 async function captureCanvasAsHighQualityImage() {
@@ -260,12 +346,17 @@ async function captureCanvasAsHighQualityImage() {
         
         // Метод 1: Заменяем псевдоэлементы на настоящие изображения
         cleanupImages = await replacePseudoElementsWithImages();
+        // Метод 1b: Инлайним SVG-фреймы фотографий
+        const cleanupFrames = await inlinePhotoFrames();
         
         // Метод 2 (резервный): Пытаемся создать Data URLs
         cleanupDataUrls = await createDataURLStyles();
         
+        // Скрываем границы блоков на время экспорта
+        document.body.classList.add('exporting');
+
         // Даем время на загрузку всех ресурсов
-        await new Promise(resolve => setTimeout(resolve, 1000));
+        await new Promise(resolve => setTimeout(resolve, 800));
 
         const dataUrl = await window.htmlToImage.toPng(canvasElement, {
             quality: 1.0,
@@ -278,6 +369,7 @@ async function captureCanvasAsHighQualityImage() {
                 // Исключаем скрытые элементы и скрипты
                 if (node.style && node.style.display === 'none') return false;
                 if (node.tagName === 'SCRIPT') return false;
+                // Избегаем загрузки внешних SVG рамок напрямую: вставим их заранее
                 return true;
             }
         });
@@ -286,11 +378,15 @@ async function captureCanvasAsHighQualityImage() {
         return dataUrl;
     } catch (error) {
         console.error('Ошибка при экспорте:', error);
-        alert(`Ошибка экспорта: ${error.message}`);
+        // Некоторым браузерам брошенные события попадают сюда как Event
+        const message = (error && error.message) ? error.message : '未知のエラーが発生しました';
+        alert(`エクスポート中にエラーが発生しました: ${message}`);
         return null;
     } finally {
         cleanupDataUrls();
         cleanupImages();
+        if (typeof cleanupFrames === 'function') cleanupFrames();
+        document.body.classList.remove('exporting');
         if (selectedBlock) {
             selectedBlock.classList.add('selected');
         }

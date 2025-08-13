@@ -53,3 +53,8 @@
     text-align: center;
     color: #888;
 }
+.student-info-nested {
+    padding-left: 20px;
+    margin-top: 8px;
+    border-left: 2px solid #eee;
+}

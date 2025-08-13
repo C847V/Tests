@@ -1,0 +1,43 @@
+{
+  "fonts": [
+    {
+      "id": "positive",
+      "name": "ポジティブ",
+      "fontFamily": "'Yu Gothic UI', 'Noto Sans JP', 'Meiryo', sans-serif"
+    },
+    {
+      "id": "standard",
+      "name": "標準",
+      "fontFamily": "'Noto Sans JP', 'Yu Gothic', 'Meiryo', sans-serif"
+    },
+    {
+      "id": "cute",
+      "name": "キュート",
+      "fontFamily": "'Noto Sans JP', 'Meiryo', sans-serif",
+      "letterSpacing": "0.2px"
+    }
+  ],
+  "sizes": [
+    {
+      "id": "heading",
+      "name": "見出し",
+      "fontSize": "20px",
+      "lineHeight": "1.4",
+      "fontWeight": "bold"
+    },
+    {
+      "id": "subheading",
+      "name": "小見出し",
+      "fontSize": "16px",
+      "lineHeight": "1.5",
+      "fontWeight": "bold"
+    },
+    {
+      "id": "text",
+      "name": "本文",
+      "fontSize": "14px",
+      "lineHeight": "1.6",
+      "fontWeight": "normal"
+    }
+  ]
+}

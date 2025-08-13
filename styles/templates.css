@@ -193,7 +193,7 @@ img { max-width: 100%; height: auto; display: block; }
     background-size: 100% 100%;
     width: 100%;
     height: 60px;
-    top: 216px;
+    top: 215px;
     left: 0;
 }
 
@@ -334,7 +334,7 @@ img { max-width: 100%; height: auto; display: block; }
     display: flex;
 }
 .positive-textarea-wrap::before {
-    content: '自由記入欄';
+    content: attr(data-label);
     position: absolute;
     top: -12px;
     left: 15px;
@@ -359,7 +359,7 @@ img { max-width: 100%; height: auto; display: block; }
 }
 
 .positive-textarea:empty::before {
-    content: 'ここにテキストを入力してください'; /* Текст подсказки */
+    content: attr(data-placeholder); /* Текст подсказки */
     color: #a9a9a9; /* Цвет подсказки */
     pointer-events: none; /* Позволяет кликать "сквозь" подсказку */
     position: absolute;

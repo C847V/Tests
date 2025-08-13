@@ -1,38 +1,89 @@
-/* /styles/start.css */
+/* /styles/start.css (Финальная версия с нижней линией на фоне) */
 
 :root {
     --primary-color: #3498db;
-    --bg-color: #f4f7f9;
     --card-bg: #ffffff;
     --text-color: #333;
     --border-color: #e0e0e0;
+    --home-bg-blue: #c0ebff; 
 }
 
 body {
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
     margin: 0;
-    background-color: var(--bg-color);
+    background-color: var(--home-bg-blue);
     color: var(--text-color);
 }
 
-.start-container {
+.home-container {
     max-width: 1200px;
     margin: 0 auto;
-    padding: 40px;
+    padding: 40px 20px;
 }
 
 .start-header {
     text-align: center;
-    margin-bottom: 50px;
+    margin-bottom: 40px;
+}
+
+.header-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+}
+
+.header-icon {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
 }
 
 .start-header h1 {
     font-size: 36px;
-    margin-bottom: 10px;
+    margin: 0;
+    color: #2C3E50;
+}
+
+.start-header h4 {
+    font-size: 16px;
+    margin: 10px 0 0 0;
+    color: #7F8C8D;
+    font-weight: 500;
+}
+
+.home-content-area {
+    background-color: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    padding: 40px;
+    /* --- ИЗМЕНЕНИЕ ЗДЕСЬ: Добавляем position: relative --- */
+    position: relative;
+}
+
+.flower-divider {
+    width: 100%;
+    height: 20px;
+    background-image: url('../assets/home/flower.png');
+    background-repeat: repeat-x;
+    background-size: auto 100%;
+    background-position: center;
+}
+
+.start-header .flower-divider {
+    margin-top: 40px;
+}
+
+.flower-divider.bottom {
+    margin-top: 40px;
 }
 
 .start-section {
     margin-bottom: 40px;
+}
+
+.start-section:last-of-type {
+    margin-bottom: 0;
 }
 
 .start-section h2 {
@@ -104,4 +155,30 @@ body {
     color: #888;
     background-color: #fafafa;
     border-radius: 8px;
+}
+
+.help-button {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 40px;
+    height: 40px;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    z-index: 10;
+    transition: transform 0.2s, background-color 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.help-button:hover {
+    transform: scale(1.1);
+    background-color: #238ed6;
 }
