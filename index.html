@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ドキュメントエディタ - ホーム</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏠</text></svg>">
+    <link rel="stylesheet" href="styles/start.css">
+    <link rel="stylesheet" href="styles/tutorial.css">
+</head>
+<body>
+
+
+    <div class="home-container">
+        
+        <header class="start-header">
+            <div class="header-content">
+                <img src="assets/home/letter.png" class="header-icon left" alt="Letter Icon">
+                <div class="header-text">
+                    <h1>伝えるツール作成へようこそ</h1>
+                    <h4>このツールを使って簡単に伝えるツールを作成しましょう!!</h4>
+                </div>
+                <img src="assets/home/pencil.png" class="header-icon right" alt="Pencil Icon">
+            </div>
+            <div class="flower-divider"></div>
+        </header>
+
+        <div class="home-content-area">
+                <!-- Кнопка "Помощь", которая всегда видна -->
+    <button id="open-tutorial-btn" class="help-button">?</button>
+            <main>
+                <section class="start-section">
+                    <h2>新しいドキュメントを作成する</h2>
+                    <div class="template-grid" id="new-project-options">
+                        <!-- Кнопки будут добавлены с помощью JavaScript -->
+                    </div>
+                </section>
+
+                <section class="start-section">
+                    <h2>保存したプロジェクト</h2>
+                    <div class="project-grid" id="saved-projects-container">
+                        <!-- Карточки будут добавлены сюда -->
+                    </div>
+                </section>
+            </main>
+           
+        </div>
+        <div class="flower-divider bottom"></div>
+    </div>
+
+    <script src="start.js" type="module"></script>
+
+    <!-- Модальное окно с подсказкой -->
+    <div id="tutorial-modal" class="tutorial-overlay">
+        <div class="tutorial-content">
+            <button id="close-tutorial-icon" class="close-icon">&times;</button>
+            
+            <div class="tutorial-steps">
+                <!-- Шаг 1 -->
+                <div class="tutorial-step active" data-step="1">
+                    <h3>1. 学習者選択</h3>
+                    <p>
+                        ご自身が所属する施設/会場から学習者を選択します。<br>
+                        一人ひとり個別にメッセージを作成する場合はまとめて選択可能です。<br>
+                        共通するメッセージや写真をお使いになる場合はまとめて選択可能です。
+                    </p>
+                </div>
+                <!-- Шаг 2 -->
+                <div class="tutorial-step" data-step="2">
+                    <h3>2. テンプレート選択</h3>
+                    <p>
+                        お好みのテンプレートを選択します。<br>
+                        標準/かわいい/前向き、それぞれにテンプレートが用意されています。<br>
+                        中身や配置は編集できますので、イメージに近いものをお選びください。
+                    </p>
+                </div>
+                <!-- Шаг 3 -->
+                <div class="tutorial-step" data-step="3">
+                    <h3>3. コンテンツを作成</h3>
+                    <p>
+                        学習者の情報に加え、文章の編集、写真選択などが可能です。
+                    </p>
+                </div>
+                <!-- Шаг 4 -->
+                <div class="tutorial-step" data-step="4">
+                    <h3>4. ファイルを保存</h3>
+                    <p>
+                        PDF/Word形式/Excel形式からファイルを選んでファイルを保存してください。<br>
+                        Word形式及びExcel形式の場合、ファイル保存後の編集も可能です。<br>
+                        そのまま印刷したい場合はPDFを選んでください。
+                    </p>
+                </div>
+            </div>
+
+            <div class="tutorial-footer">
+                <div id="step-counter" class="step-counter">1 / 4</div>
+                <div class="tutorial-navigation">
+                    <button id="prev-step-btn" class="tutorial-btn secondary">戻る</button>
+                    <button id="next-step-btn" class="tutorial-btn">次へ</button>
+                    <button id="finish-tutorial-btn" class="tutorial-btn" style="display: none;">完了</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

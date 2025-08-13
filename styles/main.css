@@ -1,0 +1,19 @@
+/* /styles/main.css */
+
+/*
+ * This is the main CSS file.
+ * It imports all other style modules in a specific order.
+*/
+
+@import url('base.css');
+@import url('sidebar.css');
+@import url('forms.css');
+@import url('modal.css');
+@import url('canvas.css');
+@import url('templates.css');
+@import url('qualitativeInfo.css');
+@import url('studentInfo.css');
+@import url('tooltip.css');
+@import url('frames.css');
+@import url('chart.css'); 
+@import url('switcher.css'); 

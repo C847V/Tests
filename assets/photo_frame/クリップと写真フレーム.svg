@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="_レイヤー_2" data-name="レイヤー 2" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 214.54 163.76">
+  <defs>
+    <style>
+      .cls-1, .cls-2 {
+        fill: none;
+      }
+
+      .cls-2 {
+        stroke: #6f6664;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-width: .78px;
+      }
+
+      .cls-3 {
+        fill: #a4845c;
+      }
+
+      .cls-4 {
+        fill: url(#_名称未設定グラデーション_2);
+        stroke: #fff;
+        stroke-miterlimit: 10;
+        stroke-width: .79px;
+      }
+
+      .cls-5 {
+        fill: #dbb17b;
+      }
+
+      .cls-6 {
+        clip-path: url(#clippath);
+      }
+    </style>
+    <clipPath id="clippath">
+      <rect class="cls-1" y="20.6" width="214.54" height="143.15"/>
+    </clipPath>
+    <linearGradient id="_名称未設定グラデーション_2" data-name="名称未設定グラデーション 2" x1="75.58" y1="69.65" x2="228.23" y2="205.89" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset=".33" stop-color="#fefefe"/>
+      <stop offset=".35" stop-color="#e0e0e0"/>
+      <stop offset=".62" stop-color="#fff"/>
+      <stop offset="1" stop-color="#fff"/>
+    </linearGradient>
+  </defs>
+  <g id="_レイヤー_1-2" data-name="レイヤー 1">
+    <polygon class="cls-3" points="110.72 20.26 116.77 4.98 116.3 4.04 109.89 20.26 110.72 20.26"/>
+    <g class="cls-6">
+      <path class="cls-4" d="M0,20.6v154.66h214.54V20.6H0ZM204.45,154H10.16V29.1h194.3v124.9Z"/>
+    </g>
+    <g>
+      <polygon class="cls-3" points="111.84 1.32 115.16 2.63 115.62 3.57 100.72 41.21 96.39 39.49 94.07 38.58 93.61 37.64 94.01 36.63 108.51 0 111.84 1.32"/>
+      <g>
+        <polyline class="cls-2" points="106.38 24.81 99.37 22.04 104.18 12.41"/>
+        <rect class="cls-5" x="100.81" y="-.11" width="7.15" height="40.48" transform="translate(194.02 77.29) rotate(-158.4)"/>
+        <line class="cls-2" x1="106.38" y1="24.81" x2="99.37" y2="22.04"/>
+      </g>
+    </g>
+  </g>
+</svg>

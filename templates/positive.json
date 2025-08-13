@@ -1,0 +1,55 @@
+{
+    "positive-filled": {
+        "name": "ポジティブ",
+        "structure": {
+            "root_start": "<div id=\"positive-filled\"><div class=\"positive-decoration decoration-balloons\"></div><div class=\"positive-decoration decoration-wave\"></div><div class=\"positive-decoration decoration-flowers\"></div>",
+            "header": "<header class=\"positive-header-01\"><div class=\"positive-header-top\"><div class=\"positive-date-badge-01\" contenteditable=\"true\">令和7年7月23日</div><div class=\"positive-learner-name-01\" contenteditable=\"true\">山田 太郎さん</div></div><div class=\"positive-heading1-wrap-01\"><h1 class=\"positive-heading1-01\" contenteditable=\"true\">くもんあたまの体操だより</h1></div></header>",
+            "footer": "<footer class=\"positive-footer-01\"></footer>",
+            "root_end": "</div>"
+        },
+        "blocks": [
+            {
+                "type": "imageBlock",
+                "position": { "top": "120px", "left": "30px" },
+                "size": { "width": "calc(50% - 45px)", "height": "420px" },
+                "data": { "type": "color", "value": "#dff1fa", "dataType": "color-background", "className": "positive-card" }
+            },
+            {
+                "type": "imageBlock",
+                "position": { "top": "120px", "left": "calc(50% + 15px)" },
+                "size": { "width": "calc(50% - 45px)", "height": "420px" },
+                "data": { "type": "color", "value": "#dff1fa", "dataType": "color-background", "className": "positive-card" }
+            },
+            {
+                "type": "imageBlock",
+                "position": { "top": "140px", "left": "50px" },
+                "size": { "width": "calc(50% - 85px)", "height": "150px" },
+                "data": { "type": "url", "value": "assets/templates_img/examble-positive-01@2x.jpg", "dataType": "image" }
+            },
+            {
+                "type": "textBlock",
+                "position": { "top": "305px", "left": "50px" },
+                "size": { "width": "calc(50% - 85px)", "height": "auto" },
+                "data": { "tag": "div", "content": "<div class='positive-text-wrap'><h2 class='positive-heading2-01' contenteditable='true'>SIBを導入した調査事業<br>介護施設を支える仕組みの構築</h2><p class='positive-text' contenteditable='true'>学習療法は、2015年経済産業省が行うソーシャル・インパクト・ボンド（SIB）の導入を前提とした実証調査事業に採択されました。介護予防分野として日本初のSIB調査事業に学習療法が認められました。</p></div>" }
+            },
+            {
+                "type": "imageBlock",
+                "position": { "top": "140px", "left": "calc(50% + 35px)" },
+                "size": { "width": "calc(50% - 85px)", "height": "150px" },
+                "data": { "type": "url", "value": "assets/templates_img/examble-positive-02@2x.jpg", "dataType": "image" }
+            },
+            {
+                "type": "textBlock",
+                "position": { "top": "305px", "left": "calc(50% + 35px)" },
+                "size": { "width": "calc(50% - 85px)", "height": "auto" },
+                "data": { "tag": "div", "content": "<div class='positive-text-wrap'><h2 class='positive-heading2-01' contenteditable='true'>学習療法とは</h2><p class='positive-text' contenteditable='true'>学習療法とは、音読と計算を中心とする教材を用いた学習を、学習者と支援者が、コミュニケーションを取りながら行うことにより、学習者の認知機能やコミュニケーション機能、身辺自立機能などの前頭前野機能の維持・改善を図るものである。</p></div>" }
+            },
+            {
+                "type": "textBlock",
+                "position": { "top": "560px", "left": "30px" },
+                "size": { "width": "calc(100% - 60px)", "height": "auto" },
+                "data": { "tag": "div", "content": "<div class='positive-textarea-wrap' data-label='自由記入欄'><div class='positive-textarea' contenteditable='true' data-placeholder='ここにテキストを入力してください'></div></div>" }
+            }
+        ]
+    }
+}

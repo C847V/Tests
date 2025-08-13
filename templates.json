@@ -1,0 +1,20 @@
+[
+  {
+    "id": "standard-filled",
+    "name": "標準 ",
+    "file": "templates/standard.json"
+  },
+  {
+    "id": "cute-filled",
+    "name": "かわいい",
+    "file": "templates/cute.json"
+  },
+  {
+    "id": "positive-filled",
+    "name": "前向き",
+    "file": "templates/positive.json"
+  },
+  { "id": "custom-1753928166818", "name": "私のテンプレート", "file": "templates/my-template.json" },
+  { "id": "custom-1754015650802", "name": "123", "file": "templates/123.json" }
+]
+

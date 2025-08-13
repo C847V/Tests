@@ -1,0 +1,329 @@
+<!-- /editor.html -->
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Page Editor</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📝</text></svg>">
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/templates.css"> 
+ 
+    <script src="https://unpkg.com/html-to-image@1.11.11/dist/html-to-image.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://unpkg.com/docx@8.5.0/build/index.js"></script>
+    <!-- PptxGenJS для экспорта в PowerPoint -->
+    <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@4.0.1/dist/pptxgen.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+    <script src="utils/NotoSansJP-normal.js"></script>
+    <script src="utils/NotoSansJP-Bold.js"></script>
+</head>
+<body>
+    <div class="editor-container">
+        <aside class="sidebar">
+            <div class="progress-bar-container">
+                <ol class="progress-bar">
+                    <li class="progress-step" data-step="1">
+                        <div class="progress-marker">1</div>
+                        <span class="progress-label">学習者選択</span>
+                    </li>
+                    <li class="progress-step" data-step="2">
+                        <div class="progress-marker">2</div>
+                        <span class="progress-label">テンプレート</span>
+                    </li>
+                    <li class="progress-step" data-step="3">
+                        <div class="progress-marker">3</div>
+                        <span class="progress-label">コンテンツ</span>
+                    </li>
+                    <li class="progress-step" data-step="4">
+                        <div class="progress-marker">4</div>
+                        <span class="progress-label">保存</span>
+                    </li>
+                </ol>
+            </div>
+
+            <div id="step1-panel" class="sidebar-panel">
+                <div class="sidebar-section">
+                    <h3>ステップ 1: 学習者を選択</h3>
+                    <button class="sidebar-btn" id="open-student-modal-btn">学習者選択</button>
+                    <div class="selected-students-info">
+                        <p>選択中の学習者: <span id="selected-count">0</span>名</p>
+                    </div>
+                </div>
+                <div id="selected-students-container" class="selected-students-container">
+                    <!-- Сюда JavaScript будет добавлять имена -->
+                </div>
+                <div class="sidebar-section navigation-section">
+                    <a href="index.html" class="sidebar-btn secondary">ホームへ戻る</a>
+                    <button class="sidebar-btn" id="next-to-step2-btn" disabled>次へ</button>
+                </div>
+            </div>
+
+            <div id="step2-panel" class="sidebar-panel">
+                <div class="sidebar-section">
+                    <h3>ステップ 2: テンプレートを選択</h3>
+                    <div class="template-choice-wrapper">
+                        
+                        <div id="page-templates-container" class="page-template-selector"></div>
+                    </div>
+                </div>
+                <div class="sidebar-section" id="template-color-scheme-section">
+                    <h3>テンプレートの配色</h3>
+                    <div class="template-selector" id="template-color-scheme-selector"></div>
+                </div>
+                <div class="sidebar-section navigation-section">
+                    <button class="sidebar-btn secondary" id="back-to-step1-btn">戻る</button>
+                    <button class="sidebar-btn" id="next-to-step3-btn">次へ</button>
+                </div>
+            </div>
+
+            <div id="step3-panel" class="sidebar-panel">
+                <h3>ステップ 3: コンテンツを追加</h3>
+                <div id="main-menu-panel">
+                    <div class="sidebar-section">
+                        <div class="content-group">
+                            <div class="sidebar-item group-header">
+                                <img src="assets/icons/ph_student-fill.svg" class="icon" alt="Student Icon">
+                                <span>学習者情報を追加する <span class="block-counter" data-type="student-info"></span></span>
+                            </div>
+                            <div class="template-list">
+                                <div class="template-list-inner">
+                                    <div id="student-info-options" class="form-group checkbox-group">
+                                        <label><input type="checkbox" class="student-info-option" value="name" checked disabled><span>名前</span></label>
+                                        
+                                        <p class="form-sub-label">学習診断の情報</p>
+                                        
+                                        <div class="radio-group-nested">
+                                            <label>
+                                                <input type="radio" name="diagnosis-date-type" value="startDate" checked>
+                                                <span>学習開始日</span>
+                                            </label>
+                                            <label>
+                                                <input type="radio" name="diagnosis-date-type" value="testDate">
+                                                <span>学習開始時の検査日</span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <button class="sidebar-btn" id="add-student-info-btn">追加</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="sidebar-section">
+                        <div class="content-group">
+                            <div class="sidebar-item group-header">
+                                <img src="assets/icons/ri_numbers-line.svg" class="icon" alt="Qualitative Info Icon">
+                                <span>定性情報を追加する <span class="block-counter" data-type="qualitative-info"></span></span>
+                            </div>
+                            <div class="template-list">
+                                <div class="template-list-inner">
+                                    <div class="form-group">
+                                        <input type="month" class="sidebar-input" id="qualitative-month-input">
+                                    </div>
+                                    <div class="form-group">
+                                        <p class="form-sub-label">抽出項目</p>
+                                        <div id="qualitative-info-options" class="checkbox-group">
+                                            <label><input type="checkbox" id="select-all-qualitative"><span>すべて選択</span></label>
+                                            <hr class="sidebar-divider">
+                                            <label><input type="checkbox" class="qualitative-option" value="target"><span>目標</span></label>
+                                            <label><input type="checkbox" class="qualitative-option" value="review"><span>振返り</span></label>
+                                            <label><input type="checkbox" class="qualitative-option" value="freeText"><span>自由記入欄</span></label>
+                                        </div>
+                                    </div>
+                                    <button class="sidebar-btn" id="add-qualitative-info-btn">追加</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="sidebar-section">
+                        <div class="content-group">
+                            <div class="sidebar-item group-header">
+                                <img src="assets/icons/octicon_graph-16.svg" class="icon" alt="Quantitative Info Icon">
+                                <span>定量情報を追加する <span class="block-counter" data-type="chart"></span></span>
+                            </div>
+                            <div class="template-list">
+                                <div class="template-list-inner" id="charts-container">
+                                    <div class="form-group">
+                                        <label class="form-label">抽出項目</label>
+                                        <input type="month" class="sidebar-input" id="chart-month-input">
+                                    </div>
+                                    <div class="form-group checkbox-group">
+                                        <label><input type="checkbox" value="readingWriting"><span>学習教材【読み書き】</span></label>
+                                        <label><input type="checkbox" value="calculation"><span>学習教材【計算】</span></label>
+                                        <label><input type="checkbox" value="sessions"><span>学習回数</span></label>
+                                    </div>
+                                    <div class="form-group number-group">
+                                        <input type="number" class="sidebar-input small" id="chart-number-input" min="1" max="3" step="1" value="2">
+                                        <span>回前まで抽出</span>
+                                    </div>
+                                    <div class="form-group checkbox-group">
+                                        <label>
+                                            <input type="checkbox" value="fab-table">
+                                            <span>FAB(表)</span>
+                                            <span class="tooltip-trigger">
+                                                <img src="assets/icons/tooltip.svg" alt="Info">
+                                                <span class="tooltip-text">FAB（前頭葉機能検査）は、思考の流暢性や柔軟性など、前頭葉の機能を評価するための神経心理学的検査です。</span>
+                                            </span>
+                                        </label>
+                                        <label>
+                                            <input type="checkbox" value="mmse-table">
+                                            <span>MMSE(表)</span>
+                                            <span class="tooltip-trigger">
+                                                <img src="assets/icons/tooltip.svg" alt="Info">
+                                                <span class="tooltip-text">MMSE（ミニメンタルステート検査）は、認知機能の障害を検出するために広く使用される30点満点の質問紙形式の検査です。</span>
+                                            </span>
+                                        </label>
+                                        <label>
+                                            <input type="checkbox" value="fab-graph" >
+                                            <span>FAB(グラフ)</span>
+                                            <span class="tooltip-trigger">
+                                                <img src="assets/icons/tooltip.svg" alt="Info">
+                                                <span class="tooltip-text">FAB（前頭葉機能検査）は、思考の流暢性や柔軟性など、前頭葉の機能を評価するための神経心理学的検査です。</span>
+                                            </span>
+                                        </label>
+                                        <label>
+                                            <input type="checkbox" value="mmse-graph">
+                                            <span>MMSE(グラフ)</span>
+                                            <span class="tooltip-trigger">
+                                                <img src="assets/icons/tooltip.svg" alt="Info">
+                                                <span class="tooltip-text">MMSE（ミニメンタルステート検査）は、認知機能の障害を検出するために広く使用される30点満点の質問紙形式の検査です。</span>
+                                            </span>
+                                        </label>
+                                    </div>
+                                    <button class="sidebar-btn" id="add-chart-btn">追加</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="sidebar-section">
+                        <div class="content-group">
+                            <div class="sidebar-item group-header">
+                                <img src="assets/icons/text.svg" class="icon" alt="Text Icon">
+                                <span>テキストを追加する <span class="block-counter" data-type="text"></span></span>
+                            </div>
+                            <div class="template-list">
+                                <div class="template-list-inner" id="text-templates-container"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="sidebar-section">
+                        <div class="content-group">
+                            <div class="sidebar-item group-header">
+                                <img src="assets/icons/ic_outline-photo.svg" class="icon" alt="Image Icon">
+                                <span>画像を追加する <span class="block-counter" data-type="image"></span></span>
+                            </div>
+                            <div class="template-list">
+                                <div class="template-list-inner" id="image-templates-container"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="properties-panel" style="display: none;">
+                    <div class="properties-menu-header">
+                        <button id="back-to-main-menu-btn" class="back-btn"></button>
+                        <h3 id="properties-menu-title"></h3>
+                    </div>
+                    <div class="sidebar-section">
+                        <h3>ブロック幅</h3>
+                        <div class="segmented-control">
+                            <button class="segmented-control-btn" id="set-full-width">全幅</button>
+                            <button class="segmented-control-btn" id="set-half-width">半分の幅</button>
+                        </div>
+                    </div>
+                    <div id="properties-menu-content"></div>
+                </div>
+
+                <div class="sidebar-section navigation-section" id="step3-navigation">
+                    <button class="sidebar-btn secondary" id="back-to-step2-btn">戻る</button>
+                    <button class="sidebar-btn" id="next-to-step4-btn">次へ</button>
+                </div>
+            </div>
+
+            <div id="step4-panel" class="sidebar-panel">
+                <div class="sidebar-section">
+                    <h3>ステップ 4: 保存 </h3>
+                    <button class="sidebar-btn btn-export btn-png" id="export-png">
+                        <img src="assets/icons/teenyicons_png-outline.svg" class="btn-icon" alt="PNG">
+                        <span>PNGとして保存する</span>
+                    </button>
+                    <button class="sidebar-btn btn-export btn-pdf" id="export-pdf">
+                        <img src="assets/icons/teenyicons_pdf-outline.svg" class="btn-icon" alt="PDF">
+                        <span>PDFとして保存する</span>
+                    </button>
+                    <button class="sidebar-btn btn-export btn-word" id="export-word">
+                        <span>Wordとして保存する</span>
+                    </button>
+                    <button class="sidebar-btn btn-export btn-pptx" id="export-pptx">
+                        <img src="assets/icons/tdesign_file-powerpoint-filled.svg" class="btn-icon" alt="PowerPoint">
+                        <span>PowerPointとして保存する</span>
+                    </button>
+                     <!-- --- НАЧАЛО ИЗМЕНЕНИЙ: Оставляем только одну кнопку --- -->
+                     <button class="sidebar-btn btn-export btn-save" id="save-project-btn">
+                        <img src="assets/icons/material-symbols_file-save-outline.svg" class="btn-icon" alt="Save">
+                        <span>プロジェクトを保存する</span>
+                    </button>
+                    <!-- --- КОНЕЦ ИЗМЕНЕНИЙ --- -->
+                
+                    
+                </div>
+                
+                <div class="sidebar-section navigation-section">
+                    <button class="sidebar-btn secondary" id="back-to-step3-btn">戻る</button>
+                    <a href="index.html" class="sidebar-btn secondary">ホームへ戻る</a>
+                </div>
+            </div>
+        </aside>
+
+        <div class="resizer"></div>
+        <main class="canvas-area">
+           
+            <div id="canvas" class="canvas"></div>
+            <div id="student-switcher-panel" class="student-switcher" style="display: none;">
+                <button id="prev-student-btn" class="switcher-btn">&lt;</button>
+                <div id="current-student-info" class="switcher-info">
+                    <span id="current-student-name"></span>
+                    (<span id="current-student-index">1</span>/<span id="total-students-count">1</span>)
+                </div>
+                <button id="next-student-btn" class="switcher-btn">&gt;</button>
+            </div>
+        </main>
+    </div>
+
+    <div id="student-modal" class="modal-overlay">
+        <div class="modal-content">
+            <h3>学習者を選択</h3>
+            <input type="text" id="student-search-input" class="sidebar-input" placeholder="名前で検索...">
+            <div class="student-table-container">
+                <table id="student-table">
+                    <thead>
+                        <tr>
+                            <th>
+                                <label class="table-checkbox-label">
+                                    <input type="checkbox" id="select-all-students-modal">
+                                    <span></span>
+                                </label>
+                            </th>
+                            <th>ID</th>
+                            <th>氏名</th>
+                            <th>所属</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+            
+            <div id="student-selection-warning" class="modal-warning" style="display: none;">
+                *複数人数を選ぶ場合、個別のメッセージは作成出来ません。よろしいですか
+            </div>
+            <div class="modal-actions">
+                <button class="sidebar-btn" id="cancel-student-selection-btn">キャンセル</button>
+                <button class="sidebar-btn" id="save-student-selection-btn">保存</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="editor.js" type="module"></script>
+</body>
+</html>

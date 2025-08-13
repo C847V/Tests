@@ -1,0 +1,105 @@
+{
+    "custom-1754015650802": {
+        "name": "カスタム (positive)",
+        "structure": {
+            "root_start": "<div id=\"positive-filled\">",
+            "header": "<header class=\"positive-header-01\"><div class=\"positive-header-top\"><div class=\"positive-date-badge-01\" contenteditable=\"true\">令和7年7月23日</div><div class=\"positive-learner-name-01\" contenteditable=\"true\">山田 太郎さん</div></div><div class=\"positive-heading1-wrap-01\"><h1 class=\"positive-heading1-01\" contenteditable=\"true\">くもんあたまの体操だより</h1></div></header>",
+            "footer": "<footer class=\"positive-footer-01\"></footer>",
+            "root_end": "</div>"
+        },
+        "blocks": [
+            {
+                "type": "textBlock",
+                "position": {
+                    "top": "160px",
+                    "left": "17px"
+                },
+                "size": {
+                    "width": "",
+                    "height": "auto"
+                },
+                "data": {
+                    "tag": "div",
+                    "content": "<div class=\"qualitative-info-table\"><div class=\"qualitative-info-header\">2025年8月 の定性情報</div><div class=\"qualitative-info-body\"><div class=\"qualitative-info-row\"><div class=\"qualitative-info-label\">目標</div><div class=\"qualitative-info-value\" contenteditable=\"true\"></div></div><div class=\"qualitative-info-row\"><div class=\"qualitative-info-label\">振返り</div><div class=\"qualitative-info-value\" contenteditable=\"true\"></div></div><div class=\"qualitative-info-row\"><div class=\"qualitative-info-label\">自由記入欄</div><div class=\"qualitative-info-value\" contenteditable=\"true\"></div></div></div></div>"
+                }
+            },
+            {
+                "type": "textBlock",
+                "position": {
+                    "top": "156px",
+                    "left": "332px"
+                },
+                "size": {
+                    "width": "",
+                    "height": "auto"
+                },
+                "data": {
+                    "tag": "div",
+                    "content": "<div class=\"qualitative-info-table\"><div class=\"qualitative-info-header\">2025年8月 の定性情報</div><div class=\"qualitative-info-body\"><div class=\"qualitative-info-row\"><div class=\"qualitative-info-label\">目標</div><div class=\"qualitative-info-value\" contenteditable=\"true\"></div></div><div class=\"qualitative-info-row\"><div class=\"qualitative-info-label\">振返り</div><div class=\"qualitative-info-value\" contenteditable=\"true\"></div></div><div class=\"qualitative-info-row\"><div class=\"qualitative-info-label\">自由記入欄</div><div class=\"qualitative-info-value\" contenteditable=\"true\"></div></div></div></div>"
+                }
+            },
+            {
+                "type": "textBlock",
+                "position": {
+                    "top": "389px",
+                    "left": "18px"
+                },
+                "size": {
+                    "width": "",
+                    "height": "auto"
+                },
+                "data": {
+                    "tag": "div",
+                    "content": "<p class=\"student-info-empty\">学習者が選択されていません。</p>"
+                }
+            },
+            {
+                "type": "textBlock",
+                "position": {
+                    "top": "450px",
+                    "left": "16px"
+                },
+                "size": {
+                    "width": "",
+                    "height": "auto"
+                },
+                "data": {
+                    "tag": "div",
+                    "content": "<p class=\"student-info-empty\">学習者が選択されていません。</p>"
+                }
+            },
+            {
+                "type": "imageBlock",
+                "position": {
+                    "top": "503px",
+                    "left": "27px"
+                },
+                "size": {
+                    "width": "",
+                    "height": "200px"
+                },
+                "data": {
+                    "type": "url",
+                    "value": "assets/image/student-girl.jpg",
+                    "dataType": "image"
+                }
+            },
+            {
+                "type": "imageBlock",
+                "position": {
+                    "top": "383px",
+                    "left": "371px"
+                },
+                "size": {
+                    "width": "",
+                    "height": "200px"
+                },
+                "data": {
+                    "type": "color",
+                    "value": "rgb(229, 244, 246)",
+                    "dataType": "color-background"
+                }
+            }
+        ]
+    }
+}
